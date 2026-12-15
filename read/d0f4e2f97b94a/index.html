@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contingency_Table_Report · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 学习 / 统计实践：Contingency Table Analysis of 2012 Temperature Forecasts Met Office mobile app forecasts (24-hour and 72-hour lead time) verified against RUAO observa">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/d0f4e2f97b94a/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contingency_Table_Report · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 学习 / 统计实践：Contingency Table Analysis of 2012 Temperature Forecasts Met Office mobile app forecasts (24-hour and 72-hour lead time) verified against RUAO observa">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/d0f4e2f97b94a/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Contingency_Table_Report", "description": "Contingency Table Analysis of 2012 Temperature Forecasts Met Office mobile app forecasts (24-hour and 72-hour lead time) verified against RUAO observations 1. Data and Method Daily 15:00 temperature forecasts for the yea", "inLanguage": "zh-CN", "dateModified": "2026-11-26", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/d0f4e2f97b94a/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/reading/">← 返回</a> · 学习 / 统计实践</p><h1>Contingency_Table_Report</h1><p class="ssr-note">学习 / 统计实践 · 更新 2026.11.26 · 原文 0 字符 · DOCX</p><p class="ssr-lead">Contingency Table Analysis of 2012 Temperature Forecasts Met Office mobile app forecasts (24-hour and 72-hour lead time) verified against RUAO observations 1. Data and Method Daily 15:00 temperature forecasts for the yea</p><div class="ssr-doc-body"><p>Contingency Table Analysis of 2012 Temperature Forecasts</p>
+<p>Met Office mobile app forecasts (24-hour and 72-hour lead time) verified against RUAO observations</p>
+<p>1. Data and Method</p>
+<p>Daily 15:00 temperature forecasts for the year 2012 were obtained from the Met Office mobile phone app at lead times of 24 hours and 72 hours, and compared with corresponding observations from the Reading University Atmospheric Observatory (RUAO). After removing all days containing missing values in either dataset, 343 days remain for analysis. Because the forecast is rounded to 1 °C while the observation is recorded to 0.1 °C, a threshold of 19.5 °C is used to define a &quot;warm&quot; day, so that both datasets are compared on an equivalent basis.</p>
+<p>A 2×2 contingency table records whether a forecast warm event occurred against whether the corresponding observation was warm. The four cells are defined below.</p>
+<p>2. Definition of the Contingency Table Entries</p>
+<p>a  Hits: the number of days forecast to be warm for which the observation was also warm. These are correct positive forecasts.</p>
+<p>b  False alarms: the number of days forecast to be warm for which the observation was not warm. The forecast raised an event that did not occur.</p>
+<p>c  Misses: the number of days observed to be warm for which the forecast did not predict warmth. The event occurred but was not forecast.</p>
+<p>d  Correct negatives: the number of days for which neither the forecast nor the observation indicated a warm day. These are correct negative forecasts.</p>
+<p>3. Contingency Tables for the Two Lead Times</p>
+<p>Table 1. Contingency table for the 24-hour forecast.</p>
+<div class="tablewrap"><table><tr><td></td><td>Observed warm</td><td>Observed not warm</td><td>Total</td></tr><tr><td>Forecast warm</td><td>a = 42</td><td>b = 7</td><td>49</td></tr><tr><td>Forecast not warm</td><td>c = 5</td><td>d = 289</td><td>294</td></tr><tr><td>Total</td><td>47</td><td>296</td><td>343</td></tr></table></div>
+<p>n = 343; warm days observed = 47; warm days forecast = 49.</p>
+<p>Table 2. Contingency table for the 72-hour forecast.</p>
+<div class="tablewrap"><table><tr><td></td><td>Observed warm</td><td>Observed not warm</td><td>Total</td></tr><tr><td>Forecast warm</td><td>a = 37</td><td>b = 7</td><td>44</td></tr><tr><td>Forecast not warm</td><td>c = 10</td><td>d = 289</td><td>299</td></tr><tr><td>Total</td><td>47</td><td>296</td><td>343</td></tr></table></div>
+<p>n = 343; warm days observed = 47; warm days forecast = 44.</p>
+<p>4. Verification Measures: Definitions and Equations</p>
+<p>4.1  Accuracy (ACC)</p>
+<p>the proportion of all forecasts that were correct, counting both hits and correct negatives.</p>
+<p>Accuracy = (a + d) / (a + b + c + d) = (a + d) / n</p>
+<p>4.2  Probability of Detection (POD)</p>
+<p>the proportion of observed warm days that were correctly forecast. Also called the hit rate. A value of 1 indicates that every observed event was anticipated.</p>
+<p>POD = a / (a + c)</p>
+<p>4.3  Probability of False Detection (POFD)</p>
+<p>the proportion of non-event days for which a warm day was incorrectly forecast. A value of 0 indicates that no false alarms were raised.</p>
+<p>POFD = b / (b + d)</p>
+<p>4.4  False Alarm Ratio (FAR)</p>
+<p>the proportion of forecast warm days that did not actually occur. A value of 0 indicates that every forecast event was genuine.</p>
+<p>FAR = b / (a + b)</p>
+<p>4.5  Critical Success Index (CSI)</p>
+<p>the proportion of all events that were either forecast or observed which were both. It combines hits, misses and false alarms into a single score, and is also known as the threat score.</p>
+<p>CSI = a / (a + b + c)</p>
+<p>4.6  Frequency Bias (BIAS)</p>
+<p>the ratio of the number of forecast events to the number of observed events. A value of 1 indicates no systematic over- or under-forecasting; values above 1 indicate over-forecasting and values below 1 indicate under-forecasting.</p>
+<p>BIAS = (a + b) / (a + c)</p>
+<p>5. Results</p>
+<p>Table 3. Verification measures computed for both forecasts.</p>
+<div class="tablewrap"><table><tr><td>Measure</td><td>Equation</td><td>24-hour</td><td>72-hour</td></tr><tr><td>Accuracy</td><td>(a + d) / n</td><td>0.9650</td><td>0.9504</td></tr><tr><td>POD</td><td>a / (a + c)</td><td>0.8936</td><td>0.7872</td></tr><tr><td>POFD</td><td>b / (b + d)</td><td>0.0236</td><td>0.0236</td></tr><tr><td>FAR</td><td>b / (a + b)</td><td>0.1429</td><td>0.1591</td></tr><tr><td>CSI</td><td>a / (a + b + c)</td><td>0.7778</td><td>0.6852</td></tr><tr><td>BIAS</td><td>(a + b) / (a + c)</td><td>1.0426</td><td>0.9362</td></tr></table></div>
+<p>The 24-hour forecast outperforms the 72-hour forecast on every measure except POFD, where the two are identical: both issue 7 false alarms. POD falls from 0.894 to 0.787 with increasing lead time and CSI from 0.778 to 0.685, while the frequency bias drops from 1.043 to 0.936, indicating that the 72-hour forecast under-forecasts warm days, consistent with its larger cold bias. Accuracy should nevertheless be interpreted with care: warm days are rare (47 of 343), so a forecast that never predicted warmth would still score highly with zero POD. POD and CSI are therefore the more informative measures of skill in this application.</p></div><p><a href="/files/d0f4e2f97b94a.docx">下载 DOCX</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

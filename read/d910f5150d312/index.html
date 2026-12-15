@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumina-Image-2.0部署记录 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 工坊 / 工程档案：Lumina-Image 2.0 部署记录（2026-10-18） 结论先行 能跑通，手是全对的，但画风偏「干净动漫」不是厚涂。 关键：必须用官方重打包版 Comfy-Org/Lumina Image 2.0 Repackaged —— Comfy 官方做的适配版。 ⚠️ 千万别用 Alpha-VL">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/d910f5150d312/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lumina-Image-2.0部署记录 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 工坊 / 工程档案：Lumina-Image 2.0 部署记录（2026-10-18） 结论先行 能跑通，手是全对的，但画风偏「干净动漫」不是厚涂。 关键：必须用官方重打包版 Comfy-Org/Lumina Image 2.0 Repackaged —— Comfy 官方做的适配版。 ⚠️ 千万别用 Alpha-VL">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/d910f5150d312/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lumina-Image-2.0部署记录", "description": "Lumina-Image 2.0 部署记录（2026-10-18） 结论先行 能跑通，手是全对的，但画风偏「干净动漫」不是厚涂。 关键：必须用官方重打包版 Comfy-Org/Lumina Image 2.0 Repackaged —— Comfy 官方做的适配版。 ⚠️ 千万别用 Alpha-VLLM/Lumina-Image-2.0 原始 diffusers 版 ： DiffusersLoader 不支持 Lumina2Pipeli", "inLanguage": "zh-CN", "dateModified": "2026-10-17", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/d910f5150d312/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 返回</a> · 工坊 / 工程档案</p><h1>Lumina-Image-2.0部署记录</h1><p class="ssr-note">工坊 / 工程档案 · 更新 2026.10.17 · 原文 1665 字符 · MD</p><p class="ssr-lead">Lumina-Image 2.0 部署记录（2026-10-18） 结论先行 能跑通，手是全对的，但画风偏「干净动漫」不是厚涂。 关键：必须用官方重打包版 Comfy-Org/Lumina Image 2.0 Repackaged —— Comfy 官方做的适配版。 ⚠️ 千万别用 Alpha-VLLM/Lumina-Image-2.0 原始 diffusers 版 ： DiffusersLoader 不支持 Lumina2Pipeli</p><div class="ssr-doc-body"><h2 id="_1">结论先行</h2>
+<p><strong>能跑通，手是全对的，但画风偏「干净动漫」不是厚涂。</strong></p>
+<h2 id="_2">关键：必须用官方重打包版</h2>
+<p><strong><code>Comfy-Org/Lumina_Image_2.0_Repackaged</code></strong> —— Comfy 官方做的适配版。</p>
+<p><strong>⚠️ 千万别用 <code>Alpha-VLLM/Lumina-Image-2.0</code> 原始 diffusers 版</strong>：<br />
+- <code>DiffusersLoader</code> <strong>不支持 <code>Lumina2Pipeline</code></strong>（只认 <code>StableDiffusion*</code>），报 <code>'NoneType' object has no attribute 'lower'</code>；<br />
+- 手工合并分片会踩 <strong><code>Cannot copy out of meta tensor</code></strong>（Gemma2 的 tied weights 结构）。</p>
+<p><strong>官方版直接给三个文件</strong>：</p>
+<pre><code>all_in_one/lumina_2.safetensors              9.89 GB  ← 一体化，放进 models/checkpoints/
+split_files/...（可不用）
+example workflow/lumina2_basic_example.json           ← 官方工作流
+</code></pre>
+<h2 id="_3">可用工作流（已验证）</h2>
+<pre><code>CheckpointLoaderSimple  → lumina_2.safetensors（同时输出 MODEL / CLIP / VAE）
+CLIPTextEncode（正）    → 必须加官方前缀！
+CLIPTextEncode（负）    → blurry ugly bad（官方只给这么短）
+ModelSamplingAuraFlow   → shift 6.0
+EmptySD3LatentImage     → 1280x1707
+KSampler                → 32 步 / cfg 4.0 / res_multistep / simple / denoise 1.0
+VAEDecode → SaveImage
+</code></pre>
+<h2 id="_4">⚠️ 正向提示词必须加的前缀</h2>
+<pre><code>You are an assistant designed to generate superior images with the superior
+degree of image-text alignment based on textual prompts or user prompts.
+&lt;Prompt Start&gt; 你的提示词
+</code></pre>
+<p><strong>Lumina 是 instruction-tuned 的</strong>，这段前缀是「告诉它任务类型」，不是装饰。</p>
+<h2 id="_5">官方给的两条采样建议</h2>
+<blockquote>
+<p>标准做法：<strong>shift 6 + 36 步</strong><br />
+步数降低也能用，但<strong>要把 shift 一起调小</strong>（如 20 步配 shift 3）</p>
+</blockquote>
+<h2 id="_6">首测结果</h2>
+<p><strong>达到的</strong>：<br />
+- ✅ <strong>双手捧杯，十指清楚、长短正常</strong>（SDXL 折腾一整天的坎，这里一次过）<br />
+- ✅ 鲸鳍耳（深蓝 + 白花边）<br />
+- ✅ 鲸尾（完整）<br />
+- ✅ 女仆装（深蓝 + 白围裙）<br />
+- ✅ 二次元脸<br />
+- ✅ 中文提示词直出</p>
+<p><strong>没达到的</strong>：<br />
+- ❌ <strong>呆毛没画出来</strong>（提示词里写了「头顶只有一根翘起的呆毛」）<br />
+- ⚠️ 耳朵形状偏「尖」，不是横向外展的鳍状<br />
+- ⚠️ 脸偏「幼」（太圆）<br />
+- ⚠️ <strong>画风是干净动漫，不是厚涂</strong></p>
+<h2 id="_7">下一步</h2>
+<ol>
+<li><strong>调提示词</strong>：呆毛改成更明确的描述；脸型加「成熟一点」；</li>
+<li><strong>训厚涂画风 LoRA</strong>：用主人给的 23 张样图，Lumina 没有 77 token 限制，权重可以给松；</li>
+<li><strong>步数/分辨率</strong>：可试 36 步（官方标准）和更高分辨率。</li>
+</ol></div><p><a href="/files/d910f5150d312.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

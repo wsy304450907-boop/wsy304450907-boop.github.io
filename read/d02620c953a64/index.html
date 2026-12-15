@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地部署与环境 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 工坊 / 工程档案：本地部署与环境（2026-10-17） A · IP-Adapter（锁脸）✅ 已装好 装在哪 ： E:\sd-webui （A1111） 装了这些 ： 扩展 sd-webui-controlnet （git clone，含 IP-Adapter 支持）； E:\sd-webui\models\ip">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/d02620c953a64/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="本地部署与环境 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 工坊 / 工程档案：本地部署与环境（2026-10-17） A · IP-Adapter（锁脸）✅ 已装好 装在哪 ： E:\sd-webui （A1111） 装了这些 ： 扩展 sd-webui-controlnet （git clone，含 IP-Adapter 支持）； E:\sd-webui\models\ip">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/d02620c953a64/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "本地部署与环境", "description": "本地部署与环境（2026-10-17） A · IP-Adapter（锁脸）✅ 已装好 装在哪 ： E:\\sd-webui （A1111） 装了这些 ： 扩展 sd-webui-controlnet （git clone，含 IP-Adapter 支持）； E:\\sd-webui\\models\\ipadapter\\ip-adapter sdxl.safetensors （670 MB）； E:\\sd-webui\\models\\ipada", "inLanguage": "zh-CN", "dateModified": "2026-10-17", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/d02620c953a64/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 返回</a> · 工坊 / 工程档案</p><h1>本地部署与环境</h1><p class="ssr-note">工坊 / 工程档案 · 更新 2026.10.17 · 原文 1668 字符 · MD</p><p class="ssr-lead">本地部署与环境（2026-10-17） A · IP-Adapter（锁脸）✅ 已装好 装在哪 ： E:\sd-webui （A1111） 装了这些 ： 扩展 sd-webui-controlnet （git clone，含 IP-Adapter 支持）； E:\sd-webui\models\ipadapter\ip-adapter sdxl.safetensors （670 MB）； E:\sd-webui\models\ipada</p><div class="ssr-doc-body"><h2 id="a-ip-adapter">A · IP-Adapter（锁脸）✅ 已装好</h2>
+<p><strong>装在哪</strong>：<code>E:\sd-webui</code>（A1111）</p>
+<p><strong>装了这些</strong>：<br />
+- 扩展 <code>sd-webui-controlnet</code>（git clone，含 IP-Adapter 支持）；<br />
+- <code>E:\sd-webui\models\ipadapter\ip-adapter_sdxl.safetensors</code>（670 MB）；<br />
+- <code>E:\sd-webui\models\ipadapter\CLIP-ViT-H-14.safetensors</code>（2411 MB，图像编码器）。</p>
+<p><strong>验证</strong>：<code>GET /controlnet/model_list</code> 返回</p>
+<pre><code>CLIP-ViT-H-14 [47a4565a], ip-adapter_sdxl [af81326a]
+</code></pre>
+<p>两个模型都被 ControlNet 识别到了。</p>
+<p><strong>踩过的坑</strong>：<code>E:\dsh-sd\run-webui.bat</code> 里设了 <code>HTTP_PROXY=http://127.0.0.1:7890</code>，而那个代理<strong>没有运行</strong> → 启动时报 <code>ProxyError</code> → <code>Couldn't install requirements</code> → <strong>WebUI 起不来</strong>。<br />
+<strong>修复</strong>：删掉脚本里两行代理设置（备份为 <code>run-webui.bat.bak-proxy</code>）。<strong>依赖早已装好，根本不需要代理。</strong></p>
+<h2 id="d-qwen-image">D · Qwen-Image（本地部署）✅ 环境就绪</h2>
+<p><strong>装在哪</strong>：<code>E:\ComfyUI-app</code>（独立环境）</p>
+<p><strong>环境</strong>：<br />
+- 独立 venv <code>E:\comfy-venv</code>（<strong>没有动训练的 <code>E:\lora-venv</code></strong>）；<br />
+- <code>torch 2.11.0+cu128</code>，<code>cuda True</code>，CUDA 12.8 ✅（5070 Ti 是 Blackwell sm_120，<strong>必须 cu128</strong>）；<br />
+- GGUF 加载节点 <code>ComfyUI-GGUF</code> 已装。</p>
+<p><strong>模型（全在 <code>E:\ComfyUI-app\models\</code>）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>大小</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qwen-image-Q4_K_M.gguf</code></td>
+<td>12460 MB</td>
+<td><code>diffusion_models/</code></td>
+</tr>
+<tr>
+<td><code>qwen_2.5_vl_7b_fp8_scaled.safetensors</code></td>
+<td>8950 MB</td>
+<td><code>text_encoders/</code></td>
+</tr>
+<tr>
+<td><code>qwen_image_vae.safetensors</code></td>
+<td>242 MB</td>
+<td><code>vae/</code></td>
+</tr>
+<tr>
+<td><code>Qwen-Image-Lightning-8steps-V1.0.safetensors</code></td>
+<td>1620 MB</td>
+<td><code>loras/</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>启动方式</strong>：<code>E:\comfy-venv\Scripts\python.exe E:\ComfyUI-app\main.py --listen 127.0.0.1 --port 8188</code></p>
+<p><strong>为什么走 GGUF Q4_K_M</strong>：FP8 原生版 20.43 GB、BF16 版 40.87 GB，<strong>都超过 16 GB 显存</strong>。Q4_K_M（13.07 GB）是 16 GB 卡的标准打法。<strong>别下 IQ 量化</strong>，只走慢速回退路径。</p>
+<h2 id="_1">下载记录</h2>
+<p>六个文件共约 26 GB，用 BITS 异步下载，<strong>必须 <code>Complete-BitsTransfer</code> 才落盘</strong>。全程约 20 分钟（09:38–10:00）。</p>
+<h2 id="_2">下一步</h2>
+<ul>
+<li><strong>A</strong>：用 IP-Adapter 喂参考图出图，验锁脸效果；</li>
+<li><strong>D</strong>：跑 ComfyUI 工作流（用 city96 模型卡自带的 <code>qwen-image_workflow.json</code>），验中文文字与参考图能力。</li>
+</ul></div><p><a href="/files/d02620c953a64.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

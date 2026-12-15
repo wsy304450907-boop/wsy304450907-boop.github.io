@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComfyUI官方-H3提示词指南 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 工坊 / 提示词库：H3 expects shots, camera, dialogue, and SFX in one multimodal prompt. This page collects official guides, cross-workflow tips, shot/dialogue rules, an">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/db571705644ef/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ComfyUI官方-H3提示词指南 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 工坊 / 提示词库：H3 expects shots, camera, dialogue, and SFX in one multimodal prompt. This page collects official guides, cross-workflow tips, shot/dialogue rules, an">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/db571705644ef/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ComfyUI官方-H3提示词指南", "description": "H3 expects shots, camera, dialogue, and SFX in one multimodal prompt. This page collects official guides, cross-workflow tips, shot/dialogue rules, and style embeddings. Official guides Base modes (T2VA, I2VA, FL2VA, L2V", "inLanguage": "zh-CN", "dateModified": "2026-11-17", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/db571705644ef/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 返回</a> · 工坊 / 提示词库</p><h1>ComfyUI官方-H3提示词指南</h1><p class="ssr-note">工坊 / 提示词库 · 更新 2026.11.17 · 原文 5342 字符 · MD</p><p class="ssr-lead">H3 expects shots, camera, dialogue, and SFX in one multimodal prompt. This page collects official guides, cross-workflow tips, shot/dialogue rules, and style embeddings. Official guides Base modes (T2VA, I2VA, FL2VA, L2V</p><div class="ssr-doc-body"><p>H3 expects shots, camera, dialogue, and SFX in one multimodal prompt. This page collects official guides, cross-workflow tips, shot/dialogue rules, and style embeddings.</p>
+<h2 id="official-guides">Official guides</h2>
+<ul>
+<li><a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md">Base modes</a> (T2VA, I2VA, FL2VA, L2VA): timed shots, camera, audio</li>
+<li><a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md">Full-reference mode</a> (R2V): rewrite structure, reference labels, retention markers</li>
+</ul>
+<p>Installable <a href="https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills">H3 skills</a> package these for agents.</p>
+<p>Applied per template: <a href="/tutorials/video/minimax/minimax-h3-native">T2V/I2V</a>, <a href="/tutorials/video/minimax/minimax-h3-native#minimax-h3-reference-to-video-r2v">R2V</a>, <a href="/tutorials/video/minimax/minimax-h3-multiframe#prompt-writing-guide">Multiframe</a>, <a href="/tutorials/video/minimax/minimax-h3-fun-controlnet#prompting-tips">Fun ControlNet</a>.</p>
+<h2 id="general-tips">General tips</h2>
+<p>I2VA opens with a fixed image-alignment line, blank line, then body fields. FL2VA/L2VA use their own alignment line; T2VA starts at the fields directly:</p>
+<pre><code class="language-text">integrated_multimodal_description: [Shot 1] ...
+overall_soundscape: ...
+non_diegetic_music: ...
+</code></pre>
+<p>Write prompts in <strong>English</strong>. Dialogue/lyrics in <code>&lt;d&gt;</code> tags; on-screen text verbatim in its original language.</p>
+<ol>
+<li><strong>Scene first</strong>: Overall scene, then timed shots inside <code>[Shot 1]</code> of <code>integrated_multimodal_description</code></li>
+<li><strong>One block</strong>: Shots, camera, and audio together</li>
+<li><strong>Resolution</strong>: Native <strong>1344×768</strong> at 16:9; multiples of <strong>32</strong></li>
+<li><strong>Length</strong>: <code>length</code> is frames at 24fps (default <strong>124</strong> ≈ 5s), snapped to <strong>17k+5</strong></li>
+<li><strong>On-screen text</strong>: English double quotes per string, verbatim (e.g. <code>A red neon sign reading "营业中"</code>). Spoken lines use <code>&lt;d&gt;</code>, not quotes</li>
+<li><strong>R2V audio markers</strong>: In retention analysis, mark each audio ref as <code>fully_copy</code>, <code>partially_copy</code>, <code>reference</code>, or <code>weak_reference</code> to match how the clip is used (see official ref guide table)</li>
+<li><strong>Audio fields</strong>: <code>overall_soundscape</code> = ambient/SFX/non-verbal (1–4 sentences; <code>N/A</code> only if truly silent). Dialogue and diegetic music stay in shots. <code>non_diegetic_music</code> = score only (1–3 sentences; <code>N/A</code> if none). If unwanted speech appears, fill both fields explicitly</li>
+<li><strong>No negatives</strong>: <code>BasicGuider</code> runs at <code>cfg</code> 1 with no negative branch. Ban lists add unwanted concepts. State what should appear (or use R2V retention fields: <code>fully_preserved</code>, <code>partially_preserved</code>, etc.)</li>
+<li><strong>Reference sheets (R2V)</strong>: One image can hold multiple panels. Give the sheet its own <code>&lt;Picture N&gt;</code> (not only inside <code>&lt;Subject N&gt;</code>), describe panels, and point shots at a panel (e.g. full front view of <code>&lt;Picture 2&gt;</code>). Label panels clearly</li>
+</ol>
+<p>Workflow-specific tags and controls live on each workflow page.</p>
+<h2 id="shots-and-cuts">Shots and cuts</h2>
+<p>Number shots <code>[Shot 1]</code>, <code>[Shot 2]</code>, … <code>[Shot 1]</code> starts at 0.00s. Later shots open with a cut time:</p>
+<pre><code class="language-text">[Shot 2] At 00:03.500, the camera cuts to...
+</code></pre>
+<ul>
+<li>Cut times increase and stay within clip duration (<code>length</code> at 24fps)</li>
+<li>Use a single timestamp (<code>At 00:05.000</code>), not a range like <code>[5s-8s]</code></li>
+<li>Phrase cuts as actions: <code>the camera cuts to</code>, <code>the shot transitions to</code>, etc. Dissolves/fades/wipes when needed</li>
+</ul>
+<p>New shot when subject, space, state, viewpoint, or time changes. Small reframes stay one shot with camera motion.</p>
+<h2 id="dialogue-and-speakers">Dialogue and speakers</h2>
+<ul>
+<li><strong>Speaker IDs</strong>: <code>(S1)</code>, <code>(S2)</code>, … for every voice (including off-screen/singing). IDs index speakers, not character numbers. Duet: <code>(S1,S2)</code></li>
+<li><strong><code>&lt;d&gt;</code> content</strong>: ID, action, and delivery outside tags; inside tags, language tag + spoken words verbatim, in the shot paragraph where spoken</li>
+<li><strong>Punctuation in <code>&lt;d&gt;</code></strong>: Keep <code>, . ? !</code>; drop decorative repeats/emoji; end statements with <code>.</code> <code>?</code> <code>!</code> before <code>&lt;/d&gt;</code>; use <code>[unclear]</code> when unsure. Ellipses often hurt intelligibility</li>
+<li><strong>Voiceover</strong>: Use <code>says in an off-screen voiceover</code> and state lips stay closed after <code>&lt;/d&gt;</code>. Cross-cut dialogue: <code>&lt;scenetrans&gt;</code> at both sides plus audio carries over</li>
+<li><strong>Multi-speaker + audio refs</strong>: Wrong-speaker assignment can happen. Tie lines to visible events, not timecodes. If needed, generate per-speaker audio externally and reference with the right marker (<code>fully_copy</code> vs <code>partially_copy</code>)</li>
+</ul>
+<h2 id="prompt-embeddings">Prompt embeddings</h2>
+<p><a href="https://github.com/Comfy-Org/ComfyUI/pull/15697">ComfyUI#15697</a> supports <code>embedding:name</code> in H3 prompts. Place files in <code>ComfyUI/models/embeddings/</code>.</p>
+<p><a href="https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/embeddings">Comfy-Org/MiniMax-H3/embeddings</a> lists <strong>10</strong> community style embeddings (<a href="https://huggingface.co/silveroxides">silveroxides</a>, <a href="https://huggingface.co/Comfy-Org/MiniMax-H3/discussions/50">discussion #50</a>; unofficial). Trigger word = filename without extension:</p>
+<table>
+<thead>
+<tr>
+<th>Embedding</th>
+<th>Effect (by name)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>minimaxh3_art_is_explosion</code></td>
+<td>Explosive art composition</td>
+</tr>
+<tr>
+<td><code>minimaxh3_blooming_flowers</code></td>
+<td>Flowers blooming</td>
+</tr>
+<tr>
+<td><code>minimaxh3_bullet_time</code></td>
+<td>Bullet-time effect</td>
+</tr>
+<tr>
+<td><code>minimaxh3_dark_magic</code></td>
+<td>Dark magic atmosphere</td>
+</tr>
+<tr>
+<td><code>minimaxh3_fire_breath</code></td>
+<td>Fire-breath effect</td>
+</tr>
+<tr>
+<td><code>minimaxh3_four_seasons</code></td>
+<td>Four seasons transition</td>
+</tr>
+<tr>
+<td><code>minimaxh3_kiss_camera</code></td>
+<td>Kiss scene camera move</td>
+</tr>
+<tr>
+<td><code>minimaxh3_spiral_ascent</code></td>
+<td>Spiraling ascent</td>
+</tr>
+<tr>
+<td><code>minimaxh3_storm_magic</code></td>
+<td>Storm magic</td>
+</tr>
+<tr>
+<td><code>minimaxh3_truman_show</code></td>
+<td>Truman Show style</td>
+</tr>
+</tbody>
+</table></div><p><a href="/files/db571705644ef.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

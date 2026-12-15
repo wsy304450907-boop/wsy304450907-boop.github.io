@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>功能设计 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 工坊 / 工程档案：生图工作站 · 功能设计 v0.1 2026-10-17 ｜ 路线 B（本机 Node 服务）｜ 基建等链路恢复，本稿只谈 功能 02 点名的四件事（文生图 / 图生图 / 模型与底模选择 / 提示词库）定为 P0，其余按此排布。 -- 一、设计原则 出图是一切的原点。 面板第一屏必须能直接出图，不">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/d52ea48bd7ad2/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="功能设计 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 工坊 / 工程档案：生图工作站 · 功能设计 v0.1 2026-10-17 ｜ 路线 B（本机 Node 服务）｜ 基建等链路恢复，本稿只谈 功能 02 点名的四件事（文生图 / 图生图 / 模型与底模选择 / 提示词库）定为 P0，其余按此排布。 -- 一、设计原则 出图是一切的原点。 面板第一屏必须能直接出图，不">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/d52ea48bd7ad2/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "功能设计", "description": "生图工作站 · 功能设计 v0.1 2026-10-17 ｜ 路线 B（本机 Node 服务）｜ 基建等链路恢复，本稿只谈 功能 02 点名的四件事（文生图 / 图生图 / 模型与底模选择 / 提示词库）定为 P0，其余按此排布。 -- 一、设计原则 出图是一切的原点。 面板第一屏必须能直接出图，不做需要跳三层的功能。 词条要能长大。 提示词库不是一份固定清单，而是越用越顺手的东西：用得多的自动浮上来，新词随时能加，旧图里挖出的词一键收", "inLanguage": "zh-CN", "dateModified": "2026-10-16", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/d52ea48bd7ad2/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 返回</a> · 工坊 / 工程档案</p><h1>功能设计</h1><p class="ssr-note">工坊 / 工程档案 · 更新 2026.10.16 · 原文 5567 字符 · MD</p><p class="ssr-lead">生图工作站 · 功能设计 v0.1 2026-10-17 ｜ 路线 B（本机 Node 服务）｜ 基建等链路恢复，本稿只谈 功能 02 点名的四件事（文生图 / 图生图 / 模型与底模选择 / 提示词库）定为 P0，其余按此排布。 -- 一、设计原则 出图是一切的原点。 面板第一屏必须能直接出图，不做需要跳三层的功能。 词条要能长大。 提示词库不是一份固定清单，而是越用越顺手的东西：用得多的自动浮上来，新词随时能加，旧图里挖出的词一键收</p><div class="ssr-doc-body"><blockquote>
+<p>2026-10-17 ｜ 路线 B（本机 Node 服务）｜ 基建等链路恢复，本稿只谈<strong>功能</strong><br />
+02 点名的四件事（文生图 / 图生图 / 模型与底模选择 / 提示词库）定为 P0，其余按此排布。</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、设计原则</h2>
+<ol>
+<li><strong>出图是一切的原点。</strong> 面板第一屏必须能直接出图，不做需要跳三层的功能。</li>
+<li><strong>词条要能长大。</strong> 提示词库不是一份固定清单，而是越用越顺手的东西：用得多的自动浮上来，新词随时能加，旧图里挖出的词一键收养。</li>
+<li><strong>参数不靠记忆。</strong> 每张图的完整配方都在 PNG 里，任何一张都能「载入配方 → 改一点 → 再来一张」。</li>
+<li><strong>不污染。</strong> 角色专项（大肥鱼）和通用（类别 2）在词库里<strong>分区隔离</strong>，默认不串门。</li>
+<li><strong>不写死。</strong> 分类、负面预设、LoRA 权重都能现场改，改的是数据不是代码。</li>
+</ol>
+<hr />
+<h2 id="_2">二、模块总览</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>一句话</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 生成台</td>
+<td>文生图 / 图生图 / 蒙版重绘，填完就出</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>② 模型层</td>
+<td>底模（Checkpoint）+ 附加模型（LoRA）+ VAE 的选择与权重</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>③ 提示词库</td>
+<td>词条库 + 快速组合 + 无限扩展</td>
+<td><strong>P0</strong></td>
+</tr>
+<tr>
+<td>④ 图库</td>
+<td>看 / 比 / 判 / 载入配方</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>⑤ 队列与历史</td>
+<td>出图任务状态、历史记录、失败重试</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>⑥ 导出</td>
+<td>把判为「保留」的图导出成训练集清单</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<p>界面用<strong>左中右三栏</strong>：左 = 词库与预设，中 = 画布（生成台或图库），右 = 参数与队列。</p>
+<hr />
+<h2 id="1">三、模块① 生成台</h2>
+<h3 id="31-tab">3.1 三种模式（同一块面板，切 tab）</h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>输入</th>
+<th>对应接口</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>文生图</strong></td>
+<td>提示词 + 参数</td>
+<td><code>/sdapi/v1/txt2img</code></td>
+<td>基础</td>
+</tr>
+<tr>
+<td><strong>图生图</strong></td>
+<td>提示词 + 底图 + 重绘幅度</td>
+<td><code>/sdapi/v1/img2img</code></td>
+<td>底图可从图库拖进来，也可上传</td>
+</tr>
+<tr>
+<td><strong>蒙版重绘</strong></td>
+<td>底图 + 蒙版 + 提示词</td>
+<td>同上（带 mask）</td>
+<td>蒙版支持手绘或矩形框；白 = 重绘区</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32">3.2 参数区（按使用频率排序，不常用的折叠）</h3>
+<p><strong>常驻</strong>：尺寸（含常用预设 896×1216 / 1344×1824 / 1024×1024）、批量张数、步数、CFG、采样器、seed（带 / 锁 / 随机）<br />
+<strong>折叠</strong>：Hires fix（开关 + 倍率 + 算法 + 二阶段步数 + 去噪）、Clip skip、ENSD</p>
+<p><strong>两条硬约束要写进界面逻辑</strong>（教训清单第 1、2 条）：</p>
+<ul>
+<li>负面词超长会让画面崩成荧光色块 → 面板上给<strong>负面词 token 计数</strong>，超过约 60 token 时标黄警告（77 是硬顶）；</li>
+<li>Hires fix 必须带全套参数（<code>hr_scale</code> / <code>hr_upscaler</code> / <code>hr_second_pass_steps</code> / <code>denoising_strength</code>），且 <code>hr_resize_x/y</code> 不能与 <code>hr_scale</code> 同时给 → 界面上这组参数<strong>联动封装</strong>，不让用户手拼。</li>
+</ul>
+<h3 id="33-gpu">3.3 出图前的自检提示（省 GPU 时间）</h3>
+<ul>
+<li>没挂角色 LoRA 却写了 <code>feiyu_*</code> 触发词 → 提醒；</li>
+<li>底模是 Illustrious 且没写服装词 → 提醒加 <code>nude, naked</code> 到负面（教训清单：换装后的副作用）；</li>
+<li>尺寸非 64 倍数 → 自动吸附。</li>
+</ul>
+<hr />
+<h2 id="2">四、模块② 模型层</h2>
+<h3 id="41-checkpoint">4.1 底模（Checkpoint）</h3>
+<p>从 <code>/sdapi/v1/sd-models</code> 拉全量列表，卡片式选择：显示名称、大小、是否含 VAE。当前三颗（Illustrious-XL-v2.0 / animagine-xl-4.0 / AWPainting_v1.2）。</p>
+<p><strong>每颗底模绑定一份默认参数</strong>（Illustrious 用 CFG 6、animagine 用 CFG 7），切换底模时参数自动跟随，避免用错（教训清单第 10 条）。</p>
+<h3 id="42-lora">4.2 附加模型（LoRA）</h3>
+<p>多选 + 每颗独立权重滑杆（0–1.2，步进 0.05），从 <code>/sdapi/v1/loras</code> 拉列表。</p>
+<p><strong>结构上要区分两组</strong>，因为用途完全不同：</p>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>例子</th>
+<th>默认权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>角色专项</td>
+<td><code>feiyu_earfin_v4</code> / <code>feiyu_hand_v3</code> / <code>feiyu_body_v2</code></td>
+<td>0.9 / 0.85 / 0.35</td>
+</tr>
+<tr>
+<td>通用增强</td>
+<td><code>add_detail</code> / <code>detailed_feet_v1</code></td>
+<td>0.4–0.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>隔离组</strong>单独一块，且默认<strong>不可勾</strong>（<code>feiyu_body_v1</code>、<code>feiyu_fullbody_v1/v2</code>、miku/rem/ganyu 等）——要挂得先手动解锁，防复发污染。</p>
+<p><strong>回归前的提示</strong>：LoRA 有版本迭代（v2 → v3 → v4），面板要显示「当前挂的是哪个版本」，并在有新版本时给个角标。</p>
+<h3 id="43">4.3 其它</h3>
+<p>VAE 选择、触发词提示（勾了 <code>feiyu_earfin</code> 自动把触发词补进正向词，可关）。</p>
+<hr />
+<h2 id="3-p0">五、模块③ 提示词库（P0 里的核心）</h2>
+<h3 id="51-tag">5.1 词条（Tag）的数据模型</h3>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;t_0001&quot;,
+  &quot;en&quot;: &quot;feiyu_earfin&quot;,
+  &quot;zh&quot;: &quot;鲸鳍耳&quot;,
+  &quot;cat&quot;: &quot;角色&quot;,
+  &quot;sub&quot;: &quot;大肥鱼&quot;,
+  &quot;weight&quot;: 0.9,
+  &quot;wrap&quot;: true,
+  &quot;scope&quot;: &quot;pos&quot;,
+  &quot;uses&quot;: 37,
+  &quot;lastUsed&quot;: &quot;2026-10-17T01:20:00+08:00&quot;,
+  &quot;star&quot;: true,
+  &quot;note&quot;: &quot;触发词，必须与 earfin LoRA 同挂&quot;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>en</code> / <code>zh</code></td>
+<td>英文标签 + 中文别名，<strong>中文也能搜</strong></td>
+</tr>
+<tr>
+<td><code>cat</code> / <code>sub</code></td>
+<td>一级分类 + 子分组</td>
+</tr>
+<tr>
+<td><code>weight</code> / <code>wrap</code></td>
+<td>默认权重；是否自动写成 <code>(tag:0.9)</code> 形式</td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td><code>pos</code> 正向 / <code>neg</code> 负面 / <code>both</code></td>
+</tr>
+<tr>
+<td><code>uses</code> / <code>lastUsed</code></td>
+<td>使用统计，<strong>自动排序的依据</strong></td>
+</tr>
+<tr>
+<td><code>star</code></td>
+<td>收藏</td>
+</tr>
+<tr>
+<td><code>note</code></td>
+<td>给未来的自己留话</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52">5.2 分类树（初版，可增删）</h3>
+<pre><code>质量底线      masterpiece, best quality, ultra detailed ...
+画风          精致厚涂 / 明亮清透 / 暗调厚涂 / 线稿 ...
+角色·大肥鱼   触发词、发色、眼睛、鲸鳍耳、呆毛、鲸尾、围裙、蝴蝶结
+服装          女仆裙、围裙、白丝、外套 ...
+表情          微笑、害羞、惊讶、哭 ...
+姿势          趴床托腮、坐姿、回头、蹲 ...
+视角          平视、仰视、俯视、斜角、透视缩短
+场景          室内、床边、雨中、街道 ...
+光影          窗光、轮廓光、逆光、强对比 ...
+细节增强      detailed hair / eyes / fabric folds 那套
+负面预设      通用、去糊、防裸体、去水印（多套可选）
+--- 分区线 ---
+通用/其他角色  miku、rem、ganyu 等（隔离，默认折叠）
+</code></pre>
+<h3 id="53">5.3 快速组合：三级粒度</h3>
+<table>
+<thead>
+<tr>
+<th>粒度</th>
+<th>形态</th>
+<th>交互</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 单标签</td>
+<td>一个词条</td>
+<td><strong>点一下加入</strong>提示词条带；搜索框支持中英混搜</td>
+</tr>
+<tr>
+<td>② 标签块 Fragment</td>
+<td>一组常一起出现的标签</td>
+<td>点一下<strong>整块加入</strong>，如「趴床托腮」＝ <code>chin resting on her hand</code> + <code>lying on stomach</code> + <code>elbow on bed</code></td>
+</tr>
+<tr>
+<td>③ 配方 Recipe</td>
+<td>全套（底模 + LoRA + 正负词 + 参数 + 尺寸）</td>
+<td>一键载入并可选<strong>直接出图</strong>，如「大肥鱼·精细版」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54">5.4 已选条带（生成台上方那一行）</h3>
+<ul>
+<li>每个标签是一个<strong>胶囊</strong>：显示 <code>词 (权重)</code>，可拖动排序（SD 里顺序有语义，越前越重）；</li>
+<li>单击胶囊 = 聚焦，<code>+/-</code> 或滚轮调权重（0.05 步进）；双击 = 改数值；</li>
+<li>右键 = 移除 / 存为标签块 / 加收藏；</li>
+<li>一键「清空 / 反转正负 / 复制为文本」；</li>
+<li><strong>实时 token 计数</strong>（正负各一条进度条，越接近 77 越红）。</li>
+</ul>
+<h3 id="55">5.5 让词库长大：四条入口</h3>
+<ol>
+<li><strong>手动新建</strong>：面板里 <code>+ 新建词条</code> —— 填英文标签（必填）、中文名、分类、默认权重；</li>
+<li><strong>批量粘贴</strong>：一次贴多行 <code>tag</code> 或 <code>tag:1.2</code>，自动解析、自动猜分类，确认后入库；</li>
+<li><strong>从旧图挖掘</strong>（我认为这是最有价值的一条）：扫 <code>SD-Picture</code> 里 157 张图的提示词，统计词频，把<strong>高频但还没入库</strong>的词列出来，一键收养 —— 157 张图就是现成语料，等于让词库自己长出来；</li>
+<li><strong>从现有素材导入</strong>：<code>画风提示词分类.md</code> 的标签块（精致厚涂/明亮清透那两套已成型）、<code>parsed-cuty.json</code> 里 60 条自然语言提示词。</li>
+</ol>
+<h3 id="56-02">5.6 双格式共存（要 02 定）</h3>
+<p>工作区里其实躺着两种提示词形态：<strong>SD 标签式</strong>（<code>(detailed hair:1.3), ...</code>）和 <strong>自然语言整段</strong>（cuty 那 60 条，是给 GPT Image 的）。</p>
+<p>建议词库<strong>两种都收</strong>，用 <code>format</code> 字段区分：标签式参与「点选组合」，自然语言整段作为「整段配方」直接塞进提示词框，不拆成标签。这样将来 02 想换模型出图时，库存还能用。</p>
+<hr />
+<h2 id="4-p1">六、模块④ 图库（P1）</h2>
+<p>看 / 比 / 判三件事（细节见部署方案）。与生成台的关键连接是两条：</p>
+<ul>
+<li><strong>载入配方</strong>：任一张图 → 「按这张再来一次」→ 参数与提示词回填生成台；</li>
+<li><strong>反哺词库</strong>：这张图里出现的新标签 → 「收进词库」。</li>
+</ul>
+<hr />
+<h2 id="5-p1">七、模块⑤ 队列与历史（P1）</h2>
+<p>出图不是瞬时的，面板要有一个任务队列：排队中 / 生成中（带进度）/ 完成缩略图 / 失败原因。历史按时间倒序列出每一次出图，可点回看。</p>
+<hr />
+<h2 id="_3">八、数据与存储</h2>
+<pre><code>生图工作站\
+  server.mjs             服务（扫描 / 解析 / 转发 SD API）
+  public\index.html      单页界面
+  data\tags.json         词条库  &lt;- 模块③ 的心脏
+  data\fragments.json    标签块
+  data\recipes.json      配方
+  data\settings.json     底模默认参数、界面偏好
+  data\ratings.json      图库标注
+  data\index.json        图库索引（自动生成，可重建）
+  thumbs\                缩略图缓存
+</code></pre>
+<p>全部是<strong>人可读的 JSON</strong>：能手动改、能 diff、能备份，坏了大不了从 PNG 重扫一遍（索引是派生物，词库才是资产 → 词库要单独备份）。</p>
+<hr />
+<h2 id="_4">九、分期</h2>
+<table>
+<thead>
+<tr>
+<th>期</th>
+<th>内容</th>
+<th>能否离线做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>一期</strong></td>
+<td>生成台骨架 + 词库结构 + 词条挖掘入库（不连 SD 也能做）</td>
+<td>✓ 完全离线</td>
+</tr>
+<tr>
+<td><strong>二期</strong></td>
+<td>接 SD API（文生图 / 图生图）、模型与底模下拉、队列</td>
+<td>需链路</td>
+</tr>
+<tr>
+<td><strong>三期</strong></td>
+<td>图库（看/比/判）+ 载入配方 + 反哺词库</td>
+<td>部分离线</td>
+</tr>
+</tbody>
+</table>
+<p>链路的等待期正好做一期的 5.5 第 3 条：<strong>把 157 张图的提示词全挖一遍</strong>，词库一上线就是热的。</p>
+<hr />
+<h2 id="02">十、待 02 拍板</h2>
+<ol>
+<li><strong>分类树</strong>用我上面那版，还是你来定几大类？</li>
+<li><strong>三级组合</strong>（单标签 / 标签块 / 整配方）都要，还是先做单标签 + 配方两级？</li>
+<li><strong>自然语言提示词</strong>（cuty 那 60 条）要不要一起收进库？</li>
+<li><strong>中文别名</strong>要不要（搜「鲸鳍耳」出 <code>feiyu_earfin</code>）？</li>
+<li><strong>隔离组</strong>默认锁住，这个设计可以吗？</li>
+</ol></div><p><a href="/files/d52ea48bd7ad2.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

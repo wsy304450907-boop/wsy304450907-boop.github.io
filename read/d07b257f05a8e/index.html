@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>官方-Base提示词指南 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 工坊 / 提示词库：Video Prompt Writing Guide (T2VA / I2VA / FL2VA / L2VA) 1. Task Overview T2VA : Builds a complete audiovisual timeline from text. I2VA : T2VA body + f">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/d07b257f05a8e/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="官方-Base提示词指南 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 工坊 / 提示词库：Video Prompt Writing Guide (T2VA / I2VA / FL2VA / L2VA) 1. Task Overview T2VA : Builds a complete audiovisual timeline from text. I2VA : T2VA body + f">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/d07b257f05a8e/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "官方-Base提示词指南", "description": "Video Prompt Writing Guide (T2VA / I2VA / FL2VA / L2VA) 1. Task Overview T2VA : Builds a complete audiovisual timeline from text. I2VA : T2VA body + first-frame instruction + a visual path that develops forward from the ", "inLanguage": "zh-CN", "dateModified": "2026-11-17", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/d07b257f05a8e/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 返回</a> · 工坊 / 提示词库</p><h1>官方-Base提示词指南</h1><p class="ssr-note">工坊 / 提示词库 · 更新 2026.11.17 · 原文 15736 字符 · MD</p><p class="ssr-lead">Video Prompt Writing Guide (T2VA / I2VA / FL2VA / L2VA) 1. Task Overview T2VA : Builds a complete audiovisual timeline from text. I2VA : T2VA body + first-frame instruction + a visual path that develops forward from the </p><div class="ssr-doc-body"><h2 id="1-task-overview">1. Task Overview</h2>
+<ul>
+<li><strong>T2VA</strong>: Builds a complete audiovisual timeline from text.</li>
+<li><strong>I2VA</strong>: T2VA body + first-frame instruction + a visual path that develops forward from the first frame.</li>
+<li><strong>FL2VA</strong>: T2VA body + first-and-last-frame instruction + a continuous path from the first frame to the last frame.</li>
+<li><strong>L2VA</strong>: T2VA body + last-frame instruction + a path that converges from a plausible preceding state to the last frame.</li>
+</ul>
+<h2 id="2-final-prompt-structure">2. Final Prompt Structure</h2>
+<h3 id="21-part-one-is-the-instruction">2.1 Part One Is the Instruction</h3>
+<p><strong>T2VA</strong> has no image-alignment instruction and begins directly with the three core fields.</p>
+<p><strong>I2VA</strong> always uses:</p>
+<pre><code class="language-text">For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+</code></pre>
+<p><strong>FL2VA</strong> always uses:</p>
+<pre><code class="language-text">How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the S.SS-second mark of the target video.
+</code></pre>
+<p><strong>L2VA</strong> always uses:</p>
+<pre><code class="language-text">How the reference pictures align with the target video — &lt;Picture 1&gt; (from [Shot N]) aligns with the S.SS-second mark of the target video.
+</code></pre>
+<p>Here, <code>N</code> is the index of the actual final shot, and <code>S.SS</code> is the effective video duration formatted to exactly two decimal places. The instruction must be the first line of the final prompt, followed by one blank line before the core fields.</p>
+<h3 id="22-part-two-contains-the-three-core-fields">2.2 Part Two Contains the Three Core Fields</h3>
+<pre><code class="language-text">integrated_multimodal_description: [Shot 1] ...
+
+overall_soundscape: ...
+
+non_diegetic_music: ...
+</code></pre>
+<ul>
+<li><strong>integrated_multimodal_description</strong>: Describes visuals, actions, shots, speakers, dialogue, singing, and diegetic audio along the timeline.</li>
+<li><strong>overall_soundscape</strong>: Summarizes ambient sound, physical action sounds, and non-verbal human sounds across the entire video.</li>
+<li><strong>non_diegetic_music</strong>: Describes background music that the characters cannot hear and only the audience can hear.</li>
+</ul>
+<h2 id="3-how-to-incorporate-keyframes-into-the-multimodal-description">3. How to Incorporate Keyframes into the Multimodal Description</h2>
+<h3 id="31-i2va-begin-from-the-image-and-develop-forward">3.1 I2VA: Begin from the Image and Develop Forward</h3>
+<p><code>&lt;Picture 1&gt;</code> is the actual first frame of the video at 0.00 seconds and belongs to <code>[Shot 1]</code>. The description should first establish the style, subjects, composition, and scene anchors in the image, then describe the next action. Character identity, clothing, colors, key objects, and spatial relationships should remain consistent.</p>
+<p>Recommended structure: <strong>first-frame anchor → action onset → continuous development → result or reaction</strong>.</p>
+<h3 id="32-fl2va-describe-the-path-between-the-first-and-last-frames">3.2 FL2VA: Describe the Path Between the First and Last Frames</h3>
+<p>Picture 1 is the opening, and Picture 2 is the ending. Focus on how the subject moves, how poses change, how objects are manipulated, how the composition evolves, and how the scene or lighting transitions.</p>
+<p>FL2VA generally favors a single shot so the model can interpolate continuously from the first frame to the last frame. Use multiple shots only when they are explicitly specified. The last frame must be reached by the final <code>[Shot N]</code> at the end of the video.</p>
+<p>Recommended structure: <strong>first-frame state → observable intermediate changes → progressively narrowing differences → last-frame state</strong>.</p>
+<h3 id="33-l2va-infer-the-opening-and-land-on-the-image-at-the-end">3.3 L2VA: Infer the Opening and Land on the Image at the End</h3>
+<p><code>&lt;Picture 1&gt;</code> is the final frame of the video and belongs to the last <code>[Shot N]</code>; it does not inherently belong to Shot 1. Infer a plausible earlier state from the user's intent and the last frame, then describe how the characters, objects, camera, and scene gradually approach the reference image.</p>
+<p>Recommended structure: <strong>plausible preceding state → explicit action and transition path → gradual convergence in the final shot → last-frame landing</strong>.</p>
+<h2 id="4-how-to-write-the-three-shared-core-sections">4. How to Write the Three Shared Core Sections</h2>
+<h3 id="41-develop-the-multimodal-description-along-the-timeline">4.1 Develop the Multimodal Description Along the Timeline</h3>
+<p><code>integrated_multimodal_description</code> is the main body of the rewritten prompt. Every detail should correspond to something visible or audible: visual style, initial composition, subject appearance and position, scene and key props, actions and reactions, shot changes, spoken language, and synchronized diegetic sound.</p>
+<p>At the beginning of <code>[Shot 1]</code>, state the overall style and initial composition. Common styles include <code>Cinematic</code>, <code>live-action</code>, <code>2D-animated</code>, <code>3D CG</code>, <code>claymation</code>, <code>watercolor</code>, and <code>vintage film</code>. For keyframe tasks, derive the style from the reference image; for T2VA, select it from the user's text.</p>
+<pre><code class="language-text">[Shot 1] Live-action, cinematic, a medium-wide shot frames...
+</code></pre>
+<h3 id="42-shots-and-cuts">4.2 Shots and Cuts</h3>
+<p>Do not add a timestamp to the first shot. Use sequential shot numbers for later shots, and begin each one with a strictly increasing cut time that falls within the video duration:</p>
+<pre><code class="language-text">[Shot 2] At 00:03.500, the camera cuts to...
+</code></pre>
+<p>For ordinary cuts, use <code>the camera cuts to</code>, <code>the shot cuts to</code>, <code>the shot transitions to</code>, <code>the shot changes to</code>, or <code>the shot switches to</code>. When explicitly requested by the user, cross-dissolve, fade, or wipe may also be used. A cut should introduce new information about the subject, space, state, viewpoint, or time. If only the distance or a slight angle needs to change, prefer camera motion.</p>
+<h3 id="43-camera-motion-motion-type-amplitude-speed">4.3 Camera Motion: Motion Type + Amplitude + Speed</h3>
+<p>A complete camera-motion expression has three dimensions: the <strong>motion type</strong> defines how the camera moves, <strong>amplitude</strong> defines the range of compositional change, and <strong>speed</strong> defines the pacing of that change. Add amplitude and speed only when they are meaningful; medium amplitude and normal speed are usually omitted.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Available Expression</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motion type</td>
+<td><code>Zoom In / Zoom Out</code></td>
+<td>The focal length changes while the camera body remains stationary</td>
+</tr>
+<tr>
+<td>Motion type</td>
+<td><code>Push In / Pull Out</code></td>
+<td>The camera moves forward / backward</td>
+</tr>
+<tr>
+<td>Motion type</td>
+<td><code>Pan Left / Pan Right</code></td>
+<td>The camera remains in place while the lens pivots horizontally</td>
+</tr>
+<tr>
+<td>Motion type</td>
+<td><code>Truck Left / Truck Right</code></td>
+<td>The camera translates horizontally</td>
+</tr>
+<tr>
+<td>Motion type</td>
+<td><code>Tilt Up / Tilt Down</code></td>
+<td>The camera remains in place while the lens pivots vertically</td>
+</tr>
+<tr>
+<td>Motion type</td>
+<td><code>Pedestal Up / Pedestal Down</code></td>
+<td>The entire camera moves upward / downward</td>
+</tr>
+<tr>
+<td>Motion type</td>
+<td><code>Arc Shot</code></td>
+<td>The camera moves in an arc around the subject</td>
+</tr>
+<tr>
+<td>Motion type</td>
+<td><code>Tracking Shot</code></td>
+<td>The camera follows a moving subject</td>
+</tr>
+<tr>
+<td>Motion type</td>
+<td><code>Static Shot</code></td>
+<td>The camera position and lens remain still</td>
+</tr>
+<tr>
+<td>Motion type</td>
+<td><code>Shake Slightly / Shake Strongly</code></td>
+<td>Slight / strong camera shake</td>
+</tr>
+<tr>
+<td>Motion type</td>
+<td><code>POV</code></td>
+<td>The subject's point of view</td>
+</tr>
+<tr>
+<td>Motion type</td>
+<td><code>Roll Clockwise / Roll Counterclockwise</code></td>
+<td>The camera rolls clockwise / counterclockwise around the lens axis</td>
+</tr>
+<tr>
+<td>Amplitude</td>
+<td><code>with small amplitude</code></td>
+<td>Small-range change</td>
+</tr>
+<tr>
+<td>Amplitude</td>
+<td><code>with large amplitude</code></td>
+<td>Large-range change</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td><code>at slow speed</code></td>
+<td>Slow movement</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td><code>at fast speed</code></td>
+<td>Fast movement</td>
+</tr>
+</tbody>
+</table>
+<p>Camera motion should be written as a natural English action within the shot, rather than stacked as separate labels at the end of a sentence:</p>
+<pre><code class="language-text">The camera pushes in with small amplitude at slow speed toward the folded letter in her hands.
+The camera pans right with large amplitude at fast speed, revealing the open doorway.
+The camera holds a static shot as the runner exits the frame.
+</code></pre>
+<h3 id="44-speakers-dialogue-and-singing">4.4 Speakers, Dialogue, and Singing</h3>
+<p>Subjects who speak, sing, or produce an off-screen human voice use stable IDs such as <code>(S1)</code> and <code>(S2)</code>. When multiple already-numbered speakers speak or sing together, use a compound ID such as <code>(S1,S2)</code>. A speaker keeps the same ID across shots; characters who never vocalize receive no speaker ID.</p>
+<p>When a speaker first appears, provide enough information from the visual and audio context to establish a stable identity, such as character type, age, gender, whether the person is on-screen, pitch, timbre, speaking rate, or accent. Place the speaker's identifying phrase, ID, action, and delivery outside <code>&lt;d&gt;</code>. Inside <code>&lt;d&gt;</code>, include only the language tag and the actual user-provided spoken content. Preserve every original word and punctuation mark verbatim; do not translate or rewrite them.</p>
+<pre><code class="language-text">The young woman with a quiet, breathy voice (S1) says: &lt;d&gt;[English] I get off at the next station.&lt;/d&gt;
+The two children (S1,S2) shout together, &lt;d&gt;[English] Wait for us!&lt;/d&gt;
+</code></pre>
+<p>For voiceover, use the exact phrase <code>says in an off-screen voiceover</code>. Immediately after every voiceover <code>&lt;d&gt;</code> block, state that the corresponding on-screen character's lips remain closed:</p>
+<pre><code class="language-text">The man (S1) says in an off-screen voiceover: &lt;d&gt;[English] I still remember that road.&lt;/d&gt; while his lips remain completely closed.
+</code></pre>
+<p>When the same line of dialogue or lyrics crosses a cut, use <code>&lt;scenetrans&gt;</code> at the connecting points in both parts and explicitly state that the audio continues across the cut. Use <code>&lt;cutoff&gt;</code> when speech is truncated by the end of the video. Continuity may be expressed with <code>continues seamlessly across the cut</code>, <code>continues uninterrupted into the next shot</code>, <code>carries over from the previous shot</code>, or <code>remains audible across the transition</code>.</p>
+<h3 id="45-on-screen-text">4.5 On-Screen Text</h3>
+<p>Place any banner, sign, label, subtitle, or neon text that is actually visible on screen in English double quotation marks. Preserve the original text and punctuation verbatim, without translation.</p>
+<pre><code class="language-text">A red neon sign reading &quot;营业中&quot; glows above the doorway.
+</code></pre>
+<h3 id="46-overall_soundscape">4.6 overall_soundscape</h3>
+<p>Use 1–4 English sentences in one continuous paragraph to summarize the ambient sound, physical action sounds, and non-verbal human sounds across the full video, such as wind, rain, traffic, footsteps, fabric movement, impacts, breathing, laughter, or panting. Dialogue, singing, and diegetic music already belong in the multimodal description and should not be repeated here. Use <code>N/A</code> only when the user explicitly requests complete silence throughout the video.</p>
+<pre><code class="language-text">overall_soundscape: Steady rain taps against the café windows while low room ambience continues underneath. The entrance bell rings once, followed by wet footsteps and the soft scrape of a chair.
+</code></pre>
+<h3 id="47-non_diegetic_music">4.7 non_diegetic_music</h3>
+<p>Use 1–3 English sentences to describe background music that the characters cannot hear and only the audience can hear. Focus on instrumentation, speed, rhythm, and dynamic changes; do not use abstract mood words or explain the emotional function of the score. Singing, instruments, radio, television, or phone music audible to the characters are diegetic events and should appear in the multimodal description. Use <code>N/A</code> when there is no non-diegetic music.</p>
+<pre><code class="language-text">non_diegetic_music: Sparse piano notes at a slow tempo, joined by sustained low strings that gradually increase in volume before fading out.
+</code></pre>
+<h2 id="5-cases">5. Cases</h2>
+<h3 id="case-1-t2va">Case 1: T2VA</h3>
+<p>With no reference image, construct the complete timeline directly from the text. You may add scene, character, action, and sound details that remain consistent with the user's intent.</p>
+<pre><code class="language-text">integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium-wide shot frames a baker opening the shutters of a small street bakery before sunrise. The camera pushes in with small amplitude at slow speed as the middle-aged baker with a calm, slightly raspy voice (S1) places a fresh loaf on the wooden counter and says: &lt;d&gt;[English] First batch of the morning.&lt;/d&gt; [Shot 2] At 00:05.000, the camera cuts to a close-up of steam rising from the sliced bread while the baker's final words carry over from the previous shot.
+
+overall_soundscape: Wooden shutters scrape open over a quiet street as trays clink softly inside the bakery. The doorbell rings once, followed by light footsteps and the crisp sound of bread being sliced.
+
+non_diegetic_music: A soft acoustic-guitar pattern at a moderate tempo, joined by sparse upright-bass notes and a gentle fade at the end.
+</code></pre>
+<h3 id="case-2-i2va">Case 2: I2VA</h3>
+<p>Write the first-frame instruction first, then use the subject, composition, and scene in Picture 1 as the starting point of Shot 1 before describing how the scene continues to develop.</p>
+<pre><code class="language-text">For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, the young woman shown in &lt;Picture 1&gt; remains beside the rain-covered train window, preserving her appearance, clothing, seat position, and the carriage layout. The camera trucks right with small amplitude at slow speed as she lifts her gaze from the folded letter toward the passing city lights. Her reflection moves across the glass while the quiet, breathy young woman (S1) says: &lt;d&gt;[English] I get off at the next station.&lt;/d&gt; She folds the letter along its existing crease.
+
+overall_soundscape: The train wheels produce a steady metallic rhythm beneath a low ventilation hum. Rain ticks against the window while paper rustles softly in her hands.
+
+non_diegetic_music: Sustained cello notes at a slow tempo with widely spaced piano tones, gradually decreasing in volume.
+</code></pre>
+<h3 id="case-3-fl2va">Case 3: FL2VA</h3>
+<p>The two images anchor the opening and ending respectively. The body should not repeat two static image descriptions; instead, it should supply the motion path that connects them. The following example is an eight-second single shot.</p>
+<pre><code class="language-text">How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 8.00-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a rain-soaked cyclist begins in the position and framing established by Picture 1, holding a closed black umbrella beside a silver bicycle. The camera pulls out with small amplitude at slow speed as she releases the bicycle handle, raises the umbrella above her shoulder, and presses the runner upward until the canopy opens. Water rolls from the expanding fabric while she steps beneath it, rotates the handle into the final angle, and settles into the pose, spacing, and composition established by Picture 2 at the end of the shot.
+
+overall_soundscape: Rain falls steadily on the pavement, followed by the metallic click of the umbrella runner and the soft snap of the canopy opening. Water drips from the bicycle frame as distant traffic passes.
+
+non_diegetic_music: N/A
+</code></pre>
+<h3 id="case-4-l2va">Case 4: L2VA</h3>
+<p>The image anchors only the final moment. First establish a compatible earlier state, then let the actions, object states, and composition gradually land on Picture 1 in the final shot. The following example is a six-second single shot.</p>
+<pre><code class="language-text">How the reference pictures align with the target video — &lt;Picture 1&gt; (from [Shot 1]) aligns with the 6.00-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a close shot begins with an intact drinking glass near the edge of a dark wooden table, while the same hand and sleeve visible in &lt;Picture 1&gt; approach from the right. The camera pushes in with small amplitude at slow speed as the fingertips strike the rim. The glass tips, falls, and hits the floor with a sharp impact; cracks spread through it as fragments slide outward. Toward the end, the moving pieces lose momentum and settle into the exact broken arrangement, hand position, camera angle, lighting, and final composition established by &lt;Picture 1&gt;.
+
+overall_soundscape: Fingertips tap the glass before it scrapes across the tabletop, falls, and breaks with a sharp crash. Small fragments scatter and gradually stop sliding across the floor.
+
+non_diegetic_music: A low electronic pulse at a slow tempo, ending immediately after the glass breaks.
+</code></pre></div><p><a href="/files/d07b257f05a8e.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

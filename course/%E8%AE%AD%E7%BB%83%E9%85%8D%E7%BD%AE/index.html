@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>训练配置 · 工坊 · 深蓝档案</title>
+<meta name="description" content="训练配置：LoRA 训练 TOML，共 39 篇文档（earlora_sdxl、eyja_sdxl、feet2_sdxl、feet_sdxl、feiyu_body_sdxl、feiyu_full_sdxl）。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/course/%E8%AE%AD%E7%BB%83%E9%85%8D%E7%BD%AE/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="训练配置 · 工坊 · 深蓝档案">
+<meta property="og:description" content="训练配置：LoRA 训练 TOML，共 39 篇文档（earlora_sdxl、eyja_sdxl、feet2_sdxl、feet_sdxl、feiyu_body_sdxl、feiyu_full_sdxl）。">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/course/%E8%AE%AD%E7%BB%83%E9%85%8D%E7%BD%AE/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "训练配置", "url": "https://wsy304450907-boop.github.io/course/%E8%AE%AD%E7%BB%83%E9%85%8D%E7%BD%AE/", "description": "LoRA 训练 TOML", "isPartOf": "https://wsy304450907-boop.github.io/#website", "about": {"@id": "https://wsy304450907-boop.github.io/#person"}, "hasPart": [{"@type": "CreativeWork", "name": "earlora_sdxl", "url": "https://wsy304450907-boop.github.io/read/d2ee08ac53c42/"}, {"@type": "CreativeWork", "name": "eyja_sdxl", "url": "https://wsy304450907-boop.github.io/read/d8664456966a4/"}, {"@type": "CreativeWork", "name": "feet2_sdxl", "url": "https://wsy304450907-boop.github.io/read/d2ef779a4d34e/"}, {"@type": "CreativeWork", "name": "feet_sdxl", "url": "https://wsy304450907-boop.github.io/read/d5ec03d3de9f8/"}, {"@type": "CreativeWork", "name": "feiyu_body_sdxl", "url": "https://wsy304450907-boop.github.io/read/d8e96c2ff590b/"}, {"@type": "CreativeWork", "name": "feiyu_full_sdxl", "url": "https://wsy304450907-boop.github.io/read/d7a59b0de0ee6/"}, {"@type": "CreativeWork", "name": "feiyu_sdxl", "url": "https://wsy304450907-boop.github.io/read/d831a678dfecd/"}, {"@type": "CreativeWork", "name": "feiyu_v2_sdxl", "url": "https://wsy304450907-boop.github.io/read/db61a776ba86d/"}, {"@type": "CreativeWork", "name": "feiyu_v3_sdxl", "url": "https://wsy304450907-boop.github.io/read/dd6672d8b1b0d/"}, {"@type": "CreativeWork", "name": "ganyu_sdxl", "url": "https://wsy304450907-boop.github.io/read/d29747bc15b9c/"}, {"@type": "CreativeWork", "name": "illus_body", "url": "https://wsy304450907-boop.github.io/read/d277dc80eedfe/"}, {"@type": "CreativeWork", "name": "illus_ear2", "url": "https://wsy304450907-boop.github.io/read/d0ed61f7f0b43/"}, {"@type": "CreativeWork", "name": "illus_feet", "url": "https://wsy304450907-boop.github.io/read/de694ff8c94e0/"}, {"@type": "CreativeWork", "name": "illus_feet3", "url": "https://wsy304450907-boop.github.io/read/dd7bafb58252a/"}, {"@type": "CreativeWork", "name": "illus_hand2", "url": "https://wsy304450907-boop.github.io/read/da2d72596f6e6/"}, {"@type": "CreativeWork", "name": "illus_lowangle", "url": "https://wsy304450907-boop.github.io/read/d6f498def1c68/"}, {"@type": "CreativeWork", "name": "illus_persp", "url": "https://wsy304450907-boop.github.io/read/d6115cfacc303/"}, {"@type": "CreativeWork", "name": "illus_profile", "url": "https://wsy304450907-boop.github.io/read/dc3f36434990c/"}, {"@type": "CreativeWork", "name": "illus_sdxl", "url": "https://wsy304450907-boop.github.io/read/d42b0e0291109/"}, {"@type": "CreativeWork", "name": "illus_skin", "url": "https://wsy304450907-boop.github.io/read/d0e9859eaf1f4/"}, {"@type": "CreativeWork", "name": "illus_style", "url": "https://wsy304450907-boop.github.io/read/d3885db14e365/"}, {"@type": "CreativeWork", "name": "miku_sdxl", "url": "https://wsy304450907-boop.github.io/read/d13187eeef423/"}, {"@type": "CreativeWork", "name": "realvis_face", "url": "https://wsy304450907-boop.github.io/read/d94534af0ad72/"}, {"@type": "CreativeWork", "name": "rem_sdxl", "url": "https://wsy304450907-boop.github.io/read/d41ade791e419/"}, {"@type": "CreativeWork", "name": "zero_two_sdxl", "url": "https://wsy304450907-boop.github.io/read/d60d94186f2c7/"}, {"@type": "CreativeWork", "name": "feiyu_anima_body_v1", "url": "https://wsy304450907-boop.github.io/read/d731dfa35b5ab/"}, {"@type": "CreativeWork", "name": "feiyu_anima_ear_v1", "url": "https://wsy304450907-boop.github.io/read/ddbdddc3555fc/"}, {"@type": "CreativeWork", "name": "feiyu_anima_face_v1", "url": "https://wsy304450907-boop.github.io/read/d91bbd7d2b8e1/"}, {"@type": "CreativeWork", "name": "feiyu_anima_hand_v1", "url": "https://wsy304450907-boop.github.io/read/d4889de157040/"}, {"@type": "CreativeWork", "name": "feiyu_anima_style_v1", "url": "https://wsy304450907-boop.github.io/read/d46a9cf95e796/"}, {"@type": "CreativeWork", "name": "lumina_body", "url": "https://wsy304450907-boop.github.io/read/d827c8957f474/"}, {"@type": "CreativeWork", "name": "lumina_ear", "url": "https://wsy304450907-boop.github.io/read/d54e55e17fa9e/"}, {"@type": "CreativeWork", "name": "lumina_hand", "url": "https://wsy304450907-boop.github.io/read/d28e68e99c792/"}, {"@type": "CreativeWork", "name": "lumina_style", "url": "https://wsy304450907-boop.github.io/read/d9310c5ec16aa/"}, {"@type": "CreativeWork", "name": "rv_body", "url": "https://wsy304450907-boop.github.io/read/da899edf7fdc8/"}, {"@type": "CreativeWork", "name": "rv_ear", "url": "https://wsy304450907-boop.github.io/read/d99d83bd3e283/"}, {"@type": "CreativeWork", "name": "rv_hand", "url": "https://wsy304450907-boop.github.io/read/d226a9066df3a/"}, {"@type": "CreativeWork", "name": "rv_style", "url": "https://wsy304450907-boop.github.io/read/dcd087a91c1cf/"}, {"@type": "CreativeWork", "name": "rv_toon", "url": "https://wsy304450907-boop.github.io/read/dadb17f5d798b/"}]}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 工坊</a> · 工坊</p><h1>训练配置</h1><p class="ssr-lead">LoRA 训练 TOML。胶卷拆开了，39 篇都在下面；点任意一篇进入纸面阅读。</p><h3><a href="/read/d2ee08ac53c42/">earlora_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d8664456966a4/">eyja_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d2ef779a4d34e/">feet2_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d5ec03d3de9f8/">feet_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d8e96c2ff590b/">feiyu_body_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d7a59b0de0ee6/">feiyu_full_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d831a678dfecd/">feiyu_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/db61a776ba86d/">feiyu_v2_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/dd6672d8b1b0d/">feiyu_v3_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d29747bc15b9c/">ganyu_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d277dc80eedfe/">illus_body</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d0ed61f7f0b43/">illus_ear2</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/de694ff8c94e0/">illus_feet</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/dd7bafb58252a/">illus_feet3</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.16</span></p><h3><a href="/read/da2d72596f6e6/">illus_hand2</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d6f498def1c68/">illus_lowangle</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.16</span></p><h3><a href="/read/d6115cfacc303/">illus_persp</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/dc3f36434990c/">illus_profile</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.16</span></p><h3><a href="/read/d42b0e0291109/">illus_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d0e9859eaf1f4/">illus_skin</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.16</span></p><h3><a href="/read/d3885db14e365/">illus_style</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.16</span></p><h3><a href="/read/d13187eeef423/">miku_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d94534af0ad72/">realvis_face</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/d41ade791e419/">rem_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d60d94186f2c7/">zero_two_sdxl</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.15</span></p><h3><a href="/read/d731dfa35b5ab/">feiyu_anima_body_v1</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/ddbdddc3555fc/">feiyu_anima_ear_v1</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/d91bbd7d2b8e1/">feiyu_anima_face_v1</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/d4889de157040/">feiyu_anima_hand_v1</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/d46a9cf95e796/">feiyu_anima_style_v1</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/d827c8957f474/">lumina_body</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/d54e55e17fa9e/">lumina_ear</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/d28e68e99c792/">lumina_hand</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/d9310c5ec16aa/">lumina_style</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/da899edf7fdc8/">rv_body</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/d99d83bd3e283/">rv_ear</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/d226a9066df3a/">rv_hand</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/dcd087a91c1cf/">rv_style</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p><h3><a href="/read/dadb17f5d798b/">rv_toon</a></h3><p>TOML 训练配置 <span class="ssr-note">·  · 2026.10.17</span></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

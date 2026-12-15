@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen-Image迁移记录 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 工坊 / 工程档案：Qwen-Image 迁移记录（2026-10-18） 为什么迁 SDXL（Illustrious / RealVisXL）的三条架构限制， 调参解决不了 ： 权重预算 1.2 —— 超了直接崩（碎片 / 纯灰 / 噪点）； 负面 77 token —— 超过 350 字符毁条件； 手部结构弱 ——">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/dcbb304b94478/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qwen-Image迁移记录 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 工坊 / 工程档案：Qwen-Image 迁移记录（2026-10-18） 为什么迁 SDXL（Illustrious / RealVisXL）的三条架构限制， 调参解决不了 ： 权重预算 1.2 —— 超了直接崩（碎片 / 纯灰 / 噪点）； 负面 77 token —— 超过 350 字符毁条件； 手部结构弱 ——">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/dcbb304b94478/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Qwen-Image迁移记录", "description": "Qwen-Image 迁移记录（2026-10-18） 为什么迁 SDXL（Illustrious / RealVisXL）的三条架构限制， 调参解决不了 ： 权重预算 1.2 —— 超了直接崩（碎片 / 纯灰 / 噪点）； 负面 77 token —— 超过 350 字符毁条件； 手部结构弱 —— 只能靠姿势设计绕，出十张挑一张。 环境修复（ComfyUI 补齐） 缺的依赖 （当初装到一半断了）： 启动 ： 计划任务名 dsh-com", "inLanguage": "zh-CN", "dateModified": "2026-10-17", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/dcbb304b94478/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 返回</a> · 工坊 / 工程档案</p><h1>Qwen-Image迁移记录</h1><p class="ssr-note">工坊 / 工程档案 · 更新 2026.10.17 · 原文 2622 字符 · MD</p><p class="ssr-lead">Qwen-Image 迁移记录（2026-10-18） 为什么迁 SDXL（Illustrious / RealVisXL）的三条架构限制， 调参解决不了 ： 权重预算 1.2 —— 超了直接崩（碎片 / 纯灰 / 噪点）； 负面 77 token —— 超过 350 字符毁条件； 手部结构弱 —— 只能靠姿势设计绕，出十张挑一张。 环境修复（ComfyUI 补齐） 缺的依赖 （当初装到一半断了）： 启动 ： 计划任务名 dsh-com</p><div class="ssr-doc-body"><h2 id="_1">为什么迁</h2>
+<p>SDXL（Illustrious / RealVisXL）的三条架构限制，<strong>调参解决不了</strong>：<br />
+1. <strong>权重预算 ~1.2</strong> —— 超了直接崩（碎片 / 纯灰 / 噪点）；<br />
+2. <strong>负面 77 token</strong> —— 超过 350 字符毁条件；<br />
+3. <strong>手部结构弱</strong> —— 只能靠姿势设计绕，出十张挑一张。</p>
+<h2 id="comfyui">环境修复（ComfyUI 补齐）</h2>
+<p><strong>缺的依赖</strong>（当初装到一半断了）：</p>
+<pre><code>comfy_aimdo      → pip install comfy-aimdo==0.5.6  **必须走官方源**（清华源 403）
+safetensors、comfy_kitchen 等 → pip install -r E:\ComfyUI-app\requirements.txt -i https://pypi.org/simple
+</code></pre>
+<p><strong>启动</strong>：</p>
+<pre><code class="language-powershell">E:\comfy-venv\Scripts\python.exe E:\ComfyUI-app\main.py --listen 127.0.0.1 --port 8188
+</code></pre>
+<p>计划任务名 <code>dsh-comfyui</code>（S4U 身份）。</p>
+<h2 id="_2">模型路径</h2>
+<pre><code>unet   E:\ComfyUI-app\models\diffusion_models\qwen-image-Q4_K_M.gguf            12460 MB
+clip   E:\ComfyUI-app\models\text_encoders\qwen_2.5_vl_7b_fp8_scaled.safetensors  8950 MB
+vae    E:\ComfyUI-app\models\vae\qwen_image_vae.safetensors                        242 MB
+lora   E:\ComfyUI-app\models\loras\Qwen-Image-Lightning-8steps-V1.0.safetensors   1620 MB
+</code></pre>
+<h2 id="api">可用的最小工作流（API 调用）</h2>
+<pre><code>UnetLoaderGGUF          → unet_name: qwen-image-Q4_K_M.gguf
+CLIPLoader              → clip_name: qwen_2.5_vl_7b_fp8_scaled.safetensors, type: qwen_image
+VAELoader               → vae_name: qwen_image_vae.safetensors
+LoraLoaderModelOnly     → lora_name: Qwen-Image-Lightning-8steps-V1.0.safetensors, strength 1.0
+CLIPTextEncode ×2       → 中文提示词（正/负）
+EmptyLatentImage        → 1024 x 1365
+KSampler                → steps 8, cfg 1.0, sampler euler, scheduler simple, denoise 1.0
+VAEDecode → SaveImage
+</code></pre>
+<p><strong>注意</strong>：用 Lightning LoRA 时 <strong>cfg 必须 1.0、steps 8</strong>，否则会糊。</p>
+<h2 id="2026-10-18">首测结果（2026-10-18）</h2>
+<p><strong>一张过</strong>，全部命中：<br />
+- 鲸鳍耳（深蓝身 + 白下缘扇形）✔<br />
+- 头顶鳍状呆毛 ✔<br />
+- <strong>完整的鲸鱼尾巴（带斑点）</strong> ✔<br />
+- 深蓝长发、女仆裙 + 白荷叶边围裙 ✔<br />
+- <strong>手：五指清晰、长短正常</strong> ✔<br />
+- 二次元脸 + 干净手绘线稿 ✔<br />
+- 中文提示词直出，无需翻译标签 ✔</p>
+<p><strong>结论</strong>：<strong>SDXL 那套可以退役了。</strong> Qwen 一次就过了 SDXL 折腾一整天的坎。</p>
+<h2 id="_3">待办</h2>
+<ol>
+<li><strong>重训 LoRA</strong>（大肥鱼的耳朵、手、身材、画风）—— 269 张数据集可直接复用；</li>
+<li><strong>补手绘厚涂的笔触</strong> —— 目前偏干净线稿，需要加笔触提示词或训画风 LoRA；</li>
+<li>建立 ComfyUI 的批量出图脚本。</li>
+</ol>
+<h2 id="2026-10-18_1">精度提升（2026-10-18 第二轮）</h2>
+<p><strong>问题</strong>：首测那张虽然人体对，但<strong>整体精度低</strong>（细节少、发丝糊、布料平）。</p>
+<p><strong>三个原因</strong>：<br />
+| 原因 | 影响 | 修法 |<br />
+| --- | --- | --- |<br />
+| <strong>Q4_K_M 是 4bit 量化</strong> | 细节信息量天然少 | 只能换 Q8_0 / fp8 模型（要重下） |<br />
+| <strong>Lightning 8 步太少</strong> | 采样不足，细节没长出来 | <strong>去掉 Lightning，28~30 步</strong> |<br />
+| <strong>1024 分辨率偏低</strong> | 像素不够铺细节 | <strong>1280x1707</strong> |</p>
+<p><strong>本轮只做了后两项（不换模型）</strong>：</p>
+<pre><code>去掉 LoraLoaderModelOnly（Lightning）
+steps 28 / cfg 4.0 / euler / simple
+1280 x 1707
+</code></pre>
+<p><strong>结果</strong>：<strong>精度明显提升</strong> —— 布料褶皱、荷叶边层次、发丝、脸部高光都出来了，双手捧杯五指清楚。</p>
+<p><strong>仍存在的问题</strong>：<br />
+1. <strong>呆毛被画成小鲸尾</strong>（提示词里「鲸鳍状呆毛」被模型理解偏了）→ 改用「一根翘起的呆毛」并加负面「鲸尾出现在头顶」；<br />
+2. <strong>笔触偏干净线稿</strong>，不是厚涂肌理 → 提示词加 <code>厚涂笔触 / 可见绘画肌理 / 颜料堆叠</code>；<br />
+3. <strong>Q4 量化的天花板</strong> → 若要再上一个台阶，需要换 <strong>Q8_0</strong>（约 20 GB）或 fp8 版本。</p>
+<p><strong>采样参数（已验证）</strong>：</p>
+<pre><code>steps 28 / cfg 4.0 / sampler euler / scheduler simple / denoise 1.0
+分辨率 1280x1707（竖图）
+</code></pre></div><p><a href="/files/dcbb304b94478.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

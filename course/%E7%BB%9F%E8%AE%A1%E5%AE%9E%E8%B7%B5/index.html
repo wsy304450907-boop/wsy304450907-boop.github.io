@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>统计实践 · 学习 · 深蓝档案</title>
+<meta name="description" content="统计实践：统计 · 气候观测与预报检验，共 4 篇文档（README、README、Contingency_Table_Report、README）。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/course/%E7%BB%9F%E8%AE%A1%E5%AE%9E%E8%B7%B5/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="统计实践 · 学习 · 深蓝档案">
+<meta property="og:description" content="统计实践：统计 · 气候观测与预报检验，共 4 篇文档（README、README、Contingency_Table_Report、README）。">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/course/%E7%BB%9F%E8%AE%A1%E5%AE%9E%E8%B7%B5/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "统计实践", "url": "https://wsy304450907-boop.github.io/course/%E7%BB%9F%E8%AE%A1%E5%AE%9E%E8%B7%B5/", "description": "统计 · 气候观测与预报检验", "isPartOf": "https://wsy304450907-boop.github.io/#website", "about": {"@id": "https://wsy304450907-boop.github.io/#person"}, "hasPart": [{"@type": "CreativeWork", "name": "README", "url": "https://wsy304450907-boop.github.io/read/da2998d7e2f50/"}, {"@type": "CreativeWork", "name": "README", "url": "https://wsy304450907-boop.github.io/read/de8c77ae8278c/"}, {"@type": "CreativeWork", "name": "Contingency_Table_Report", "url": "https://wsy304450907-boop.github.io/read/d0f4e2f97b94a/"}, {"@type": "CreativeWork", "name": "README", "url": "https://wsy304450907-boop.github.io/read/de23a1b8048dd/"}]}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/reading/">← 学习区</a> · 学习</p><h1>统计实践</h1><p class="ssr-lead">统计 · 气候观测与预报检验。胶卷拆开了，4 篇都在下面；点任意一篇进入纸面阅读。</p><h3><a href="/read/da2998d7e2f50/">README</a></h3><p>Stats Practicals · 作业总目录 MT2NSM/MTMFMD Statistics Practicals 的全部作业，一次 session 一个子文件夹。 以后新的 exercise 直接在这里建 Session 03 xxx/ ，保持同样的结构： -- Session 01 · Practical 2 · RUAO 气候数据分析 数据 ： ClimObs 1918to2020.csv — 1918–2020 年 RUA <span class="ssr-note">·  · 2026.11.23</span></p><h3><a href="/read/de8c77ae8278c/">README</a></h3><p>Session 01 · RUAO 季节性气候观测数据分析 Reading University Atmospheric Observatory (RUAO) 1918–2020 年季节平均气候数据。 文件夹结构 约定 ：每做一次 session 就新建一个 Session XX 文件夹，数据、脚本、图全放里面，不混到别的 session。 在 Spyder 里设工作目录 两种方式，任选： 菜单 ： File → Working Dir <span class="ssr-note">·  · 2026.11.09</span></p><h3><a href="/read/d0f4e2f97b94a/">Contingency_Table_Report</a></h3><p>Contingency Table Analysis of 2012 Temperature Forecasts Met Office mobile app forecasts (24-hour and 72-hour lead time) verified against RUAO observations 1. Data and Method Daily 15:00 temperature forecasts for the yea <span class="ssr-note">·  · 2026.11.26</span></p><h3><a href="/read/de23a1b8048dd/">README</a></h3><p>Session 02 · Forecast Verification（预报检验） Met Office 手机 App 对 2012 年每天 15 时气温的预报，对比 RUAO 同日观测。 两种提前时间： 24 小时 和 72 小时 。 文件夹结构 数据说明 列 含义 --- --- day 年积日 1–366（2012 是闰年） fcst 15 时预报气温（°C， 整数 ） obs 15 时观测气温（°C， 1 位小数 ） 缺测用 na <span class="ssr-note">·  · 2026.11.18</span></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

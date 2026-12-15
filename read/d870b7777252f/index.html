@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云物理-第2讲-课堂笔记 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 学习 / 云物理：云物理第 2 讲 · 课堂笔记（带注释） 依据讲义《From cloud droplet to raindrop》（MT2APNU · Cloud Physics · NUIST–Reading Academy，45 页）整理。 按课堂流程分 A/B 两段，每段配注释（💡 注）：说明这一步为什么重要">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/d870b7777252f/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="云物理-第2讲-课堂笔记 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 学习 / 云物理：云物理第 2 讲 · 课堂笔记（带注释） 依据讲义《From cloud droplet to raindrop》（MT2APNU · Cloud Physics · NUIST–Reading Academy，45 页）整理。 按课堂流程分 A/B 两段，每段配注释（💡 注）：说明这一步为什么重要">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/d870b7777252f/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "云物理-第2讲-课堂笔记", "description": "云物理第 2 讲 · 课堂笔记（带注释） 依据讲义《From cloud droplet to raindrop》（MT2APNU · Cloud Physics · NUIST–Reading Academy，45 页）整理。 按课堂流程分 A/B 两段，每段配注释（💡 注）：说明这一步为什么重要、推导的关键在哪、哪里最容易混淆。 -- 课前：一张全景图 这节课要回答的问题只有一个： 一朵云里的 10 µm 云滴，怎么在 20–30 ", "inLanguage": "zh-CN", "dateModified": "2026-11-09", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/d870b7777252f/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/reading/">← 返回</a> · 学习 / 云物理</p><h1>云物理-第2讲-课堂笔记</h1><p class="ssr-note">学习 / 云物理 · 更新 2026.11.09 · 原文 8707 字符 · MD / HTML / PDF / DOCX</p><p class="ssr-lead">云物理第 2 讲 · 课堂笔记（带注释） 依据讲义《From cloud droplet to raindrop》（MT2APNU · Cloud Physics · NUIST–Reading Academy，45 页）整理。 按课堂流程分 A/B 两段，每段配注释（💡 注）：说明这一步为什么重要、推导的关键在哪、哪里最容易混淆。 -- 课前：一张全景图 这节课要回答的问题只有一个： 一朵云里的 10 µm 云滴，怎么在 20–30 </p><div class="ssr-doc-body"><blockquote>
+<p>依据讲义《From cloud droplet to raindrop》（MT2APNU · Cloud Physics · NUIST–Reading Academy，45 页）整理。<br />
+按课堂流程分 A/B 两段，每段配注释（💡 注）：说明这一步为什么重要、推导的关键在哪、哪里最容易混淆。</p>
+</blockquote>
+<hr />
+<h2 id="_1">课前：一张全景图</h2>
+<p>这节课要回答的问题只有一个：<strong>一朵云里的 10 µm 云滴，怎么在 20–30 分钟内长成 1 mm 的雨滴？</strong></p>
+<ul>
+<li>尺寸差 100 倍，体积差 <strong>10⁶ 倍</strong>（体积比 = 尺寸比的立方：100³ = 10⁶）。</li>
+<li>这个时间尺度（20–30 分钟）就是全部理论要接受的检验。</li>
+</ul>
+<p>💡 注：这句「体积差一百万倍」不是修辞，是整个讲义的驱动力。后面所有推导都在回答「补充这一百万倍水汽要多长时间」，以及「单一机制够不够」。</p>
+<hr />
+<h2 id="0">0 · 承上：上节课留下了什么</h2>
+<p>上节课讲了云滴的诞生（科勒曲线）：</p>
+<ul>
+<li>曲率效应（curvature）<strong>抬高</strong>、溶质效应（solute）<strong>压低</strong>液滴的平衡水汽压；两者相乘就是科勒曲线。</li>
+<li>S 低于临界过饱和 S* 时，粒子只是霾滴（haze）；超过 S* 才被<strong>活化（activation）</strong>。</li>
+<li>一朵年轻云的典型状态：<strong>每 cm³ 约 100–1000 个液滴，r ≈ 5–10 µm</strong>。</li>
+</ul>
+<p>💡 注：这节课的起点就是「已经活化的液滴」。所以后面讲扩散增长时，起始条件可以直接用 S &gt; 1，不用再从气溶胶核讲起。</p>
+<p><strong>今天的路线</strong>（与第 1 讲同样的节奏：物理图像 → 方程 → 数字 → 测验）：</p>
+<table>
+<thead>
+<tr>
+<th>段</th>
+<th>时间</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0–45 min</td>
+<td>四种增长过程、暖云/冷云、冰相三过程</td>
+</tr>
+<tr>
+<td>B</td>
+<td>45–90 min</td>
+<td>扩散增长推导、末速度、碰撞并合、暖雨实践</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="a-045">一、A 部分（0–45 分钟）：先认识「增长的四种工具」</h2>
+<h3 id="11">1.1 增长工具箱</h3>
+<p>一个云粒子长大的方式只有四种，按<strong>相遇的两方</strong>可以列成一张表：</p>
+<table>
+<thead>
+<tr>
+<th>相遇的双方</th>
+<th>过程</th>
+<th>产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>水汽 ↔ 液滴或冰</td>
+<td>扩散（凝结/凝华）</td>
+<td>小液滴、冰晶</td>
+</tr>
+<tr>
+<td>液滴 ↔ 液滴</td>
+<td>碰撞并合（collision–coalescence）</td>
+<td>毛毛雨、雨滴</td>
+</tr>
+<tr>
+<td>冰 ↔ 过冷水滴</td>
+<td>凇附（riming）</td>
+<td>霰、冰雹</td>
+</tr>
+<tr>
+<td>冰 ↔ 冰</td>
+<td>聚合（aggregation）</td>
+<td>雪花</td>
+</tr>
+</tbody>
+</table>
+<p>💡 注：这张表是整节课的骨架。<strong>看界面就能记住过程</strong>——汽约液、液与液、冰与液、冰与冰。考试里只要判断「这两样东西撞在一起」，答案就出来了。</p>
+<p>💡 注：扩散是唯一<strong>不需要碰撞</strong>的过程，所以它对每个粒子都有效；其余三种都是「收集」类，需要粒子之间存在相对速度。</p>
+<h3 id="12-vs">1.2 暖云 vs 冷云</h3>
+<ul>
+<li><strong>暖云</strong>：整朵云温度高于 0 °C。只有扩散 → 碰撞并合两站，降水叫「暖雨」。典型：热带/海洋积云、夏季浅对流。</li>
+<li><strong>冷云（混合相云）</strong>：云顶低于 0 °C，冰与过冷水滴共存（液态水能在 −38 °C 以上「超冷」存活）。降水靠贝吉龙过程、凇附、聚合，形成的冰粒子在 0 °C 层以下融化 → 「冷雨」。典型：中纬度、冬季。</li>
+</ul>
+<p>💡 注：分界的本质是「有没有冰」。有冰，就多了三条冰相通道；没冰，暖云只能靠碰并，所以暖云的降水效率高度依赖滴谱和 CCN（见后半段）。</p>
+<h3 id="13-1">1.3 测验 1（凇附）</h3>
+<p><strong>题目</strong>：冰晶穿过过冷水滴云，水滴冻结在冰晶上。这个过程是？</p>
+<p><strong>答案：C 凇附（riming）。</strong></p>
+<p>💡 注：四个选项是故意的混淆——<strong>聚合是冰+冰</strong>、<strong>碰并是液+液</strong>、<strong>凝华是汽→冰（没有碰撞）</strong>。判题就抓「冰收什么」。</p>
+<h3 id="14">1.4 暖云/冷云的判据小结</h3>
+<ul>
+<li>暖云：T &gt; 0 °C 全云，无冰。</li>
+<li>冷云：有 0 °C 以下区域，冰 + 过冷水共存。</li>
+<li>注意「冷」指的是<strong>云的温度结构</strong>，不是云底温度。</li>
+</ul>
+<hr />
+<h2 id="a">二、冰相三过程（A 部分核心内容）</h2>
+<h3 id="21">2.1 为什么「冰赢」：先看饱和水汽压</h3>
+<p>微观图像：水分子在冰晶格里被束缚得比在液态水里更紧 → 逃逸更少 → <strong>e_s,ice &lt; e_s,water</strong>。</p>
+<p>推论：一片对液滴恰好饱和的空气，对冰<strong>已经过饱和</strong>。</p>
+<p>💡 注：这是整节冰相物理的地基。混合相云里同时有冰和液时，水汽会优先在冰上凝华，液滴则不断蒸发——冰「抢走」了液滴的水。这条差值在 −10 °C 时约 10%。</p>
+<h3 id="22-wegenerbergeronfindeisen">2.2 贝吉龙过程（Wegener–Bergeron–Findeisen）</h3>
+<p>过程：云里冰晶很少、液滴很多 → 水汽从液滴转移到冰晶 → 少数冰晶长成很大的粒子 → 重到能落下。</p>
+<ul>
+<li>增长最快的温度区间：<strong>−10 至 −15 °C</strong>。</li>
+<li>原因：这个区间里 e_s,water − e_s,ice 的差值最大，水汽输送的驱动力最强。</li>
+</ul>
+<p>💡 注：贝吉龙过程解释了「为什么中纬度降水多来自冰相」——哪怕最终以雨的形式落到地面。</p>
+<h3 id="23-riming">2.3 凇附（riming）</h3>
+<ul>
+<li>下落冰粒子扫过过冷水滴，水滴接触即冻结。</li>
+<li>轻度凇附：冰晶枝上挂几颗冻滴。</li>
+<li><strong>霰（graupel）</strong>：2–5 mm，软、不透明，凇附层把冰晶原始形状盖住了。</li>
+<li><strong>冰雹（hail）</strong>：&gt; 5 mm，有同心分层，需要深对流强上升气流。</li>
+<li>关键物理：冻结<strong>释放凝固潜热</strong>，这部分热必须被带走，否则增长会停。</li>
+<li>中国的实例：吉林雾凇——过冷雾滴在树枝上冻结，同一个过程，只是收集者是固定的树枝。</li>
+</ul>
+<p>💡 注：霰和冰雹的分界不是「大小」这么简单，而是生成环境：霰靠一般对流，冰雹需要强上升气流把粒子反复托起、多次冻结加层。</p>
+<h3 id="24-aggregation">2.4 聚合（aggregation）</h3>
+<ul>
+<li>冰晶下落速度略有差异 → 相互碰撞。</li>
+<li>能否粘住取决于温度与形状：</li>
+<li><strong>−15 °C</strong>：树枝晶（dendrites），枝臂互相勾连，像「魔术贴」。</li>
+<li><strong>−5 至 0 °C</strong>：冰面出现准液态层，变成「发黏」，形成最大的雪花（可达数厘米）。</li>
+<li><strong>0 °C 层</strong>：雪花融化；雷达上表现为「亮带」（bright band）。</li>
+<li>结果：少而大的粒子 = 大而慢落的雪花。</li>
+</ul>
+<p>💡 注：聚合是三种「收集」里唯一<strong>不改变相态</strong>的（冰+冰）。也正因为融化层在 0 °C，雷达「亮带」是判断融化层高度的一个免费指标。</p>
+<h3 id="25-2">2.5 测验 2（冰晶为什么长、液滴为什么蒸发）</h3>
+<p><strong>答案：A —— e_s over ice is lower than over water，因此空气对冰过饱和。</strong></p>
+<p>💡 注：干扰项 D「冰晶总是比水滴大」错在「总是」；C 错在「更快掉出云外」与蒸发无关；B 错在温度差不是原因，饱和压差才是。</p>
+<h3 id="26-5">2.6 上半场小结（+ 休息 5 分钟）</h3>
+<ul>
+<li>扩散造粒子；混合相云里冰「赢」。</li>
+<li>凇附（冰+液）与聚合（冰+冰）快速造出霰、冰雹、雪花。</li>
+<li>暖云里造大滴<strong>只能</strong>靠碰撞并合——这就是 B 部分要证明的。</li>
+</ul>
+<p>💡 注：休息时思考的问题（1 µm 与 10 µm 谁长得快）会在 B 部分用 r dr/dt ∝ 1/r 回答，先带着问题走。</p>
+<hr />
+<h2 id="b-4590">三、B 部分（45–90 分钟）：暖云理论</h2>
+<h3 id="31">3.1 扩散增长：从物理图像到方程</h3>
+<p><strong>图像</strong>：液滴是一个「水汽汇」。</p>
+<ul>
+<li>S &gt; 1 时，分子在液滴表面凝结，液滴附近水汽被消耗。</li>
+<li>远处水汽密度为环境值 ρ∞。</li>
+<li>分子沿梯度向液滴扩散（菲克定律：通量 = −D∇ρ_v）。</li>
+<li>水汽场在毫秒级就平衡，可当<strong>稳态</strong>处理。</li>
+</ul>
+<p><strong>第一步 · 稳态扩散方程</strong>：∇²ρ_v = 0，球对称下有解析解</p>
+<p>ρ_v(R) = ρ∞ − (ρ∞ − ρ_s)·(r/R)</p>
+<p><strong>第二步 · 质量通量</strong>：</p>
+<p>dm/dt = 4πrD(ρ∞ − ρ_s)</p>
+<p>💡 注（关键直觉）：这里有个反直觉的结果——质量增长 ∝ <strong>r</strong>，不是 ∝ r²。大液滴表面积更大，但梯度更弱（∝ 1/r），两者恰好抵消。这一步决定了后面「大液滴长得慢」的结论。</p>
+<p><strong>第三步 · 换成半径</strong>：结合 dm/dt = 4πr²ρ_l·dr/dt 与理想气体定律 ρ = e/(R_v T)，得到</p>
+<p><strong>dr/dt = D(e − e_s)/(R_v T ρ_l r)</strong></p>
+<p>即：</p>
+<p><strong>r dr/dt = G(S − 1)</strong>，其中 G = D·e_s/(R_v T ρ_l)</p>
+<p>恒定 S 下积分：</p>
+<p><strong>r² = r₀² + 2G(S − 1)t</strong></p>
+<p>💡 注（最该记住的一句）：<strong>dr/dt ∝ 1/r</strong>。所以扩散增长是「小滴快、大滴慢」——这正是投票 2 的答案，也是它注定造不出雨滴的根源。</p>
+<h3 id="32">3.2 潜热的刹车</h3>
+<ol>
+<li>凝结释放潜热 L</li>
+<li>液滴比周围空气略暖</li>
+<li>e_s 升高，(e − e_s) 变小</li>
+<li>增长变慢，直到热量传导出去</li>
+</ol>
+<ul>
+<li>F_d：水汽扩散阻力（∝ 1/D）；F_k：热传导阻力（∝ 1/K）。</li>
+<li>10 °C 时：F_d ≈ 4.7 × 10⁹、F_k ≈ 6.5 × 10⁹ s m⁻² → 增长比纯扩散慢 <strong>约 2.4 倍</strong>。</li>
+<li>这是<strong>负反馈</strong>：长得越快、放热越多、刹车越强。</li>
+</ul>
+<p>💡 注：修正后的增长律是 r dr/dt = (S − 1)/(F_d + F_k)——把两个「阻力」串起来。数字 2.4 倍约等于 (F_d+F_k)/F_d，可以自己验算一下。</p>
+<h3 id="33">3.3 扩散的时间尺度（决定命运的一张表）</h3>
+<p>条件：T = 10 °C，S − 1 = 0.3%，含潜热。</p>
+<table>
+<thead>
+<tr>
+<th>增长区间</th>
+<th>耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 → 10 µm</td>
+<td>约 3 分钟</td>
+</tr>
+<tr>
+<td>10 → 20 µm</td>
+<td>约 9 分钟</td>
+</tr>
+<tr>
+<td>10 → 100 µm</td>
+<td>约 5 小时</td>
+</tr>
+<tr>
+<td>10 µm → 1 mm</td>
+<td>约 3 周</td>
+</tr>
+</tbody>
+</table>
+<p>💡 注：这张表就是「扩散造不出雨」的直接证据：积云寿命只有 30–60 分钟，而扩散要 3 周。<strong>数量级差了两个量级</strong>，不是靠参数调整能补上的。</p>
+<p><strong>副作用</strong>：扩散会让滴谱<strong>变窄</strong>（小滴快、大滴慢 → 大家趋同）。而碰并恰恰需要不同大小的液滴（不同落速）——这是「双重麻烦」：增长慢，还在朝错误的方向演化滴谱。</p>
+<h3 id="34-3">3.4 测验 3（为什么扩散造不出雨）</h3>
+<p><strong>答案：D —— dr/dt ∝ 1/r，液滴越大增长越慢。</strong></p>
+<p>💡 注：由 r dr/dt = G(S − 1)，r² 随时间<strong>线性</strong>增长，所以到 1 mm 要数周。干扰项 A 与事实相反（云里常常过饱和），B 夸大潜热（只是减速 2.4 倍），C 不是主因。</p>
+<hr />
+<h2 id="_2">四、末速度：液滴怎么「落」</h2>
+<h3 id="41">4.1 斯托克斯定律（小滴）</h3>
+<ul>
+<li>云滴约 1 毫秒内达到末速度 → 始终以 V(r) 下落。</li>
+<li>黏性阻力 F_D = 6πμrV → 末速度 <strong>V = k₁r²</strong>（斯托克斯区）。</li>
+<li>一颗 10 µm 云滴的末速度约 <strong>1.2 cm/s</strong>——比散步的蜗牛还慢。</li>
+<li>静风中下落 1 km 需要约 <strong>1 天</strong> → 实际上是被上升气流托着的。</li>
+</ul>
+<p>💡 注：这个数字点破了云滴的处境：它根本落不下来，只能等上升气流把它带上去，或者等它长大。这也是为什么「长大」才是问题。</p>
+<h3 id="42">4.2 三个落速区间</h3>
+<table>
+<thead>
+<tr>
+<th>区间</th>
+<th>尺寸</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>斯托克斯（黏性控制）</td>
+<td>r &lt; 30–40 µm</td>
+<td>V = k₁r²</td>
+</tr>
+<tr>
+<td>毛毛雨（过渡）</td>
+<td>40 µm – 0.6 mm</td>
+<td>V = k₃r（实验）</td>
+</tr>
+<tr>
+<td>雨滴（惯性控制）</td>
+<td>&gt; 0.6 mm</td>
+<td>V = k₂√r</td>
+</tr>
+</tbody>
+</table>
+<p>💡 注：随液滴变大，标度从 r² → r → √r，反映的是惯性/黏性之比（雷诺数）增大。记住「越大的滴，增长越慢的关系被打破」——大滴越快，反而让碰并更有效。</p>
+<hr />
+<h2 id="_3">五、碰撞并合：真正的「造雨机」</h2>
+<h3 id="51">5.1 物理图像</h3>
+<ul>
+<li>大滴下落扫过小滴，把小滴收集起来。</li>
+<li><strong>碰撞 ≠ 并合</strong>：小滴可能绕开气流（无碰撞），也可能撞上弹开（无并合）。</li>
+<li>效率：<strong>E = E_collision × E_coalescence</strong>。</li>
+</ul>
+<p>💡 注：这个分解是容易混淆的点。很多人直接把 E 当作「碰撞效率」，其实它包含「能不能撞上」和「撞上后能不能合并」两件事。</p>
+<h3 id="52">5.2 连续收集方程</h3>
+<p>扫掠圆柱体积：πr²·V·dt；收集质量 = 含水量 × 扫掠体积 × 效率：</p>
+<p>dm/dt = E·LWC·πr²·V(r)</p>
+<p>代入 dm/dt = 4πr²ρ_l·dr/dt：</p>
+<p><strong>dr/dt = E·LWC·V(r)/(4ρ_l)</strong></p>
+<p>假设：小滴静止、均匀；增长平滑连续；E 为常数。</p>
+<p>💡 注：推导的关键就是「几何扫掠」——面积 πr² 乘以速度 V，再乘收集效率。和扩散相反，这里 dr/dt 随 V(r) 增大而增大，是<strong>正反馈</strong>。</p>
+<h3 id="53">5.3 碰撞效率：惯性决定</h3>
+<ul>
+<li>小滴惯性小 → 跟着气流绕开收集者 → E ≪ 1。</li>
+<li>较大的滴惯性大 → 穿越流线撞上 → E → 1。</li>
+<li>收集者 r 小于约 <strong>20 µm</strong> 时 E 很低 → 暖雨的「瓶颈」。</li>
+</ul>
+<p>💡 注：瓶颈的意思是：液滴长到 15–40 µm 附近时，「扩散已经慢下来了，碰并效率又还没上来」。暖雨能形成，全靠这个瓶颈被「幸运的大滴」或湍流打破。</p>
+<h3 id="54">5.4 失控与指数增长</h3>
+<p>取 E = 1、LWC = 1 g m⁻³、k₃ = 8000 s⁻¹，增长律化为：</p>
+<p>dr/dt = r/τ，τ = 4ρ_l/(E·LWC·k₃) ≈ <strong>500 s（约 8 分钟）</strong></p>
+<p>解：r = r₀·e^(t/τ) —— <strong>指数式增长</strong>。</p>
+<p>对比：长到 1 mm，碰并约 <strong>25 分钟</strong>，扩散需要 <strong>3 周</strong>。</p>
+<h3 id="55">5.5 两种机制的接力</h3>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>主导机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–20 min</td>
+<td>扩散主导（E 还很小，两曲线几乎重合）</td>
+</tr>
+<tr>
+<td>15–40 µm</td>
+<td>瓶颈区（扩散慢，E 仍小）</td>
+</tr>
+<tr>
+<td>约 25 min 后</td>
+<td>碰并接管，加速成为毛毛雨→雨滴</td>
+</tr>
+</tbody>
+</table>
+<p>💡 注：暖雨 = 扩散先造出「够大的种子」，碰并再把它们迅速做大。没有第一步，第二步无从谈起；只有第一步，又永远到不了雨滴。</p>
+<hr />
+<h2 id="_4">六、课堂练习（不计分，但都要会）</h2>
+<p><strong>1. 扩散：r dr/dt = C = 10⁻¹² m² s⁻¹，从约 0 长到 10 µm？</strong></p>
+<p>t = r²/(2C) = 10⁻¹⁰/(2 × 10⁻¹²) = <strong>50 秒</strong>。</p>
+<p><strong>2. 同样的 C，从 10 µm 长到 100 µm？</strong></p>
+<p>t = (10⁻⁸ − 10⁻¹⁰)/(2 × 10⁻¹²) ≈ 5000 s ≈ <strong>1.4 小时</strong>（是前一段的 100 倍）。</p>
+<p><strong>3. 碰并：E = 1，LWC = 2 g m⁻³，k₃ = 8000 s⁻¹，求 τ？</strong></p>
+<p>τ = 4ρ_l/(E·LWC·k₃) = 4000/(2 × 10⁻³ × 8000) = <strong>250 秒 ≈ 4 分钟</strong>，且液滴越大它不会变慢。</p>
+<p>💡 注：这三题练的是「用时间尺度判断谁主导」。注意第 2 题和第 3 题的对比：扩散从 10 到 100 µm 要 1.4 小时，碰并只要几分钟——<strong>瓶颈就发生在这一段</strong>。</p>
+<h3 id="4">测验 4（碰撞效率）</h3>
+<p><strong>答案：B —— 惯性小，跟着气流绕开液滴。</strong></p>
+<p>💡 注：A 是常见的错误直觉（云滴带电不是主导原因），C、D 与事实不符。</p>
+<hr />
+<h2 id="_5">七、暖雨实践：为什么有的云下雨、有的不下</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>洁净海洋云</th>
+<th>污染大陆云</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数浓度 N</td>
+<td>≈ 50 cm⁻³</td>
+<td>≈ 1000 cm⁻³</td>
+</tr>
+<tr>
+<td>平均半径 r</td>
+<td>≈ 13 µm</td>
+<td>≈ 5 µm</td>
+</tr>
+<tr>
+<td>暖雨表现</td>
+<td>约 20–30 分钟内下雨</td>
+<td>被抑制或推迟</td>
+</tr>
+</tbody>
+</table>
+<p>同样 LWC 下：r = (3·LWC/(4πρ_l·N))^(1/3)。</p>
+<p>💡 注：这个 ⅓ 次方很关键——同样水量，CCN 多 10 倍，液滴数多 10 倍，r 只降到约 <strong>1/2.15</strong>（10^(−1/3)），但已经足以把液滴推离「够大」的区间，碰撞效率随之掉一个档次。</p>
+<p><strong>简单模型之外</strong>：</p>
+<ul>
+<li>滴–滴碰撞率 ∝ π(r₁ + r₂)²·|V₁ − V₂|</li>
+<li>收集是随机的（「幸运」液滴），不是平滑连续</li>
+<li>破碎：直径 &gt; 约 5 mm 的雨滴会碎，限制最大尺寸</li>
+</ul>
+<h3 id="5">测验 5（污染空气的影响）</h3>
+<p><strong>答案：C —— 更晚，或者根本不形成。</strong> 理由：CCN 多 → 液滴多而小 → 达到「碰撞效率够大」的尺寸更慢。</p>
+<hr />
+<h2 id="_6">八、收尾：本讲要点（背这几条就够）</h2>
+<ol>
+<li><strong>四种增长</strong>：扩散（汽→液/冰）、碰撞并合（液+液）、凇附（冰+液）、聚合（冰+冰）。</li>
+<li><strong>冰赢的原因</strong>：e_s,ice &lt; e_s,water → 混合相云中冰在水汽上占优（贝吉龙过程）。</li>
+<li><strong>扩散增长律</strong>：r dr/dt = G(S − 1)，r² ∝ t；小滴快、大滴慢；会让滴谱变窄。</li>
+<li><strong>潜热</strong>：使扩散增长在 10 °C 时慢约 2.4 倍。</li>
+<li><strong>末速度</strong>：V = k₁r²（斯托克斯）→ k₃r（毛毛雨）→ k₂√r（雨滴）；10 µm 云滴只有 1.2 cm/s。</li>
+<li><strong>碰并</strong>：dr/dt = E·LWC·V(r)/(4ρ_l)；加速增长（毛毛雨区指数式），约 25 分钟造出雨滴。</li>
+</ol>
+<h3 id="_7">术语表（速查）</h3>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>记忆点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>diffusional growth</td>
+<td>扩散增长</td>
+<td>汽→表面的扩散通量</td>
+</tr>
+<tr>
+<td>deposition</td>
+<td>凝华</td>
+<td>汽→冰（无碰撞）</td>
+</tr>
+<tr>
+<td>supercooled droplet</td>
+<td>过冷水滴</td>
+<td>−38 °C 以上仍为液态</td>
+</tr>
+<tr>
+<td>mixed-phase cloud</td>
+<td>混合相云</td>
+<td>冰 + 过冷水共存</td>
+</tr>
+<tr>
+<td>Bergeron process</td>
+<td>贝吉龙过程</td>
+<td>e_s 差驱动，−10~−15 °C 最快</td>
+</tr>
+<tr>
+<td>riming</td>
+<td>凇附</td>
+<td>冰收过冷水 → 霰、雹</td>
+</tr>
+<tr>
+<td>aggregation</td>
+<td>聚合</td>
+<td>冰收冰 → 雪花</td>
+</tr>
+<tr>
+<td>collision–coalescence</td>
+<td>碰撞并合</td>
+<td>大滴扫小滴</td>
+</tr>
+<tr>
+<td>terminal velocity</td>
+<td>末速度</td>
+<td>重力 vs 阻力</td>
+</tr>
+<tr>
+<td>collection efficiency</td>
+<td>收集效率</td>
+<td>E = E_coll × E_coal</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">课后练习与参考</h3>
+<ol>
+<li>r dr/dt = 10⁻¹² m² s⁻¹，从 5 µm 长到 20 µm 要多久？</li>
+<li>求 20 µm 液滴的斯托克斯末速度，并算它下落 500 m 的时间。</li>
+<li>E = 0.8、LWC = 1.5 g m⁻³，求 τ 与 100 µm → 1 mm 的时间。</li>
+</ol>
+<p>参考：Rogers &amp; Yau《A Short Course in Cloud Physics》Ch. 7–8；Lohmann, Lüönd &amp; Mahrt《An Introduction to Clouds》Ch. 7–8；Wallace &amp; Hobbs《Atmospheric Science》§6.4–6.5。</p>
+<hr />
+<h2 id="_9">附：常数表</h2>
+<table>
+<thead>
+<tr>
+<th>物理量</th>
+<th>符号</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>水汽扩散系数（10 °C）</td>
+<td>D</td>
+<td>2.3 × 10⁻⁵ m² s⁻¹</td>
+</tr>
+<tr>
+<td>空气热导率</td>
+<td>K</td>
+<td>2.5 × 10⁻² W m⁻¹ K⁻¹</td>
+</tr>
+<tr>
+<td>汽化潜热</td>
+<td>L</td>
+<td>2.5 × 10⁶ J kg⁻¹</td>
+</tr>
+<tr>
+<td>动力黏度</td>
+<td>μ</td>
+<td>1.8 × 10⁻⁵ Pa s</td>
+</tr>
+<tr>
+<td>扩散增长参数（10 °C）</td>
+<td>1/(F_d+F_k)</td>
+<td>9.0 × 10⁻¹¹ m² s⁻¹</td>
+</tr>
+<tr>
+<td>斯托克斯常数</td>
+<td>k₁</td>
+<td>1.2 × 10⁸ m⁻¹ s⁻¹</td>
+</tr>
+<tr>
+<td>毛毛雨常数</td>
+<td>k₃</td>
+<td>8 × 10³ s⁻¹</td>
+</tr>
+<tr>
+<td>雨滴常数</td>
+<td>k₂</td>
+<td>2 × 10² m^½ s⁻¹</td>
+</tr>
+<tr>
+<td>−10 °C 水面/冰面 e_s</td>
+<td>e_s</td>
+<td>2.87 / 2.60 hPa</td>
+</tr>
+</tbody>
+</table></div><p><a href="/files/d870b7777252f.md">下载 MD</a> · <a href="/raw/d870b7777252f/index.html">HTML 原文</a> · <a href="/raw/d870b7777252f.pdf">PDF 原文</a> · <a href="/files/d870b7777252f.docx">下载 DOCX</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

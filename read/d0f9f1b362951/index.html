@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODE期中复习笔记 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 课业 / 期中与作业：ODE 期中复习笔记 讲义四章： 常系数/变系数线性方程 → 拉普拉斯变换 → 幂级数（含 Frobenius）→ 傅里叶级数 。 全篇 53 个例题、10 组习题。真正的主力是第 1、3 章（第 3 章独占 28 页），拉普拉斯和傅里叶偏流程化。 本笔记全部用纯文本数学写法，不依赖公式渲染，任何编">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/d0f9f1b362951/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ODE期中复习笔记 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 课业 / 期中与作业：ODE 期中复习笔记 讲义四章： 常系数/变系数线性方程 → 拉普拉斯变换 → 幂级数（含 Frobenius）→ 傅里叶级数 。 全篇 53 个例题、10 组习题。真正的主力是第 1、3 章（第 3 章独占 28 页），拉普拉斯和傅里叶偏流程化。 本笔记全部用纯文本数学写法，不依赖公式渲染，任何编">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/d0f9f1b362951/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ODE期中复习笔记", "description": "ODE 期中复习笔记 讲义四章： 常系数/变系数线性方程 → 拉普拉斯变换 → 幂级数（含 Frobenius）→ 傅里叶级数 。 全篇 53 个例题、10 组习题。真正的主力是第 1、3 章（第 3 章独占 28 页），拉普拉斯和傅里叶偏流程化。 本笔记全部用纯文本数学写法，不依赖公式渲染，任何编辑器打开都能读。 -- 0. 三十秒地图 章 方程长什么样 主武器 关键判据 --- --- --- --- 1 ay″ + by′ + c", "inLanguage": "zh-CN", "dateModified": "2026-11-02", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/d0f9f1b362951/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/reading/">← 返回</a> · 课业 / 期中与作业</p><h1>ODE期中复习笔记</h1><p class="ssr-note">课业 / 期中与作业 · 更新 2026.11.02 · 原文 8896 字符 · MD</p><p class="ssr-lead">ODE 期中复习笔记 讲义四章： 常系数/变系数线性方程 → 拉普拉斯变换 → 幂级数（含 Frobenius）→ 傅里叶级数 。 全篇 53 个例题、10 组习题。真正的主力是第 1、3 章（第 3 章独占 28 页），拉普拉斯和傅里叶偏流程化。 本笔记全部用纯文本数学写法，不依赖公式渲染，任何编辑器打开都能读。 -- 0. 三十秒地图 章 方程长什么样 主武器 关键判据 --- --- --- --- 1 ay″ + by′ + c</p><div class="ssr-doc-body"><blockquote>
+<p>讲义四章：<strong>常系数/变系数线性方程 → 拉普拉斯变换 → 幂级数（含 Frobenius）→ 傅里叶级数</strong>。<br />
+全篇 53 个例题、10 组习题。真正的主力是第 1、3 章（第 3 章独占 28 页），拉普拉斯和傅里叶偏流程化。<br />
+本笔记全部用纯文本数学写法，不依赖公式渲染，任何编辑器打开都能读。</p>
+</blockquote>
+<hr />
+<h2 id="0">0. 三十秒地图</h2>
+<table>
+<thead>
+<tr>
+<th>章</th>
+<th>方程长什么样</th>
+<th>主武器</th>
+<th>关键判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ay″ + by′ + cy = f(x)</td>
+<td>特征方程 characteristic equation</td>
+<td>判别式分三种根</td>
+</tr>
+<tr>
+<td>1</td>
+<td>ax²y″ + bxy′ + cy = 0</td>
+<td>令 y = xʳ</td>
+<td>指标方程 ar(r−1) + br + c = 0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>非齐次一般形</td>
+<td>Green 函数</td>
+<td>W(t) ≠ 0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>任意常系数线性 + 初值</td>
+<td>拉普拉斯变换 L 变换</td>
+<td>初值自动进方程</td>
+</tr>
+<tr>
+<td>3</td>
+<td>变系数的任何二阶</td>
+<td>幂级数 y = Σcₙxⁿ</td>
+<td>常点处必有两解</td>
+</tr>
+<tr>
+<td>3</td>
+<td>奇点邻域</td>
+<td>Frobenius y = xʳΣcₙxⁿ</td>
+<td>正则/非正则两个极限</td>
+</tr>
+<tr>
+<td>4</td>
+<td>周期函数</td>
+<td>Fourier 级数</td>
+<td>奇偶性砍一半积分</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="p115">一、第一章：常系数与变系数线性方程（p.1–15）</h2>
+<h3 id="11-ay-by-cy-0">1.1 常系数齐次：ay″ + by′ + cy = 0</h3>
+<p>特征方程（characteristic equation）am² + bm + c = 0，三种情形：</p>
+<table>
+<thead>
+<tr>
+<th>根</th>
+<th>通解</th>
+<th>关键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相异实根 m₁ ≠ m₂</td>
+<td>y = c₁·exp(m₁x) + c₂·exp(m₂x)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>重根 m</td>
+<td>y = (c₁ + c₂x)·eᵐˣ</td>
+<td>第二个解是 x·eᵐˣ，必须乘 x</td>
+</tr>
+<tr>
+<td>共轭复根 r ± si</td>
+<td>y = eʳˣ·(c₁cos sx + c₂sin sx)</td>
+<td>取实部虚部，不留复数</td>
+</tr>
+</tbody>
+</table>
+<p>非齐次时 通解 = 齐次解 + 特解：前者叫余解（complementary solution），后者叫特解（particular solution）。</p>
+<h3 id="12-euler-euler-equationax2y-bxy-cy-0x-0">1.2 Euler 方程（Euler equation）：ax²y″ + bxy′ + cy = 0（x &gt; 0）</h3>
+<p>令 y = xʳ，得指标方程（indicial equation）</p>
+<blockquote>
+<p>ar(r − 1) + br + c = 0</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>根</th>
+<th>通解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相异实根</td>
+<td>y = c₁xʳ₁ + c₂xʳ₂</td>
+</tr>
+<tr>
+<td>重根</td>
+<td>y = xʳ(c₁ + c₂·ln x)</td>
+</tr>
+<tr>
+<td>复根 λ ± μi</td>
+<td>y = x 的 λ 次方·[c₁cos(μ ln x) + c₂sin(μ ln x)]</td>
+</tr>
+</tbody>
+</table>
+<p>复根那行的来源：x 的 λ+μi 次方 = x 的 λ 次方·e 的 μi·ln x 次方 = x 的 λ 次方·[cos(μ ln x) + i·sin(μ ln x)]。<br />
+<strong>角度是 μ ln x，不是 μx</strong> —— 这是 Euler 方程最常见的写错点。</p>
+<h3 id="13-integrating-factor">1.3 积分因子（integrating factor）</h3>
+<p>只对<strong>一阶线性</strong> y′ + P(x)y = f(x) 成立：</p>
+<blockquote>
+<p>μ(x) = exp(∫P(x)dx)，  (μy)′ = μf  ⟹  y = (1/μ)·∫μf dx</p>
+</blockquote>
+<p>二阶方程不能套这个公式（讲义 p.5 把公式印在二阶式旁边，但例题用的是一阶）。</p>
+<h3 id="14-green-greens-function">1.4 Green 函数（Green's function）</h3>
+<p>前置三件事，缺一步就错：</p>
+<ol>
+<li>首项系数化为 1：y″ + P(x)y′ + Q(x)y = f(x)；</li>
+<li>f 取<strong>标准形</strong>右端（原方程右边的 x²、1 等要除以首项系数）；</li>
+<li>分母是 W(t) 不是 W(x)。</li>
+</ol>
+<blockquote>
+<p>W(t) = y₁(t)y₂′(t) − y₁′(t)y₂(t)</p>
+<p>G(x,t) = [y₁(t)y₂(x) − y₁(x)y₂(t)] / W(t)</p>
+<p>特解 y(x) = ∫(x₀ 到 x) G(x,t)·f(t) dt</p>
+</blockquote>
+<p>这个特解<strong>自动满足零初值</strong>，所以齐次解要先用原初值定常数，最后相加，不要再对整体重定一次。</p>
+<h3 id="15">1.5 考点与坑</h3>
+<ul>
+<li><strong>必考</strong>：Euler 方程带初值；常系数三情形判别；Green 函数求特解。</li>
+<li><strong>坑 1</strong>：重根漏乘 x，直接丢一半解。</li>
+<li><strong>坑 2</strong>：Euler 方程系数不是 x²、x¹ 配套时（如 3x²y″ + 6xy′ + y），要先把首项系数除掉再当标准形。</li>
+<li><strong>坑 3</strong>：Green 函数分子顺序 y₁(t)y₂(x) − y₁(x)y₂(t)，颠倒就符号全错。</li>
+<li><strong>坑 4</strong>：积分限是 ∫(x₀ 到 x)，积分变量是 t，不是 x。</li>
+</ul>
+<hr />
+<h2 id="p1732">二、第二章：拉普拉斯变换（p.17–32）</h2>
+<h3 id="21">2.1 定义与存在条件</h3>
+<blockquote>
+<p>L{f(t)} = F(s) = ∫ 从 0 到 ∞ e⁻ˢᵗ·f(t) dt</p>
+</blockquote>
+<p>存在条件：f 分段连续（piecewise continuous）且指数阶（exponential order，即 |f(t)| ≤ M·eᵏᵗ），此时 Re(s) &gt; k 收敛。<br />
+<strong>表里那些 s &gt; 0、s &gt; a、s &gt; |a| 都是这个条件的落地，答案里不写是白丢分。</strong></p>
+<h3 id="22">2.2 四条命根子公式</h3>
+<table>
+<thead>
+<tr>
+<th>性质</th>
+<th>公式</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性性 linearity</td>
+<td>L{αf + βg} = αF + βG</td>
+<td>—</td>
+</tr>
+<tr>
+<td>一阶导</td>
+<td>L{f′} = sF(s) − f(0)</td>
+<td>f 连续、f′ 分段连续</td>
+</tr>
+<tr>
+<td>二阶导</td>
+<td>L{f″} = s²F − s·f(0) − f′(0)</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>一阶移位</td>
+<td>L{eᵃᵗf(t)} = F(s − a)</td>
+<td>s − a 在收敛半平面内</td>
+</tr>
+<tr>
+<td>二阶移位</td>
+<td>L{f(t−a)·u(t−a)} = e⁻ᵃˢ·F(s)</td>
+<td><strong>a &gt; 0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>一阶移位改的是分母里的 s；二阶移位只在分子乘 e⁻ᵃˢ，形状不动。</p>
+<h3 id="23-p20">2.3 变换表（p.20）</h3>
+<blockquote>
+<p>1        →  1/s<br />
+eᵃᵗ   →  1/(s − a)<br />
+tⁿ       →  n!/sⁿ⁺¹<br />
+sin at   →  a/(s² + a²)<br />
+cos at   →  s/(s² + a²)<br />
+sinh at  →  a/(s² − a²)<br />
+cosh at  →  s/(s² − a²)<br />
+tⁿeᵃᵗ →  n!/(s − a)ⁿ⁺¹<br />
+eᵃᵗsin bt  →  b/[(s−a)² + b²]<br />
+eᵃᵗcos bt  →  (s−a)/[(s−a)² + b²]</p>
+</blockquote>
+<h3 id="24">2.4 单位阶跃与「打开」技巧</h3>
+<blockquote>
+<p>u(t − a) = 0  (t &lt; a)<br />
+u(t − a) = 1  (t ≥ a)</p>
+</blockquote>
+<p>见到 f(t)·u(t−a) 必须先平移：写成 f((t−a)+a) 再拆。例：</p>
+<blockquote>
+<p>20t·u(t−5) = 20[(t−5)+5]·u(t−5)<br />
+= 20(t−5)·u(t−5) + 100·u(t−5)</p>
+</blockquote>
+<h3 id="25-ivp">2.5 解 IVP 的标准流程（答题模板）</h3>
+<ol>
+<li>两边取变换；</li>
+<li>代入初值，整理出 Y(s)（注意 y(0)、y′(0) 的符号）；</li>
+<li>通分、因式分解；</li>
+<li>部分分式（比较系数，或用「乘因子后取极点」法）；</li>
+<li>逐项逆变换；</li>
+<li><strong>代回 y(0)、y′(0) 校验</strong>（最后 10 秒能抓住九成符号错误）。</li>
+</ol>
+<h3 id="26">2.6 考点与坑</h3>
+<ul>
+<li><strong>必考三件</strong>：求变换（含分段、含 u 改写）；求逆（部分分式）；解二阶常系数 IVP。第二移位几乎必出一道。</li>
+<li><strong>坑 1（最高频）</strong>：L{sin at} 分子是 a；逆变换 1/(s² + a²) → (sin at)/a，要除以 a。</li>
+<li><strong>坑 2</strong>：导数定理漏项或符号错，初值为负时最容易翻车（L{y″} = s²Y − s·y(0) − y′(0)）。</li>
+<li><strong>坑 3</strong>：第二移位没先平移自变量（cos x 在 x ≥ π 要写成 −cos(x − π)）。</li>
+<li><strong>坑 4</strong>：部分分式写不全（二重极点、不可约二次因子、s³ 三级）。</li>
+<li><strong>坑 5</strong>：误约分 —— 例 5 分子 (s+3)² 与分母 (s−1)(s−2)(s+4) 无公因子。</li>
+<li><strong>坑 6</strong>：阶乘系数，2/(s−3)⁵ → (2/4!)·t⁴e³ᵗ，是 4! 不是 5!。</li>
+<li><strong>本章无卷积定理、无初值/终值定理</strong> —— 大纲若写了卷积，别在这份讲义里找。</li>
+</ul>
+<hr />
+<h2 id="odep3360">三、第三章：幂级数解 ODE（p.33–60，全篇最重）</h2>
+<h3 id="31">3.1 两条主线</h3>
+<ul>
+<li><strong>p.33–45：常点附近幂级数法</strong>（ordinary point, power series method）；</li>
+<li><strong>p.45–60：奇点附近 Frobenius 方法</strong>（regular singular point, Frobenius method）。</li>
+</ul>
+<h3 id="32">3.2 常点与幂级数法</h3>
+<p><strong>定义</strong>：y″ + P(x)y′ + Q(x)y = 0 中，若 P、Q 在 x₀ 解析，则 x₀ 为<strong>常点</strong>（ordinary point）；否则为<strong>奇点</strong>（singular point）。</p>
+<p><strong>定理 3.1（存在性）</strong>：常点处必有两个线性无关的幂级数解，收敛半径 R ≥ 中心到<strong>复平面</strong>上最近奇点的距离。</p>
+<blockquote>
+<p>这句「复平面」是关键：(x² + 1)y″ + xy′ − y = 0 的奇点在 ±i，所以 R ≥ 1，不是 ∞。</p>
+</blockquote>
+<p><strong>六步模板</strong>（考试照着走）：</p>
+<ol>
+<li>设 y = Σcₙxⁿ；</li>
+<li>求 y′、y″；</li>
+<li>改指标，把所有 Σ 统一成 xⁿ 的幂；</li>
+<li>合并同类项，用「幂级数恒等 ⟺ 各项系数为 0」；</li>
+<li>得递推关系（recurrence relation）；</li>
+<li>回代组装出 y₁、y₂。</li>
+</ol>
+<p><strong>技术要点</strong>：求导后下标起点会变（Σn·cₙxⁿ⁻¹ 从 n=1 开始），对齐时<strong>必须把低次项单独提出来</strong>（常数项 2c₂、一次项 6c₃ 这类）。</p>
+<h3 id="33-frobenius">3.3 Frobenius 方法（重点中的重点）</h3>
+<p><strong>正则奇点判据</strong>：P(x)y″ + Q(x)y′ + R(x)y = 0，x₀ 是奇点，若</p>
+<blockquote>
+<p>lim(x→x₀) (x−x₀)·Q/P        存在且有限<br />
+lim(x→x₀) (x−x₀)²·R/P       存在且有限</p>
+</blockquote>
+<p>则 x₀ 为<strong>规则奇点</strong>（regular singular point）；否则为<strong>非规则奇点</strong>（irregular singular point）。</p>
+<p><strong>定理 3.2（Frobenius）</strong>：规则奇点处至少存在一个解</p>
+<blockquote>
+<p>y = xʳ·Σcₙxⁿ，  c₀ ≠ 0</p>
+</blockquote>
+<p>r 由<strong>指标方程</strong>（indicial equation）确定：</p>
+<blockquote>
+<p>r(r−1)p₀ + q₀r + r₀ = 0<br />
+p₀ = lim(x→0) x·Q/P<br />
+q₀ = lim(x→0) x²·R/P</p>
+</blockquote>
+<p><strong>三种根情形</strong>（r₁ ≥ r₂）：</p>
+<table>
+<thead>
+<tr>
+<th>情形</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r₁ − r₂ 不是整数</td>
+<td>两个线性无关的 Frobenius 级数（安全区）</td>
+</tr>
+<tr>
+<td>r₁ = r₂</td>
+<td>第二解含 c·y₁·ln x</td>
+</tr>
+<tr>
+<td>r₁ − r₂ 是正整数</td>
+<td>第二解一般含 c·y₁·ln x</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>本讲义 p.49–60 的 11 道题，根差全是非整数（1/2、1/3、2/3、7/8、3/2），所以整段没出现过 ln x 项。<strong>考场上遇到整数根差才是真陷阱</strong>。</p>
+</blockquote>
+<h3 id="34">3.4 考点与坑</h3>
+<ul>
+<li><strong>必考</strong>：规则/非规则奇点分类（判据就是两个极限有限）；Frobenius 全流程；初值问题；用已知展开式（sin x、eˣ）代入。</li>
+<li><strong>坑 1</strong>：指标方程只来自<strong>最低次幂</strong>，对齐幂次时漏掉 P 的 x、x² 因子，r 就全错。</li>
+<li><strong>坑 2</strong>：c₁ 是否置零由 r 代入后的低次幂系数决定，不是默认置零（题 3、题 9）。</li>
+<li><strong>坑 3</strong>：收敛半径用复平面距离，±i ⟹ R = 1。</li>
+<li><strong>坑 4</strong>：递推下标移位（k = n−1、k = n−2）是丢分重灾区。</li>
+<li><strong>坑 5</strong>：通解区间写 (0, ∞)，因为 x 的 1/2 次方、2/3 次方 在负轴无定义。</li>
+</ul>
+<hr />
+<h2 id="p6175">四、第四章：傅里叶级数（p.61–75）</h2>
+<h3 id="41-2">4.1 基本公式（周期 2π）</h3>
+<blockquote>
+<p>f(x) = a₀ + Σ(n=1→∞) [aₙcos nx + bₙsin nx]</p>
+<p>a₀ = (1/2π)∫(−π 到 π) f dx<br />
+aₙ = (1/π)∫(−π 到 π) f·cos nx dx<br />
+bₙ = (1/π)∫(−π 到 π) f·sin nx dx</p>
+<p><strong>本讲义常数项直接叫 a₀，不是 a₀/2。</strong> 换成另一套记号会整体差一倍，是抄错答案的元凶。</p>
+</blockquote>
+<h3 id="42-2lp-2l">4.2 周期 2L（p = 2L）</h3>
+<blockquote>
+<p>a₀ = (1/2L)∫(−L 到 L) f dx<br />
+aₙ = (1/L)∫(−L 到 L) f·cos(nπx/L) dx<br />
+bₙ = (1/L)∫(−L 到 L) f·sin(nπx/L) dx</p>
+</blockquote>
+<h3 id="43">4.3 奇偶化简（砍一半积分）</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>结论</th>
+<th>系数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>偶函数 even</td>
+<td>余弦级数，bₙ = 0</td>
+<td>a₀ = (1/L)∫₀ᴸ f dx，aₙ = (2/L)∫₀ᴸ f·cos(nπx/L) dx</td>
+</tr>
+<tr>
+<td>奇函数 odd</td>
+<td>正弦级数，a₀ = aₙ = 0</td>
+<td>bₙ = (2/L)∫₀ᴸ f·sin(nπx/L) dx</td>
+</tr>
+</tbody>
+</table>
+<p>注意：a₀ 前面是 1/L，aₙ 才是 2/L。</p>
+<h3 id="44-half-range-expansion">4.4 半区间展开（half-range expansion）</h3>
+<p>f 只给在 (0, L) 上：</p>
+<ul>
+<li><strong>偶延拓</strong> → 余弦级数，在 (−L, 0) 上等于偶延拓；</li>
+<li><strong>奇延拓</strong> → 正弦级数，在 (−L, 0) 上等于奇延拓。</li>
+</ul>
+<p>两条级数在 (0, L) 内都还原 f，但<strong>在负半轴是两个不同函数</strong>，不能互换。</p>
+<h3 id="45-dirichlet">4.5 收敛性（Dirichlet 条件）</h3>
+<p>f 在 [−L, L] 分段连续、分段单调，则级数在连续点收敛于 f(x)，在间断点收敛于左右极限的算术平均：[f(x⁺) + f(x⁻)]/2。</p>
+<h3 id="46">4.6 考点与坑</h3>
+<ul>
+<li><strong>必考</strong>：给分段函数完整求三个系数；奇偶性砍半；半区间「同题两解」；用展开式在特殊点求数项级数（Leibniz π/4）；间断点收敛值。</li>
+<li><strong>坑 1</strong>：a₀ 记号（1/2π 体系 vs a₀/2 体系）。</li>
+<li><strong>坑 2</strong>：周期与 L 换算，p = 2L。</li>
+<li><strong>坑 3</strong>：n = 1 的特异点（半波整流分母含 1 − n，必须单独算）。</li>
+<li><strong>坑 4</strong>：cos nπ = (−1)ⁿ、sin(nπ/2) 的奇偶规律，漏判会丢非零项。</li>
+<li><strong>坑 5</strong>：f = x + π 不是奇函数（常数项破坏奇性）。</li>
+<li><strong>坑 6</strong>：展开式写全，别漏 a₀、别漏 1/n。</li>
+</ul>
+<hr />
+<h2 id="_1">五、考点清单（按命中概率排序）</h2>
+<ol>
+<li><strong>Euler 方程 + 初值</strong>（三种根，五种变体）</li>
+<li><strong>Frobenius 全流程</strong>（指标方程 → 递推 → 两解 → 通解）</li>
+<li><strong>常系数三情形判别 + 初值问题</strong></li>
+<li><strong>规则/非规则奇点分类</strong>（送分题，但写不完整也丢分）</li>
+<li><strong>拉普拉斯解二阶 IVP</strong>（模板化，最稳的分）</li>
+<li><strong>拉普拉斯第二移位 / 分段函数变换</strong></li>
+<li><strong>傅里叶系数完整计算 + 奇偶化简</strong></li>
+<li><strong>Green 函数求特解</strong>（步骤最长，最容易漏前置）</li>
+<li><strong>半区间展开</strong>（同题两解，考「懂不懂区别」）</li>
+<li><strong>用级数解求数项级数</strong>（Leibniz 型，考「会不会代特殊点」）</li>
+</ol>
+<h2 id="_2">六、八个真正的坎（难点）</h2>
+<ol>
+<li><strong>重根补 x</strong>：常系数补 x·eᵐˣ，Euler 补 xʳ·ln x。漏乘直接丢一半解。</li>
+<li><strong>整数根差的 ln x 项</strong>：讲义 11 道题全部躲开了这个情形，考试真遇上要会补。</li>
+<li><strong>Green 函数三个前置</strong>：化标准形、取标准形右端、分母 W(t)。</li>
+<li><strong>拉普拉斯逆变换的尺度</strong>：1/(s² + a²) → (sin at)/a，除以 a 这一步。</li>
+<li><strong>部分分式写全</strong>：二重极点、不可约二次、s³ 级。</li>
+<li><strong>幂级数指标对齐</strong>：求导后下标起点改变，低次项要单独提出。</li>
+<li><strong>收敛半径用复平面</strong>：±i ⟹ R = 1。</li>
+<li><strong>傅里叶 a₀ 的记号陷阱</strong>：两套体系差一倍。</li>
+</ol>
+<h2 id="53">七、例题总索引（53 例）</h2>
+<p><strong>第一章（p.1–15，21 例）</strong></p>
+<p>E1 y″ − y′ − 2y = 0 ｜ E2 y″ − 2y′ + y = 0（重根）｜ E3 y″ − 6y′ + 25y = 0（复根）｜ E4 2y″ + y′ − y = 0 + IVP ｜ E5 2x²y″ + 3xy′ − 15y = 0 + IVP ｜ E6 3x²y″ + 6xy′ + y = 0 ｜ E7 x²y″ + xy′ + y = 0 + IVP ｜ E8 x²y″ − 3xy′ + 4y = 0（重根）+ IVP ｜ E9 积分因子 ｜ E10 Exercise 1 积分因子 ｜ E11–E21 Green 函数（含 y″ + 4y = x、y″ − 4y = e²ˣ、x²y″ + xy′ − 4y = x 等）</p>
+<p><strong>第二章（p.17–32，15 例）</strong></p>
+<p>例 1–3 定义直接算 ｜ 例 4 y′ + 3y = 13sin2t ｜ 例 5 y″ − 3y′ + 2y = e⁻⁴ᵗ ｜ 例 6 y″ + 4y = sin3t ｜ 例 7 y″ + y′ − 2y = t² ｜ 例 8 L{e⁵ᵗt³} ｜ 例 9 共振型 t²e³ᵗ ｜ 例 10–13 第二移位四连 ｜ 例 14 分段强迫 y′ + y = f(x) ｜ 例 15 LRC 电路</p>
+<p><strong>第三章（p.33–60，12 例 + 11 题）</strong></p>
+<p>p.37 eˣ sin x ｜ p.38 y′ + y = 0（六步模板）｜ p.41 y″ − xy = 0 ｜ p.42 (x²+1)y″ + xy′ − y = 0 ｜ p.43 IVP y″ − xy′ + 4y = 0 ｜ p.46 Legendre 方程判型 ｜ p.48 2xy″ + (1+x)y′ + y = 0（Frobenius 示范）｜ 题 1–11（讲义 p.49–60）</p>
+<p><strong>第四章（p.61–75，6 例 + 4 题）</strong></p>
+<p>矩形波 → Leibniz π/4 ｜ 任意周期矩形波 ｜ 半波整流 ｜ 锯齿波 → Gibbs ｜ 三角形半区间两解 ｜ 习题 1–3</p>
+<h2 id="_3">八、讲义勘误表（按推导为准）</h2>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>讲义印的</th>
+<th>正确</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p.2 例（y″ − 6y′ + 25y = 0）</td>
+<td>r = −3，e⁻³ˣcos4x</td>
+<td>r = 3，e³ˣcos4x</td>
+</tr>
+<tr>
+<td>p.5 积分因子例</td>
+<td>P(x) = 2/x</td>
+<td>应为 3/x（μ = x³ 才对）</td>
+</tr>
+<tr>
+<td>p.8 例（Green 函数 y″ − 5y′ − 6y）</td>
+<td>分子顺序与符号反了</td>
+<td>以 p.12 的 G = [exp(6(x−t)) − exp(−(x−t))]/7 为准</td>
+</tr>
+<tr>
+<td>p.7</td>
+<td>余解印成 c₁e⁰ + c₂cos2x</td>
+<td>应为 c₁cos2x + c₂sin2x</td>
+</tr>
+<tr>
+<td>p.27 例 13</td>
+<td>逆变换得 −sin3t</td>
+<td>应为 −(1/3)sin3t（漏 1/3）</td>
+</tr>
+<tr>
+<td>p.32 题 2(d)</td>
+<td>符号印乱</td>
+<td>−(1/2)e²ᵗ − e³ᵗ + (1/2)e⁶ᵗ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="30">九、考前 30 分钟速查</h2>
+<ul>
+<li>特征方程三根 → 通解三式（重根补 x）</li>
+<li>Euler 指标方程 ar(r−1) + br + c = 0，复根角度 μ ln x</li>
+<li>Green：G = [y₁(t)y₂(x) − y₁(x)y₂(t)]/W(t)，积分 ∫(x₀ 到 x)</li>
+<li>拉普拉斯：f″ → s²F − s·f(0) − f′(0)；sin at → a/(s² + a²)（分子有 a）</li>
+<li>第二移位：f(t−a)u(t−a) ↔ e⁻ᵃˢF(s)，先平移再套</li>
+<li>幂级数六步：设 → 求导 → 改指标 → 合并 → 递推 → 组装</li>
+<li>Frobenius：两个极限 → 指标方程 → 根差是否整数 → 两解</li>
+<li>傅里叶：a₀ = (1/2L)∫（注意记号），偶砍 bₙ、奇砍 aₙ 和 a₀</li>
+</ul></div><p><a href="/files/d0f9f1b362951.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

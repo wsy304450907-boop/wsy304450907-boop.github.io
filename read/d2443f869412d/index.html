@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cloud_zh · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 课业 / 期中与作业：MT2APNU 课程作业 2 · Cloud Physics Part 混合相态云模型 日期：2026 年 11 月 21 日 题目 Cloud Physics Part 1. 解释混合相态云（同时含液滴和冰晶）为什么会出现，以及预期出现的温度范围。[5 分] 2. 用默认初始条件运行模型。把图贴进">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/d2443f869412d/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="cloud_zh · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 课业 / 期中与作业：MT2APNU 课程作业 2 · Cloud Physics Part 混合相态云模型 日期：2026 年 11 月 21 日 题目 Cloud Physics Part 1. 解释混合相态云（同时含液滴和冰晶）为什么会出现，以及预期出现的温度范围。[5 分] 2. 用默认初始条件运行模型。把图贴进">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/d2443f869412d/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "cloud_zh", "description": "MT2APNU 课程作业 2 · Cloud Physics Part 混合相态云模型 日期：2026 年 11 月 21 日 题目 Cloud Physics Part 1. 解释混合相态云（同时含液滴和冰晶）为什么会出现，以及预期出现的温度范围。[5 分] 2. 用默认初始条件运行模型。把图贴进作业，解释每个参量的变化及其原因，并引用课上讲过的物理过程（例如 Bergeron–Findeisen 过程）。[13 分] 3. 试验增大", "inLanguage": "zh-CN", "dateModified": "2026-11-23", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/d2443f869412d/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/reading/">← 返回</a> · 课业 / 期中与作业</p><h1>cloud_zh</h1><p class="ssr-note">课业 / 期中与作业 · 更新 2026.11.23 · 原文 6651 字符 · MD</p><p class="ssr-lead">MT2APNU 课程作业 2 · Cloud Physics Part 混合相态云模型 日期：2026 年 11 月 21 日 题目 Cloud Physics Part 1. 解释混合相态云（同时含液滴和冰晶）为什么会出现，以及预期出现的温度范围。[5 分] 2. 用默认初始条件运行模型。把图贴进作业，解释每个参量的变化及其原因，并引用课上讲过的物理过程（例如 Bergeron–Findeisen 过程）。[13 分] 3. 试验增大</p><div class="ssr-doc-body"><h2 id="_1">混合相态云模型</h2>
+<p>日期：2026 年 11 月 21 日</p>
+<h2 id="_2">题目</h2>
+<h3 id="cloud-physics-part">Cloud Physics Part</h3>
+<p><strong>1.</strong> 解释混合相态云（同时含液滴和冰晶）为什么会出现，以及预期出现的温度范围。[5 分]</p>
+<p><strong>2.</strong> 用默认初始条件运行模型。把图贴进作业，解释每个参量的变化及其原因，并引用课上讲过的物理过程（例如 Bergeron–Findeisen 过程）。[13 分]</p>
+<p><strong>3.</strong> 试验增大和减小冰晶浓度（建议范围 1–1000 L⁻¹，也可以超出）。结果有什么不同？讨论你的结果如何说明云播撒（cloud seeding）理论。[6 分]</p>
+<p><strong>4.</strong> 试验改变初始饱和比。如果把它提高到大气中你能预期的最高现实值，会有什么影响？[4 分]</p>
+<p><strong>5.</strong> 如果把模拟跑足够长的时间（例如 1 小时），冰水含量和冰面饱和比会怎样？为什么？[5 分]</p>
+<p><strong>6.</strong> 模型忽略了潜热释放对冰晶和液滴增长的影响。算法可以怎样修改以计入这些效应？[3 分]</p>
+<p><strong>7.</strong> 模型假设冰晶是球形的。定性地说，你预期这会对结果产生什么影响？模型可以怎样修改以考虑非球形冰晶的增长？[6 分]</p>
+<p><strong>8.</strong> 这个简单模型只表示了水汽沉积增长。建议如何在模型中加入淞附（riming）作为额外过程。定性地说，加入这个过程后你预期结果会怎样变化？[8 分]</p>
+<h2 id="section-a-answers-of-questions-including-figurestables">Section A: Answers of Questions including figures/tables</h2>
+<h3 id="q1">Q1. 混合相态云为什么出现</h3>
+<p>混合相态云就是液滴和冰晶同时存在的云，在中高纬度的层云和积云中较为常见。其形成需要两个条件同时成立。</p>
+<p>第一，温度在 \(0\) 至约 \(-38\ ^\circ\mathrm{C}\) 之间，该区间内过冷水可以稳定存在；没有冰核时，要到 \(-38\ ^\circ\mathrm{C}\) 左右才发生冻结。第二，冰核浓度很低：自然大气中能在 \(-10\ ^\circ\mathrm{C}\) 以上触发冻结的粒子很少，因此大部分水仍以过冷液滴形式存在，只有小部分转化为冰晶。</p>
+<p>另外同温度下冰面饱和水汽压比水面低，\(-10\ ^\circ\mathrm{C}\) 时大概低 10%。因此只要存在冰晶，其周围相对冰面即为过饱和，可以从液滴处夺取水汽。两种相态能够共存并相互转化，原因即在于此。</p>
+<p>温度范围为 \(0\) 至 \(-38\ ^\circ\mathrm{C}\)，混合相态最常见于 \(-10\) 至 \(-25\ ^\circ\mathrm{C}\)，更低的温度下云体基本全由冰晶组成。</p>
+<h3 id="q2">Q2. 默认条件下的结果</h3>
+<p><img alt="图 1" src="figures/fig1_IWC_LWC.png" /><br />
+图 1　LWC 和 IWC 随时间的变化</p>
+<p><img alt="图 2" src="figures/fig2_S_Sice.png" /><br />
+图 2　S 和 S_ice 随时间的变化</p>
+<p><img alt="图 3" src="figures/fig3_r_ice.png" /><br />
+图 3　冰晶半径随时间的变化</p>
+<p><img alt="图 4" src="figures/fig4_r_drop.png" /><br />
+图 4　云滴半径随时间的变化</p>
+<p>默认条件（\(T = -10\ ^\circ\mathrm{C}\)，\(S = 1.005\)，冰晶 \(20\ \mathrm{L^{-1}}\)，模拟 60 min）下的结果可分为三个阶段。</p>
+<p>前 0.25 min，\(S = 1.005\)，相对水面过饱和，云滴首先略有增长，LWC 由 0.42 升至 0.43 \(\mathrm{g\,m^{-3}}\)。冰晶同时增长且相对更快，因为相对冰面的过饱和更大，\(S_{ice}\) 约为 1.11。</p>
+<p>0.25 至 40 min，冰晶持续通过水汽沉积增长，半径由 \(10\) 增至 \(179\ \mu\mathrm{m}\)，IWC 由 0 升至 0.43。水汽总量有限，冰晶消耗的水汽由云滴蒸发补充，因此云滴不断蒸发收缩，半径由 10.2 降至 1.9，LWC 由 0.43 降至 0.003。该阶段 \(S\) 基本维持在 1.000 附近：云滴的凝结与蒸发响应很快，水汽稍有盈余即凝结、出现亏缺即蒸发，起到缓冲作用。\(S_{ice}\) 则由 1.11 缓慢降至 1.10。</p>
+<p>约 40 min 时云滴蒸发完毕，失去缓冲后 \(S\) 降至 0.925，\(S_{ice}\) 从 1.10 降到 1.02，IWC 继续涨到 0.61，冰晶到 \(201\ \mu\mathrm{m}\)。</p>
+<p>这即 Bergeron–Findeisen 过程。由于冰面饱和水汽压低于水面，冰晶在过冷水中处于有利地位：其增长消耗的水汽由云滴蒸发补充，液态水持续向冰相转移；云滴耗尽后该过程终止。模型结果与该图像一致：LWC 单调下降、IWC 单调上升，二者在约 25 min 交叉。</p>
+<h3 id="q3">Q3. 改变冰晶浓度</h3>
+<p>取 \(N_{ice}\) 从 \(1\) 到 \(1000\ \mathrm{L^{-1}}\)，其余参数保持不变，结果见表 1 与图 5、图 6。</p>
+<table>
+<thead>
+<tr>
+<th>N_ice (L⁻¹)</th>
+<th>60 min 时 IWC (g m⁻³)</th>
+<th>云滴消失时间 (min)</th>
+<th>60 min 时冰晶半径 (μm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.040</td>
+<td>未消失</td>
+<td>220</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.199</td>
+<td>未消失</td>
+<td>220</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.608</td>
+<td>40.3</td>
+<td>201</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.657</td>
+<td>13.9</td>
+<td>121</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0.658</td>
+<td>4.9</td>
+<td>71</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>0.660</td>
+<td>3.1</td>
+<td>56</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="图 5" src="figures/fig5_IWC_Nice.png" /><br />
+图 5　不同冰晶浓度的 IWC</p>
+<p><img alt="图 6" src="figures/fig6_LWC_Nice.png" /><br />
+图 6　不同冰晶浓度的 LWC</p>
+<p>冰晶数越多，消耗水汽越快，云滴蒸发越早。\(20\) 到 \(1000\ \mathrm{L^{-1}}\)，云滴消失时间从 40.3 min 缩到 3.1 min。但最终 IWC 基本不变，约为 0.61–0.66 \(\mathrm{g\,m^{-3}}\)，因为可形成的冰量取决于总水量而非冰晶数目。冰晶数增加后单个冰晶分得的水减少，半径由 \(220\) 降至 \(56\ \mu\mathrm{m}\)。</p>
+<p>这正对应云播撒的思路：播撒 AgI 或干冰即人为增加冰核，使过冷水提前冻结、冰晶更早开始消耗水汽。模型结果显示，冰晶增加后液态水消耗更快、冰相建立更快。真实云中下一步是冰晶增长至足够尺度并下落形成降水。</p>
+<p>但播撒量并非越大越好。\(1000\ \mathrm{L^{-1}}\) 时冰晶仅 \(56\ \mu\mathrm{m}\)，远低于降水所需的尺度；数量虽多而尺度偏小，反而不利于降水形成。因此存在一个较优的播撒剂量。</p>
+<p>\(1\) 与 \(5\ \mathrm{L^{-1}}\) 两组在 60 min 内云滴始终未完全蒸发，LWC 基本维持在 0.43。冰晶数量过少、消耗水汽缓慢，云滴将 \(S\) 维持在 1，冰晶只能在 \(S_{ice} \approx 1.105\) 下缓慢增长。冰核稀少时混合相态云可维持较长时间，原因即在此。</p>
+<h3 id="q4">Q4. 改变初始饱和比</h3>
+<p>取 \(S = 1.001\)、\(1.005\)、\(1.010\)、\(1.020\)。1.02 接近大气中可能出现的上限，强对流云的过饱和可达 1–2%。</p>
+<table>
+<thead>
+<tr>
+<th>初始 S</th>
+<th>LWC 峰值 (g m⁻³)</th>
+<th>60 min 时 IWC (g m⁻³)</th>
+<th>60 min 时冰晶半径 (μm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.001</td>
+<td>0.421</td>
+<td>0.601</td>
+<td>200</td>
+</tr>
+<tr>
+<td>1.005</td>
+<td>0.430</td>
+<td>0.608</td>
+<td>201</td>
+</tr>
+<tr>
+<td>1.010</td>
+<td>0.442</td>
+<td>0.618</td>
+<td>202</td>
+</tr>
+<tr>
+<td>1.020</td>
+<td>0.466</td>
+<td>0.636</td>
+<td>204</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="图 7" src="figures/fig7_LWC_S0.png" /><br />
+图 7　不同初始 S 下前 10 min 的 LWC</p>
+<p>\(S\) 越大，云滴初期增长越明显，LWC 峰值由 0.42 升至 0.47。但随后液态水仍被冰晶消耗殆尽，云滴消失时间仅由 39.7 延长至 42.4 min，60 min 时 IWC 由 0.60 升至 0.64，冰晶半径由 \(200\) 增至 \(204\ \mu\mathrm{m}\)。</p>
+<p>整体变化不大。因为云滴把 \(S\) 压在 1 附近，初始那点多余的过饱和几分钟就没了。云的演变主要还是看冰晶数和总水量，初始 \(S\) 只影响开头几分钟。</p>
+<h3 id="q5">Q5. 长时间运行</h3>
+<p>我把时间拉到 180 min。</p>
+<p><img alt="图 8" src="figures/fig8_long_run.png" /><br />
+图 8　180 min 的 IWC（上）和 S、S_ice（下）</p>
+<p>90 min 时 IWC 是 0.652、\(S_{ice}\) 1.002，120 min 是 0.656 和 1.000，150 min 以后基本就不动了，最后 IWC 0.656 \(\mathrm{g\,m^{-3}}\)、\(S_{ice}\) 1.000、\(S\) 0.905、冰晶半径 \(206\ \mu\mathrm{m}\)。</p>
+<p>原因为：云滴耗尽后，水汽唯一的汇是冰晶沉积，而该模型为封闭系统，没有外部水汽补充。冰晶持续增长会不断消耗水汽，使 \(S_{ice}\) 下降；当 \(S_{ice}\) 降至 1（冰面饱和）时沉积停止，IWC 不再增加。最终的 0.66 约等于初始水汽与液滴水量全部转化为冰的上限。</p>
+<h3 id="q6">Q6. 潜热</h3>
+<p>模型确实没算潜热。代码里定义了 \(L\) 和 \(K\)，但增长方程</p>
+<p><div class="mathblock">\[\frac{dm}{dt} = 4\pi D\left(\rho_v - \rho_s\right)r\]</div></p>
+<p>里没用它们，所以结冰放的热不会让粒子升温，也不会拖慢增长。</p>
+<p>简单的改法是在 \(dm/dt\) 后面乘一个因子：</p>
+<p><div class="mathblock">\[f = \frac{1}{1 + \dfrac{L\,D\,e_s}{K\,R_v\,T^2}}\]</div></p>
+<p>这个因子小于 1，意思是增长放的热把粒子周围加热了，实际过饱和没环境那么高，增长就慢下来了。</p>
+<p>麻烦一点的改法是让温度跟着变：每一步先算 \(dm\)，再用潜热算温升，更新 \(T\) 和 \(e_s\)，再算下一步的 \(dm\)。</p>
+<p>两个相要用不同的潜热，云滴用凝结潜热，冰晶用凝华潜热。</p>
+<h3 id="q7">Q7. 非球形冰晶</h3>
+<p>模型把冰晶当成密度 \(917\ \mathrm{kg\,m^{-3}}\) 的实心球。真实冰晶是枝状、板状、柱状，密度低很多，枝晶一般只有 100–300 \(\mathrm{kg\,m^{-3}}\)，而且形状和密度随尺寸变。</p>
+<p>影响大概有三点。同样的半径，真实冰晶质量小很多，所以模型把 IWC 算大了。要得到同样的质量，真实冰晶得更大或者更久。增长速率也会变，沉积增长跟电容 \(C\) 成正比，枝晶的 \(C\) 比同体积的球大，长得快但轻。</p>
+<p>改的话，用经验关系</p>
+<p><div class="mathblock">\[m = a\,D^{b}\]</div></p>
+<p>代替球体积公式，把 \(r\) 换成 \(C\)，再让密度随尺寸变。</p>
+<h3 id="q8-riming">Q8. 加入 riming</h3>
+<p>现在只算水汽沉积。要加淞附得有三样东西。</p>
+<p>一是落速，给冰晶一个 \(v_t(r)\)，可以用 \(v_t = a\,r^{b}\) 或者 Stokes 定律。二是收集量，每一步算</p>
+<p><div class="mathblock">\[dm_{rim} = E\,\pi r^{2}\,v_t\,\mathrm{LWC}\,dt\]</div></p>
+<p>\(E\) 是收集效率，对几十微米以上的冰晶大概 0.5–1。三是质量守恒和潜热，收集的液滴要从 LWC 里扣掉、加到冰晶上，冻结还要放热。</p>
+<p>效果上 riming 比沉积快很多，LWC 大的时候尤其明显。冰晶会很快长大，LWC 掉得更快，云滴更早消失，IWC 也更高，因为液滴是直接并到冰里，不用先蒸发再沉积。冰晶大了容易成霰或者雪，降水会强一些。</p>
+<h2 id="section-b-computer-code">Section B: Computer Code</h2>
+<h3 id="q1q5">Q1–Q5</h3>
+<p>No code required. These questions use the supplied browser model as it is; the answer is the model output plus the physical interpretation.</p>
+<h3 id="q6-latent-heat-correction">Q6. Latent heat correction</h3>
+<pre><code class="language-python">import math
+
+def growth_rate(rho_v, rho_s, r, T, p, L):
+    # 扩散系数 D (m2/s)，T 为绝对温度
+    D = 2.11e-5 * (T / 273.15)**1.94 * (1013.25 / p)
+    # 热导率 K (J m-1 s-1 K-1)
+    K = 4.1868e-3 * (5.69 + 0.017 * (T - 273.15))
+    # 饱和水汽压 (Pa)
+    es = 2.53e11 * math.exp(-5420.0 / T)
+    Rv = 461.0
+    # 潜热修正因子，&lt;= 1
+    f = 1.0 / (1.0 + (L * D * es) / (K * Rv * T * T))
+    # 修正后的质量增长率 (kg/s)
+    return 4.0 * math.pi * D * (rho_v - rho_s) * r * f
+</code></pre>
+<p>Call it twice per step: \(L = 2.5\times10^{6}\) for droplets and \(L = 2.834\times10^{6}\) for crystals, with \(\rho_s\) the liquid and ice saturation density respectively.</p>
+<h3 id="q7-non-spherical-crystal-growth">Q7. Non-spherical crystal growth</h3>
+<pre><code class="language-python">def mass_from_size(D_size):
+    # 经验质量-尺寸关系 m = a * D^b, D_size 为最大尺寸 (m)
+    a, b = 0.002, 2.0
+    return a * D_size**b
+
+def capacitance(r):
+    # 枝状冰晶的电容约为同体积球半径的 1.5-2 倍
+    return 1.8 * r
+
+def growth_nonspherical(rho_v, rho_s, r, T, p):
+    D = 2.11e-5 * (T / 273.15)**1.94 * (1013.25 / p)
+    C = capacitance(r)
+    # 用电容替代半径
+    return 4.0 * math.pi * D * (rho_v - rho_s) * C
+</code></pre>
+<h3 id="q8-riming_1">Q8. Riming</h3>
+<pre><code class="language-python">def riming_rate(r, LWC, E=0.8):
+    # 经验落速 (m/s)
+    vt = 3.0 * r**0.5
+    # 单个冰晶每秒收集的液态水质量 (kg/s)
+    return E * math.pi * r * r * vt * LWC
+
+# 在时间循环里：
+# dm_rim = riming_rate(r_ice, LWC) * dt
+# m_ice += dm_rim
+# LWC   -= N_ice * dm_rim        # 每个冰晶收集一份，共 N_ice 份
+# 冻结释放潜热 L_fusion * dm_rim，按 Q6 的方式处理
+</code></pre></div><p><a href="/files/d2443f869412d.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>官方-Ref2VA提示词指南 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 工坊 / 提示词库：Full-Reference Mode Rewrite Output Format Guide This guide explains how rewrite outputs are organized and written in full-reference mode. Write all si">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/dc90a0b64d2ad/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="官方-Ref2VA提示词指南 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 工坊 / 提示词库：Full-Reference Mode Rewrite Output Format Guide This guide explains how rewrite outputs are organized and written in full-reference mode. Write all si">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/dc90a0b64d2ad/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "官方-Ref2VA提示词指南", "description": "Full-Reference Mode Rewrite Output Format Guide This guide explains how rewrite outputs are organized and written in full-reference mode. Write all six rewrite sections in English. Preserve the original language only for", "inLanguage": "zh-CN", "dateModified": "2026-11-17", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/dc90a0b64d2ad/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 返回</a> · 工坊 / 提示词库</p><h1>官方-Ref2VA提示词指南</h1><p class="ssr-note">工坊 / 提示词库 · 更新 2026.11.17 · 原文 23552 字符 · MD</p><p class="ssr-lead">Full-Reference Mode Rewrite Output Format Guide This guide explains how rewrite outputs are organized and written in full-reference mode. Write all six rewrite sections in English. Preserve the original language only for</p><div class="ssr-doc-body"><p>This guide explains how rewrite outputs are organized and written in full-reference mode.</p>
+<p>Write all six rewrite sections in English. Preserve the original language only for dialogue and lyrics inside <code>&lt;d&gt;</code> and for text visibly present in the scene.</p>
+<p><strong>Description detail:</strong> Make <code>detailed_description</code> as detailed and explicit as possible. For each shot, clearly establish the current composition, subject appearance and position, environment and lighting, actions and state changes, camera movement, current sound, and the points where referenced content actually appears or takes effect. Avoid reducing the description to a plot summary or a list of reference relationships.</p>
+<blockquote>
+<p>The basic formats for shots, camera movement, speakers, dialogue, and ordinary sound are shared with the Video Prompt Writing Guide (T2VA / I2VA / FL2VA / L2VA). This guide focuses on the reference labels, analysis sections, and format differences specific to full-reference mode.</p>
+</blockquote>
+<h2 id="1-overall-structure">1. Overall Structure</h2>
+<p>A complete rewrite output consists of six sections in the following order:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>subject_definitions</code></td>
+<td>Defines referenced content and its reference labels</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td>Summarizes the task type, target video, and main reference relationships</td>
+</tr>
+<tr>
+<td><code>retention_analysis</code></td>
+<td>Describes how referenced content is preserved, transferred, or reused</td>
+</tr>
+<tr>
+<td><code>detailed_description</code></td>
+<td>Describes visuals, actions, shots, sound, and dialogue in playback order</td>
+</tr>
+<tr>
+<td><code>overall_soundscape</code></td>
+<td>Summarizes ambience and physical sounds</td>
+</tr>
+<tr>
+<td><code>non_diegetic_music</code></td>
+<td>Describes background music audible only to the audience</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-reference-labels-and-definitions-subject_definitions">2. Reference Labels and Definitions (<code>subject_definitions</code>)</h2>
+<p>Full-reference rewrites use four types of labels to identify the source and role of referenced content:</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;Subject N&gt;</code></td>
+<td>Visible content abstracted from reference assets that can be reused or modified in the target video</td>
+</tr>
+<tr>
+<td><code>&lt;Picture N&gt;</code></td>
+<td>A reference image used as a concrete target frame or shot-planning anchor</td>
+</tr>
+<tr>
+<td><code>&lt;Video N&gt;</code></td>
+<td>A reference video that provides an editing source, continuation starting point, or whole-video temporal structure</td>
+</tr>
+<tr>
+<td><code>&lt;Audio N&gt;</code></td>
+<td>An audio signal that is copied or referenced</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Once a reference label is assigned to a piece of content, it keeps the same meaning across <code>subject_definitions</code>, <code>summary</code>, <code>retention_analysis</code>, <code>detailed_description</code>, and the audio sections.</p>
+</blockquote>
+<p><code>subject_definitions</code> defines each piece of referenced content that must be tracked separately later, such as a person, an environment, a source video's structure, or an audio track. Give each item its own line and explain what its label denotes, its reference role, and the main features to follow; name the corresponding source asset when its provenance needs to be made explicit. If <code>&lt;Picture N&gt;</code> or <code>&lt;Video N&gt;</code> only identifies the source of another referenced item and will not be analyzed or used separately later, cite it inside that item's definition without adding a separate line. <code>retention_analysis</code> records where each referenced item appears and whether it is fully preserved, partially preserved, transferred, or reused.</p>
+<h3 id="21-subject-n">2.1 <code>&lt;Subject N&gt;</code></h3>
+<p><code>&lt;Subject N&gt;</code> is used for reusable visible content, including:</p>
+<ul>
+<li>People, animals, or objects</li>
+<li>Scenes, backgrounds, or environments</li>
+<li>Clothing, props, interfaces, or visual effects</li>
+<li>Styles, actions, expressions, or poses</li>
+</ul>
+<p>It represents a content unit that will actually be used in the target video, rather than the source file itself. One subject may be defined by multiple reference assets, and one reference asset may provide multiple subjects.</p>
+<pre><code class="language-text">&lt;Subject 1&gt; is the young woman in &lt;Picture 1&gt;, with long dark hair, a blue cardigan, and a thin silver necklace.
+</code></pre>
+<p>When the same subject comes from multiple assets, combine the sources and state what each asset provides:</p>
+<pre><code class="language-text">&lt;Subject 1&gt; is the woman whose appearance comes from &lt;Picture 1&gt; and whose walking motion comes from &lt;Video 1&gt;.
+</code></pre>
+<h3 id="22-picture-n">2.2 <code>&lt;Picture N&gt;</code></h3>
+<p>Use a standalone <code>&lt;Picture N&gt;</code> when the reference image itself serves as a shot's first frame, keyframe, last frame, edited keyframe, or composition anchor:</p>
+<pre><code class="language-text">&lt;Picture 2&gt; is the first frame of [Shot 1], showing a woman seated beside a café window.
+</code></pre>
+<p>If an image is used only to define a character, scene, costume, or style, do not create a standalone picture entry. Instead, cite the image source inside the corresponding <code>&lt;Subject N&gt;</code> definition.</p>
+<p>When an image acts as a storyboard or shot-planning reference, state which shots it maps to and what planning information it provides:</p>
+<pre><code class="language-text">&lt;Picture 3&gt; is a storyboard reference for [Shot 1] and [Shot 2], defining their viewpoint, subject placement, and shot order.
+</code></pre>
+<h3 id="23-video-n">2.3 <code>&lt;Video N&gt;</code></h3>
+<p><code>&lt;Video N&gt;</code> is reserved for whole-video relationships, such as:</p>
+<ul>
+<li>Editing an original video</li>
+<li>Continuing from the end of an original video</li>
+<li>Referencing the original video's camera movement, cuts, rhythm, or temporal structure</li>
+</ul>
+<pre><code class="language-text">&lt;Video 1&gt; is the source video for the target video edit.
+</code></pre>
+<p>If a person, object, scene, action, or effect from a reference video is reused as visible content, it still belongs under <code>&lt;Subject N&gt;</code>. <code>&lt;Video N&gt;</code> identifies the asset or structural source and does not replace subject labels.</p>
+<h3 id="24-audio-n">2.4 <code>&lt;Audio N&gt;</code></h3>
+<p><code>&lt;Audio N&gt;</code> represents a standalone audio asset or an enabled synchronized audio track from a reference video. Common uses include:</p>
+<ul>
+<li>Copying all or part of an audio signal</li>
+<li>Referencing a background-music style</li>
+<li>Referencing a speaker's voice timbre and delivery</li>
+<li>Using dialogue, lyrics, or sound effects from the original audio</li>
+<li>Referencing beat, rhythm, or audio continuity</li>
+</ul>
+<p>When an <code>&lt;Audio N&gt;</code> explicitly corresponds to a target speaker, reuse that speaker's global ID in the definition: write <code>&lt;Subject N&gt; (Sx)</code> when the speaker maps to a defined subject, or use a stable voice description followed by <code>(Sx)</code> otherwise. The ID comes from the target video's global speaker order and is not independently assigned or renumbered in the audio definition. See Section 5.4 for the speaker-numbering rules:</p>
+<pre><code class="language-text">&lt;Audio 1&gt; is the voice-timbre reference for &lt;Subject 1&gt; (S1).
+</code></pre>
+<p>When one audio asset serves multiple roles, describe those roles in one natural sentence rather than creating additional subsections.</p>
+<h3 id="25-visual-and-audio-tracks-from-the-same-reference-video">2.5 Visual and Audio Tracks from the Same Reference Video</h3>
+<p><code>&lt;Video N&gt;</code> and <code>&lt;Audio N&gt;</code> are numbered independently. Each index indicates only the label's order within its own category and does not encode a pairing between the two categories. The same reference video may therefore correspond to <code>&lt;Video 1&gt;</code> and <code>&lt;Audio 2&gt;</code>; different indices do not prevent them from coming from the same source asset.</p>
+<p>An ordinary reference video does not create <code>&lt;Audio N&gt;</code> merely because the file contains sound.</p>
+<p>An <code>&lt;Audio N&gt;</code> definition primarily states the audio's role and does not have to name the <code>&lt;Video N&gt;</code> it comes from. State the shared source only when needed to remove provenance ambiguity, for example:</p>
+<pre><code class="language-text">&lt;Video 1&gt; is the source video for the target video edit.
+&lt;Audio 2&gt; is the synchronized audio track of &lt;Video 1&gt; and is reused in the target video.
+</code></pre>
+<h2 id="3-summary">3. <code>summary</code></h2>
+<p>This section uses one short English paragraph to summarize the target video and its reference relationships. It begins with a square-bracketed task-type prefix:</p>
+<pre><code class="language-text">[reference generation] ...
+[video editing + reference generation + audio reuse] ...
+</code></pre>
+<p>Choose task types according to the actual role each reference asset plays in the target video:</p>
+<table>
+<thead>
+<tr>
+<th>Task type</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keyframe completion</code></td>
+<td>An image serves as the target video's first frame, keyframe, last frame, edited keyframe, or another concrete frame anchor</td>
+</tr>
+<tr>
+<td><code>reference generation</code></td>
+<td>An image, video, or audio asset provides generation guidance for a character, scene, style, action, camera movement, storyboard, and so on, without serving as a concrete frame or as the source video being edited or continued</td>
+</tr>
+<tr>
+<td><code>video editing</code></td>
+<td>An existing source video is directly modified; editing an image or generating between still keyframes does not belong to this type</td>
+</tr>
+<tr>
+<td><code>video continuation</code></td>
+<td>New content continues, extends, resumes, or transitions from an existing source video</td>
+</tr>
+<tr>
+<td><code>audio reuse</code></td>
+<td>The same audio signal is reused in full or in part</td>
+</tr>
+<tr>
+<td><code>audio reference</code></td>
+<td>The audio signal is not copied directly; only its music style, timbre, dialogue or lyric content, sound-effect texture, beat, or continuity is referenced</td>
+</tr>
+</tbody>
+</table>
+<p>When a task satisfies multiple relationships, combine the task types with <code>+</code> and do not repeat a type. For example, continuing from a source video while using an image as the last frame is written as <code>[video continuation + keyframe completion]</code>. Editing a source video while retaining its original audio may be written as <code>[video editing + audio reuse]</code>.</p>
+<p>The mere presence of video or audio does not automatically create a corresponding task type. If a reference video provides only camera movement, cuts, or rhythm, it normally belongs to <code>reference generation</code>. Use <code>video editing</code> or <code>video continuation</code> only when that video is directly edited or continued.</p>
+<p>When editing a source video, use <code>audio reuse</code> as well if its original audio remains audible. When continuing a source video without directly copying the audio signal, use <code>audio reference</code> if the new audio only continues the original track's audible characteristics.</p>
+<p>The summary uses the previously defined <code>&lt;Subject N&gt;</code>, <code>&lt;Picture N&gt;</code>, <code>&lt;Video N&gt;</code>, and <code>&lt;Audio N&gt;</code> labels to describe the main subjects, shot flow, and roles of the reference assets. Do not introduce new reference labels in this section.</p>
+<p>For video-editing tasks, begin the summary after the task-type prefix with:</p>
+<pre><code class="language-text">The target video is an edited version of &lt;Video 1&gt;.
+</code></pre>
+<h2 id="4-retention_analysis">4. <code>retention_analysis</code></h2>
+<p>This section describes how each piece of referenced content is preserved, transferred, copied, or referenced in the target video. Use one line for each reference label and preserve the meaning established in <code>subject_definitions</code>.</p>
+<h3 id="41-visible-content">4.1 Visible Content</h3>
+<p><code>&lt;Subject N&gt;</code>, <code>&lt;Picture N&gt;</code>, and <code>&lt;Video N&gt;</code> use the following relationship markers. These markers are fixed English values in the output format:</p>
+<table>
+<thead>
+<tr>
+<th>Relationship marker</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fully_preserved</code></td>
+<td>The defined role of the referenced content is fully preserved</td>
+</tr>
+<tr>
+<td><code>partially_preserved</code></td>
+<td>The referenced content is still used, but some defined characteristics are changed or only partially retained</td>
+</tr>
+<tr>
+<td><code>attribute_transfer</code></td>
+<td>Referenced characteristics are transferred to a different identifiable target subject</td>
+</tr>
+<tr>
+<td><code>weak_reference</code></td>
+<td>Only broad similarity in style, category, composition, or atmosphere is retained</td>
+</tr>
+</tbody>
+</table>
+<p>Subject entry:</p>
+<pre><code class="language-text">&lt;Subject 1&gt; (appears in [Shot 1], [Shot 3]): fully_preserved - ...
+</code></pre>
+<p>Picture entry:</p>
+<pre><code class="language-text">&lt;Picture 2&gt; ([Shot 1] first frame): fully_preserved - ...
+</code></pre>
+<p>Video-structure entry:</p>
+<pre><code class="language-text">&lt;Video 1&gt; (cut and pacing structure): weak_reference - ...
+</code></pre>
+<h3 id="42-audio">4.2 Audio</h3>
+<p><code>&lt;Audio N&gt;</code> uses the following relationship markers:</p>
+<table>
+<thead>
+<tr>
+<th>Relationship marker</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fully_copy</code></td>
+<td>The complete source audio serves as the target video's complete final audio track</td>
+</tr>
+<tr>
+<td><code>partially_copy</code></td>
+<td>Only part of the timeline or selected audio layers are copied, or other sounds are added, removed, or replaced after copying</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>The signal is not copied directly; only timbre, rhythm, music style, dialogue content, or sound texture is referenced</td>
+</tr>
+<tr>
+<td><code>weak_reference</code></td>
+<td>Only broad similarity in category or atmosphere is retained</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">&lt;Audio 1&gt;: fully_copy - &lt;Audio 1&gt; is reused 1:1 as the target video's complete final audio track.
+</code></pre>
+<pre><code class="language-text">&lt;Audio 2&gt;: reference - the target speaker follows &lt;Audio 2&gt;'s voice timbre and measured delivery without copying the original signal.
+</code></pre>
+<p>Choose each relationship marker only within the reference role already defined for that label in <code>subject_definitions</code>. Do not treat newly added actions, backgrounds, or plot events in the target video as losses of reference fidelity.</p>
+<h2 id="5-detailed_description">5. <code>detailed_description</code></h2>
+<p>This is the main body of a full-reference rewrite. It describes visuals, actions, sound, and dialogue shot by shot in target-video playback order and inserts reference labels where they apply.</p>
+<h3 id="51-basic-format">5.1 Basic Format</h3>
+<p>The basic format follows the Video Prompt Writing Guide (T2VA / I2VA / FL2VA / L2VA):</p>
+<ul>
+<li>Write the body in English. Preserve the original language of dialogue, lyrics, and visible text.</li>
+<li><code>[Shot 1]</code> marks the opening shot and has no timestamp. Later shots use <code>[Shot N] At MM:SS.mmm, ...</code> to mark cut times.</li>
+<li>Write camera movement as natural English within the current shot, including movement type, amplitude, and speed when they need to be expressed.</li>
+<li>Give vocal sources stable <code>(S1)</code>, <code>(S2)</code>, and subsequent IDs. Write dialogue and lyrics as <code>&lt;d&gt;[Language] ...&lt;/d&gt;</code>.</li>
+<li>Use <code>&lt;scenetrans&gt;</code>, <code>&lt;cutoff&gt;</code>, and the corresponding continuity descriptions for dialogue crossing a cut, speech truncated by the video ending, and continuous audio across shots.</li>
+</ul>
+<p>For complete rules and examples covering camera vocabulary, group speech, voice-over, dialogue across cuts, and visible text, see the Video Prompt Writing Guide (T2VA / I2VA / FL2VA / L2VA).</p>
+<h3 id="52-full-reference-mode-differences">5.2 Full-Reference Mode Differences</h3>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>T2VA</th>
+<th>Full-reference mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main field</td>
+<td><code>integrated_multimodal_description</code></td>
+<td><code>detailed_description</code></td>
+</tr>
+<tr>
+<td>Style opening</td>
+<td>Written after <code>[Shot 1]</code></td>
+<td>Established in one or two English sentences before <code>[Shot 1]</code></td>
+</tr>
+<tr>
+<td>Reference information</td>
+<td>Does not use full-reference labels</td>
+<td>Inserts <code>&lt;Subject N&gt;</code>, <code>&lt;Picture N&gt;</code>, <code>&lt;Video N&gt;</code>, and <code>&lt;Audio N&gt;</code> at their first appearance and where their roles apply</td>
+</tr>
+<tr>
+<td>Audio relationships</td>
+<td>Describes the target video's own sound</td>
+<td>Cites <code>&lt;Audio N&gt;</code> in the corresponding shot or audio phase and states whether the signal is copied or referenced</td>
+</tr>
+</tbody>
+</table>
+<p>Opening example:</p>
+<pre><code class="language-text">The target video is in a cinematic, literary music-video style with soft lighting and a slightly desaturated color palette.
+[Shot 1] The scene opens in a crowded urban street...
+[Shot 2] At 00:09.000, the shot cuts to an extreme close-up...
+</code></pre>
+<p>For generation tasks, <code>detailed_description</code> is normally 350-500 English words. Dialogue-dense content prioritizes fitting the complete spoken timeline rather than mechanically reaching a word count. Video-editing descriptions scale with the complexity of the source video and do not have to follow the generation-task range. A single shot does not automatically justify a shorter description; distribute detail across multiple shots according to their information load.</p>
+<h3 id="53-using-reference-labels-in-shots">5.3 Using Reference Labels in Shots</h3>
+<p>At the first clear appearance of an important <code>&lt;Subject N&gt;</code>, describe its referenced characteristics, position in the frame, and current action within what is actually visible in the shot. Continue using the same label in later shots without redefining what the label represents.</p>
+<p>Use natural phrasing for concrete frame anchors:</p>
+<pre><code class="language-text">the shot begins from &lt;Picture 1&gt;
+the shot's keyframe corresponds to &lt;Picture 2&gt;
+the shot ends on &lt;Picture 3&gt;
+</code></pre>
+<p>When editing or continuing an original video, cite <code>&lt;Video N&gt;</code> naturally where its source state, structure, or continuation relationship applies. Cite <code>&lt;Audio N&gt;</code> in the shot or semantic phase where the audio relationship is active.</p>
+<h3 id="54-speakers-audio-sources-and-dialogue">5.4 Speakers, Audio Sources, and Dialogue</h3>
+<p>The basic speaker-ID and <code>&lt;d&gt;</code> formats follow T2VA. When a referenced subject physically speaks, retain both the visual reference label and the speaker ID:</p>
+<pre><code class="language-text">&lt;Subject 2&gt; (S1) turns toward the woman and says, &lt;d&gt;[English] Last summer, I went to my grandfather's house. He talked about you.&lt;/d&gt;
+</code></pre>
+<p><code>&lt;Subject N&gt;</code> identifies the referenced subject, while <code>(Sx)</code> identifies the actual speaker. When the subject speaks, write <code>&lt;Subject N&gt; (Sx)</code>. If the same subject speaks off-screen, keep the same form and mark it as <code>off-screen</code>. When the speaker does not correspond to a defined subject, use a stable voice description followed by <code>(Sx)</code>.</p>
+<p>When verbal content is only a cue within a directly reused BGM or complete soundtrack, and no person, character, narrator, or other independent vocal source physically produces it, use <code>&lt;Audio N&gt;</code> as the audible source and do not invent an additional <code>(Sx)</code>. If a concrete person, character, narrator, or other independent vocal source produces the voice, assign and reuse <code>(Sx)</code> for that source:</p>
+<pre><code class="language-text">When &lt;Audio 1&gt; reaches the phrase &lt;d&gt;[English] I'm lonely lonely lonely lonely lonely I'm lonely&lt;/d&gt;, &lt;Subject 1&gt; performs the corresponding hand gesture without becoming a separate speaker source.
+</code></pre>
+<p>When dialogue, narration, or lyrics from reference audio are directly reused, or when the input prompt explicitly requests their reperformance, preserve the exact source words and original language inside <code>&lt;d&gt;</code>. Write <code>[unclear]</code> for unintelligible spans instead of guessing or paraphrasing them. Standardize punctuation to the basic written marks needed to express the sentence, such as <code>,</code>, <code>.</code>, <code>?</code>, and <code>!</code>; remove repeated tildes, emoji, bullets, and repeated or decorative punctuation. End complete statements, questions, and exclamations with <code>.</code>, <code>?</code>, or <code>!</code> respectively before <code>&lt;/d&gt;</code>.</p>
+<p>When only timbre, rhythm, emotion, or delivery is referenced, do not carry the original dialogue from the reference audio into the target video.</p>
+<p>Assign <code>(Sx)</code> once according to the order of actual vocal events in the target video. Reuse the corresponding ID at every actual vocal event in <code>detailed_description</code>; an <code>&lt;Audio N&gt;</code> definition bound to a target speaker in <code>subject_definitions</code> also reuses the same <code>(Sx)</code> but never assigns a new one independently. Do not write <code>(Sx)</code> in <code>retention_analysis</code>. Verbal cues that exist only within a directly reused BGM or complete soundtrack use <code>&lt;Audio N&gt;</code>; voices physically produced by a concrete person, character, narrator, or other independent vocal source use <code>(Sx)</code>.</p>
+<h2 id="6-overall_soundscape-and-non_diegetic_music">6. <code>overall_soundscape</code> and <code>non_diegetic_music</code></h2>
+<p>The definitions of these two sound categories follow the Video Prompt Writing Guide (T2VA / I2VA / FL2VA / L2VA).</p>
+<p><code>overall_soundscape</code> summarizes ambience and physical sounds across the full video. Dialogue, singing, and sound events synchronized to a particular shot remain in <code>detailed_description</code>:</p>
+<pre><code class="language-text">overall_soundscape: Quiet indoor room tone and a low ventilation hum continue throughout the video.
+</code></pre>
+<p><code>non_diegetic_music</code> describes background music that the characters cannot hear and that is audible only to the audience. When music is present, state its instrumentation, tempo, and dynamic development:</p>
+<pre><code class="language-text">non_diegetic_music: A restrained solo-piano score at a slow tempo, with sustained low cello underneath and no swell.
+</code></pre>
+<p>When reference audio is used, state its copy or reference relationship only in the section that matches the audible layer: ambience and sound effects belong in <code>overall_soundscape</code>, while audience-only score belongs in <code>non_diegetic_music</code>. If the same audio provides both kinds of content, describe the corresponding relationship in each section:</p>
+<pre><code class="language-text">overall_soundscape: The copied ambience layer from &lt;Audio 1&gt; continues throughout the target video.
+non_diegetic_music: &lt;Audio 2&gt; is directly reused as the complete audience-only score.
+</code></pre>
+<p>Write complete dialogue and lyrics only inside <code>&lt;d&gt;</code> in <code>detailed_description</code>; do not repeat them in these two sections.</p>
+<h2 id="7-complete-example">7. Complete Example</h2>
+<details>
+<summary>Show the complete example</summary>
+
+
+<pre><code class="language-text">subject_definitions:
+&lt;Subject 1&gt; is the coffee-shop environment in &lt;Picture 1&gt;, featuring an exposed brick wall, an orange tufted sofa with patterned pillows, a neon sign, and a wooden coffee table.
+&lt;Subject 2&gt; is the fluffy white Samoyed in &lt;Picture 2&gt;, &lt;Picture 3&gt;, and &lt;Picture 4&gt;, with thick white fur, pointed ears, a dark nose, and a curved tail.
+&lt;Subject 3&gt; is the young blonde woman in &lt;Video 1&gt;, with long blonde hair and a light-pink button-down shirt with rolled-up sleeves.
+&lt;Subject 4&gt; is the young man in &lt;Video 2&gt;, with short wavy brown hair and a dark-grey hoodie with drawstrings.
+&lt;Audio 1&gt; is the voice-timbre reference for &lt;Subject 3&gt; (S1), containing a spoken English vocal layer.
+
+summary:
+[reference generation + audio reference] The target video shows &lt;Subject 3&gt; eating a cookie in &lt;Subject 1&gt;. &lt;Subject 4&gt; enters with &lt;Subject 2&gt;, which lunges toward the cookie. The three-shot exchange uses &lt;Audio 1&gt; as the voice-timbre reference for &lt;Subject 3&gt; and ends with a canned audience laugh.
+
+retention_analysis:
+&lt;Subject 1&gt; (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - the exposed brick wall, orange tufted sofa, patterned pillows, neon sign, and wooden coffee table are retained.
+&lt;Subject 2&gt; (appears in [Shot 1], [Shot 2]): fully_preserved - the Samoyed's thick white fur, pointed ears, dark nose, and curved tail are retained.
+&lt;Subject 3&gt; (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - the blonde woman's identity, long hair, and light-pink shirt are retained.
+&lt;Subject 4&gt; (appears in [Shot 1], [Shot 2]): fully_preserved - the young man's short wavy brown hair and dark-grey hoodie are retained.
+&lt;Audio 1&gt;: reference - its vocal timbre guides the dialogue delivery of &lt;Subject 3&gt; without copying the original signal.
+
+detailed_description:
+The target video uses a realistic multi-camera sitcom style with warm indoor lighting.
+[Shot 1] A medium shot establishes &lt;Subject 1&gt;, the coffee shop with its exposed brick wall, orange tufted sofa, patterned pillows, neon sign, and wooden coffee table. &lt;Subject 3&gt; (S1), the young woman with long blonde hair and a light-pink button-down shirt with rolled-up sleeves, sits on the sofa holding a chocolate-chip cookie. From the left, &lt;Subject 4&gt;, the young man with short wavy brown hair and a dark-grey hoodie with drawstrings, enters holding the leash of &lt;Subject 2&gt;, the thick-furred white Samoyed with pointed ears, a dark nose, and a curved tail. The dog lunges toward the cookie and pulls the leash taut. &lt;Subject 3&gt; (S1) jerks her hand back and, using the clear youthful voice timbre referenced from &lt;Audio 1&gt;, exclaims with light annoyance, &lt;d&gt;[English] Hey! Watch your dog!&lt;/d&gt; She closes her lips and guards the cookie while &lt;Subject 4&gt; pulls the dog back.
+[Shot 2] At 00:03.000, the shot cuts to a close-up of &lt;Subject 4&gt; (S2), the young man in the dark-grey hoodie from Shot 1, sitting beside &lt;Subject 3&gt; on the sofa and holding &lt;Subject 2&gt; securely in his arms. &lt;Subject 4&gt; (S2) says in a casual young male voice with a playful tone and an easy conversational pace, &lt;d&gt;[English] He just likes cookies more than me.&lt;/d&gt; He closes his mouth into an apologetic smile and strokes the dog's thick white fur.
+[Shot 3] At 00:05.000, the shot cuts to a close-up of &lt;Subject 3&gt; (S1), the blonde woman in the light-pink shirt from Shot 1. Her annoyance softens as she looks toward the Samoyed. &lt;Subject 3&gt; (S1) replies in the same clear youthful voice referenced from &lt;Audio 1&gt; with an amused cadence, &lt;d&gt;[English] Well, he has good taste at least.&lt;/d&gt; She smiles and raises the cookie in a small toast-like gesture. A classic canned audience laugh begins immediately after the line and continues through the final frame.
+
+overall_soundscape:
+Soft indoor coffee-shop room tone continues throughout the scene.
+
+non_diegetic_music:
+N/A
+</code></pre>
+
+
+</details></div><p><a href="/files/dc90a0b64d2ad.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

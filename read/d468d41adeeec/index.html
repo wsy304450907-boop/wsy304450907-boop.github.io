@@ -1,0 +1,2699 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H3中文提示词工程技巧-v2 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 工坊 / 提示词库：MiniMax H3 提示词工程技巧 本文以 MiniMax H3 官方仓库 README、官方 Base Prompt Guide、官方 h3-prompt-writing Skill 和官方 Ref2VA Guide 为依据。第 21–25 章按 2026-08-31 获取的官方文档逐节完整覆盖">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/d468d41adeeec/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="H3中文提示词工程技巧-v2 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 工坊 / 提示词库：MiniMax H3 提示词工程技巧 本文以 MiniMax H3 官方仓库 README、官方 Base Prompt Guide、官方 h3-prompt-writing Skill 和官方 Ref2VA Guide 为依据。第 21–25 章按 2026-08-31 获取的官方文档逐节完整覆盖">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/d468d41adeeec/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "H3中文提示词工程技巧-v2", "description": "MiniMax H3 提示词工程技巧 本文以 MiniMax H3 官方仓库 README、官方 Base Prompt Guide、官方 h3-prompt-writing Skill 和官方 Ref2VA Guide 为依据。第 21–25 章按 2026-08-31 获取的官方文档逐节完整覆盖其有效信息；固定字段、标签、指令行、时间格式和命令保留官方写法。标为“工程建议”或“原理推导”的内容，是在官方结构之上总结出的生产经验，不代", "inLanguage": "zh-CN", "dateModified": "2026-11-17", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/d468d41adeeec/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 返回</a> · 工坊 / 提示词库</p><h1>H3中文提示词工程技巧-v2</h1><p class="ssr-note">工坊 / 提示词库 · 更新 2026.11.17 · 原文 40000 字符 · MD</p><p class="ssr-lead">MiniMax H3 提示词工程技巧 本文以 MiniMax H3 官方仓库 README、官方 Base Prompt Guide、官方 h3-prompt-writing Skill 和官方 Ref2VA Guide 为依据。第 21–25 章按 2026-08-31 获取的官方文档逐节完整覆盖其有效信息；固定字段、标签、指令行、时间格式和命令保留官方写法。标为“工程建议”或“原理推导”的内容，是在官方结构之上总结出的生产经验，不代</p><div class="ssr-doc-body"><blockquote>
+<p>本文以 MiniMax H3 官方仓库 README、官方 Base Prompt Guide、官方 <code>h3-prompt-writing</code> Skill 和官方 Ref2VA Guide 为依据。第 21–25 章按 2026-08-31 获取的官方文档逐节完整覆盖其有效信息；固定字段、标签、指令行、时间格式和命令保留官方写法。标为“工程建议”或“原理推导”的内容，是在官方结构之上总结出的生产经验，不代表 MiniMax 官方承诺。</p>
+</blockquote>
+<h2 id="1-skill">1. Skill 的目标</h2>
+<p>本 Skill 不只是“把描述写得更华丽”，而是把用户意图编译成 H3 更容易执行的<strong>多模态时序规格</strong>。最终 Prompt 应同时回答以下问题：</p>
+<ol>
+<li>这是哪一种生成模式？</li>
+<li>哪些素材是角色参考，哪些是关键帧，哪些是运动或音色参考？</li>
+<li>视频从什么状态开始，经过什么可观察变化，最后停在什么状态？</li>
+<li>每个镜头何时开始，为什么切换？</li>
+<li>谁在说话，台词是什么语言，口型属于谁？</li>
+<li>环境声、动作声、对白、画内音乐和画外配乐分别属于哪一层？</li>
+<li>哪些外观、空间、物体状态和声音关系必须保持不变？</li>
+<li>视频时长能否容纳这些动作和台词？</li>
+</ol>
+<p>高质量 H3 Prompt 的本质是：</p>
+<pre><code class="language-text">自然语言需求
+→ 任务模式识别
+→ 参考素材角色分配
+→ 时间轴与状态机
+→ 官方 Prompt 结构
+→ 生成参数
+→ 视听验收
+</code></pre>
+<hr />
+<h2 id="2">2. 适用场景</h2>
+<p>在以下任务中启用本 Skill：</p>
+<ul>
+<li>文生音视频：T2VA</li>
+<li>首帧图生音视频：I2VA</li>
+<li>首尾帧图生音视频：FL2VA</li>
+<li>尾帧图生音视频：L2VA</li>
+<li>多图片、多视频、多音频的全参考生成：Ref2VA</li>
+<li>需要原生对白、旁白、环境声、动作音效或配乐的短片</li>
+<li>需要固定角色、服装、场景、道具和镜头轴线的系列视频</li>
+<li>需要把长剧本拆成多个 4–15 秒 H3 片段</li>
+<li>需要设计 I2V 链式衔接、真实尾帧接力和发布前 QA</li>
+</ul>
+<p>不应把本 Skill 当作：</p>
+<ul>
+<li>精确排版、字幕制作或 Logo 设计工具</li>
+<li>确定性的角色绑定系统</li>
+<li>帧级视频编辑器</li>
+<li>专业配音软件或声纹克隆工具</li>
+<li>传统超分模型的替代品</li>
+</ul>
+<p>H3 是生成模型。Prompt 能提高遵循率，但不能把概率生成变成绝对确定的渲染程序。</p>
+<hr />
+<h2 id="3">3. 官方能力边界速查</h2>
+<p>根据官方仓库当前说明：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>官方规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单次输出时长</td>
+<td>4–15 秒</td>
+</tr>
+<tr>
+<td>帧率</td>
+<td>24 FPS</td>
+</tr>
+<tr>
+<td>输出音频</td>
+<td>32 kHz 立体声</td>
+</tr>
+<tr>
+<td>常见画幅</td>
+<td>21:9、16:9、4:3、1:1、3:4、9:16 等</td>
+</tr>
+<tr>
+<td>Base 输出</td>
+<td>以 768p 为主要基准</td>
+</tr>
+<tr>
+<td>2K</td>
+<td>官方完整系统通过 H3-Regenerate-2K 再生成，不等同于普通插值放大</td>
+</tr>
+<tr>
+<td>稳定对白语言</td>
+<td>中文、英语、日语、韩语、法语、德语、意大利语、西班牙语、葡萄牙语、俄语、阿拉伯语等</td>
+</tr>
+<tr>
+<td>FL2VA 条件</td>
+<td>0、1 或 2 张图，分别对应 T2VA、I2VA/L2VA、FL2VA</td>
+</tr>
+<tr>
+<td>Ref2VA 图片</td>
+<td>最多 9 张</td>
+</tr>
+<tr>
+<td>Ref2VA 视频</td>
+<td>最多 3 段，每段 2–15 秒，总时长不超过 15 秒</td>
+</tr>
+<tr>
+<td>Ref2VA 音频</td>
+<td>最多 3 段，每段 2–15 秒，总时长不超过 15 秒</td>
+</tr>
+<tr>
+<td>Ref2VA 混合素材</td>
+<td>所有输入文件合计最多 12 个</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-h3">3.1 H3 三层系统</h3>
+<p>官方把完整系统描述为三部分：</p>
+<ol>
+<li><strong>H3-Context-IR</strong>：理解自由形式的文本、图片、视频和音频关系，把它们整理成 H3 更容易消费的上下文中间表示。</li>
+<li><strong>H3-Base</strong>：根据上下文联合生成视频 latent 与音频 latent，再分别解码为视频和立体声音频。</li>
+<li><strong>H3-Regenerate-2K</strong>：把 Base 视频与原始上下文再次交给 H3，以 in-context 方式重新生成高分辨率细节。</li>
+</ol>
+<h3 id="32-prompt">3.2 为什么 Prompt 要像“中间表示”</h3>
+<p>H3 不是只读取一串风格词。它需要同时理解时间、空间、角色、声音和参考素材之间的关系。官方 Prompt Guide 的结构化字段，本质上是在手工近似 H3-Context-IR：</p>
+<ul>
+<li>标签解决“这是谁、来自哪个素材”；</li>
+<li>Shot 与时间点解决“何时发生”；</li>
+<li>状态变化解决“前后如何连接”；</li>
+<li>声音分层解决“哪个声音属于场景，哪个只给观众听”；</li>
+<li>retention 关系解决“参考素材究竟要复制什么”。</li>
+</ul>
+<p>因此，Prompt 的核心不是词藻，而是<strong>关系清晰、时间可执行、状态无矛盾</strong>。</p>
+<hr />
+<h2 id="4">4. 总体工作流</h2>
+<h3 id="step-1">Step 1：识别输入模式</h3>
+<p>按以下决策树选择模式：</p>
+<pre><code class="language-text">没有图片、视频、音频参考？
+└─ 是 → T2VA
+
+只有一张图？
+├─ 图是第 0 秒 → I2VA
+└─ 图是视频结尾 → L2VA
+
+两张图分别锁定开头和结尾？
+└─ 是 → FL2VA
+
+需要多图角色、参考视频、音色、动作、场景或编辑关系？
+└─ 是 → Ref2VA
+</code></pre>
+<p>不要因为“有一张角色参考图”就机械地选择 I2VA。若图片只定义人物身份、并不是第 0 秒的具体画面，应使用 Ref2VA 的 <code>&lt;Subject N&gt;</code> 关系。</p>
+<h3 id="step-2">Step 2：建立素材角色表</h3>
+<p>生成 Prompt 前，先在脑中或工作文件中建立素材台账：</p>
+<table>
+<thead>
+<tr>
+<th>素材</th>
+<th>角色</th>
+<th>允许继承</th>
+<th>不应继承</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Picture 1</td>
+<td>主角身份</td>
+<td>脸、发型、服装、比例</td>
+<td>背景文字、平台水印</td>
+</tr>
+<tr>
+<td>Picture 2</td>
+<td>场景参考</td>
+<td>建筑、布局、色彩</td>
+<td>图片中的路人身份</td>
+</tr>
+<tr>
+<td>Video 1</td>
+<td>运镜参考</td>
+<td>镜头路径、剪辑节奏</td>
+<td>原视频人物和品牌</td>
+</tr>
+<tr>
+<td>Audio 1</td>
+<td>音色参考</td>
+<td>音色、语速、情绪</td>
+<td>原台词内容</td>
+</tr>
+</tbody>
+</table>
+<p>如果一个素材同时承担多个职责，必须明确每个职责；如果职责冲突，应拆分或决定优先级。</p>
+<h3 id="step-3">Step 3：先写时间轴，再写美术描述</h3>
+<p>推荐先形成最小时间轴：</p>
+<pre><code class="language-text">0.0–4.5 秒：建立人物和问题
+4.5–10.0 秒：执行核心动作
+10.0–15.0 秒：结果、反应和结尾锚点
+</code></pre>
+<p>再给每一段补充：</p>
+<ul>
+<li>当前景别和构图</li>
+<li>主体位置与朝向</li>
+<li>动作起点和终点</li>
+<li>摄影机运动</li>
+<li>同步声音</li>
+<li>台词和口型</li>
+<li>需要保持的状态</li>
+</ul>
+<h3 id="step-4">Step 4：编译为官方结构</h3>
+<p>Base 模式使用三段式；Ref2VA 使用六段式。字段名、字段顺序、标签和时间格式不要自行发明。</p>
+<h3 id="step-5">Step 5：做静态检查</h3>
+<p>生成前检查：</p>
+<ul>
+<li>所有时间点严格递增并落在总时长内；</li>
+<li>Shot 1 不写时间戳；</li>
+<li>后续 Shot 使用 <code>[Shot N] At 00:SS.mmm, ...</code>；</li>
+<li>所有说话人 ID 全程稳定；</li>
+<li>台词只出现一次；</li>
+<li>对白只放在 <code>&lt;d&gt;</code> 内；</li>
+<li>环境声、动作声和配乐没有重复或冲突；</li>
+<li>关键帧标签和素材数量一致；</li>
+<li>动作数量符合 4–15 秒的物理承载能力。</li>
+</ul>
+<h3 id="step-6-qa">Step 6：生成后做视听 QA</h3>
+<p>Prompt 通过不代表结果通过。至少检查：</p>
+<ul>
+<li>真实帧数、时长、帧率和音轨；</li>
+<li>首帧/尾帧是否真正命中；</li>
+<li>人脸、服装、道具数量是否漂移；</li>
+<li>口型是否属于正确角色；</li>
+<li>台词是否错读、重复、截断或串台；</li>
+<li>是否意外生成字幕、Logo、乱码或多余人物；</li>
+<li>是否有冻结帧、跳帧、黑帧、穿模或动作逆序；</li>
+<li>剪辑点前后空间和声音是否连续。</li>
+</ul>
+<hr />
+<h2 id="5-base">5. Base 模式的官方三段式</h2>
+<p>T2VA、I2VA、FL2VA、L2VA 的正文固定由以下三部分构成：</p>
+<pre><code class="language-text">integrated_multimodal_description: [Shot 1] ...
+
+overall_soundscape: ...
+
+non_diegetic_music: ...
+</code></pre>
+<h3 id="51-integrated_multimodal_description">5.1 <code>integrated_multimodal_description</code></h3>
+<p>这是主时间轴，包含：</p>
+<ul>
+<li>视觉风格</li>
+<li>初始构图</li>
+<li>人物和物体</li>
+<li>场景与灯光</li>
+<li>动作和反应</li>
+<li>镜头切换与运镜</li>
+<li>说话人、对白、歌唱</li>
+<li>与画面时间严格同步的画内声音</li>
+</ul>
+<p>原则：这里的每个细节都应该能被观众<strong>看见或听见</strong>。不要把项目管理说明、模型参数、验收口号和抽象愿望混入正文。</p>
+<h3 id="52-overall_soundscape">5.2 <code>overall_soundscape</code></h3>
+<p>用 1–4 句英文连续描述全片的：</p>
+<ul>
+<li>环境底噪</li>
+<li>风雨、交通、机器、室内混响</li>
+<li>脚步、衣料、碰撞、开门、物体操作</li>
+<li>呼吸、笑声、喘息等非语言人声</li>
+</ul>
+<p>不要在这里重复完整对白、歌词或画内音乐。</p>
+<h3 id="53-non_diegetic_music">5.3 <code>non_diegetic_music</code></h3>
+<p>描述只给观众听、角色听不到的配乐。应具体写：</p>
+<ul>
+<li>乐器</li>
+<li>速度</li>
+<li>节奏</li>
+<li>强弱变化</li>
+<li>进入和退出时机</li>
+</ul>
+<p>不要只写 <code>epic</code>、<code>emotional</code>、<code>beautiful</code>。如果没有画外配乐，写：</p>
+<pre><code class="language-text">non_diegetic_music: N/A
+</code></pre>
+<hr />
+<h2 id="6-base">6. 四种 Base 模式</h2>
+<h2 id="61-t2va">6.1 T2VA：文本生成完整音视频</h2>
+<h3 id="_1">官方定义</h3>
+<p>没有关键帧输入，由文本建立完整视听时间轴。</p>
+<h3 id="_2">推荐状态结构</h3>
+<pre><code class="language-text">初始世界状态
+→ 动作触发
+→ 可见变化
+→ 结果或反应
+</code></pre>
+<h3 id="_3">模板</h3>
+<pre><code class="language-text">integrated_multimodal_description: [Shot 1] Live-action, cinematic, ...
+[Shot 2] At 00:05.000, the camera cuts to ...
+
+overall_soundscape: ...
+
+non_diegetic_music: ...
+</code></pre>
+<h3 id="_4">适用技巧</h3>
+<ul>
+<li>Shot 1 必须把人物、场景、光线和初始构图说清楚。</li>
+<li>角色第一次出现时一次性建立稳定身份，后续用同一描述或固定称呼延续。</li>
+<li>每个镜头应承担新信息；只有景别小变化时，优先运镜而不是切镜。</li>
+<li>15 秒内不要同时要求多个地点、复杂打斗、长对白和连续变装。</li>
+</ul>
+<h2 id="62-i2va">6.2 I2VA：首帧向前发展</h2>
+<h3 id="_5">官方固定首行</h3>
+<pre><code class="language-text">For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+</code></pre>
+<p>这句话必须位于 Prompt 第一行，其后空一行，再写三段式正文。</p>
+<h3 id="_6">推荐状态结构</h3>
+<pre><code class="language-text">首帧锚点
+→ 动作开始
+→ 连续发展
+→ 结果或反应
+</code></pre>
+<h3 id="prompt">Prompt 要点</h3>
+<ol>
+<li>先承认 <code>&lt;Picture 1&gt;</code> 已经给出了人物、构图和场景。</li>
+<li>描述从图片之后发生的变化，而不是用新形容词重新设计图片。</li>
+<li>锁定人物身份、服装、颜色、关键道具和空间关系。</li>
+<li>首帧中不存在的内容，必须说明它如何进入画面。</li>
+</ol>
+<h3 id="_7">工程建议：真实尾帧链式接力</h3>
+<p>长视频可把上一段真实最后一帧作为下一段 <code>&lt;Picture 1&gt;</code>：</p>
+<pre><code class="language-text">Clip N 的真实最后帧
+→ Clip N+1 的 I2VA 首帧
+</code></pre>
+<p>优点：</p>
+<ul>
+<li>构图和人物位置连续；</li>
+<li>不需要额外重绘桥接图；</li>
+<li>转场关系最直观。</li>
+</ul>
+<p>风险：</p>
+<ul>
+<li>尾帧中的模糊、字幕、闭眼、穿模也会被继承；</li>
+<li>片尾动作若仍高速运动，下一段容易抖动或突变；</li>
+<li>视频编码最后帧不一定是最适合作为叙事锚点的帧。</li>
+</ul>
+<p>生产上可提供两种策略：</p>
+<ul>
+<li><strong>真实尾帧模式</strong>：严格使用最后一帧，连续性强，但会继承瑕疵。</li>
+<li><strong>稳定尾帧模式</strong>：在最后若干帧中选择清晰、无遮挡、动作趋稳的帧，质量更稳，但不再是绝对最后帧。</li>
+</ul>
+<p>应由项目需求明确选择，不要在没有说明时混用。</p>
+<h2 id="63-fl2va">6.3 FL2VA：首尾帧之间建立可见路径</h2>
+<h3 id="_8">官方固定首行</h3>
+<pre><code class="language-text">How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the S.SS-second mark of the target video.
+</code></pre>
+<p><code>N</code> 是实际最后一个镜头编号；<code>S.SS</code> 是精确到两位小数的有效时长。</p>
+<h3 id="_9">推荐状态结构</h3>
+<pre><code class="language-text">首帧状态
+→ 可观察中间变化
+→ 差异逐步缩小
+→ 命中尾帧状态
+</code></pre>
+<h3 id="_10">核心原则</h3>
+<ul>
+<li>不要只把两张图分别描述一遍；重点是“中间如何发生”。</li>
+<li>官方倾向单镜头插值；只有用户明确需要时才使用多镜头。</li>
+<li>尾帧不是灵感参考，而是最终必须到达的状态。</li>
+<li>动作路径必须物理可行，例如手从桌面移动到门把手，而不是瞬间出现在终点。</li>
+</ul>
+<h3 id="fl2va">适合 FL2VA 的动作</h3>
+<ul>
+<li>开门、合伞、转身、坐下、递物</li>
+<li>表情从平静变为惊讶</li>
+<li>灯光从白天过渡到夜晚</li>
+<li>产品从闭合状态变为展开状态</li>
+</ul>
+<h3 id="fl2va_1">不适合一段 FL2VA 强行完成的任务</h3>
+<ul>
+<li>两张图是完全不同地点、不同人物、不同镜头轴线；</li>
+<li>首尾物体拓扑差异过大；</li>
+<li>中间需要多次硬切和复杂叙事；</li>
+<li>需要精准文字逐字变化。</li>
+</ul>
+<h2 id="64-l2va">6.4 L2VA：从合理前态收敛到尾帧</h2>
+<h3 id="_11">官方固定首行</h3>
+<pre><code class="language-text">How the reference pictures align with the target video — &lt;Picture 1&gt; (from [Shot N]) aligns with the S.SS-second mark of the target video.
+</code></pre>
+<h3 id="_12">推荐状态结构</h3>
+<pre><code class="language-text">合理前态
+→ 明确动作路径
+→ 最后镜头逐步收敛
+→ 命中尾帧
+</code></pre>
+<h3 id="_13">常见用途</h3>
+<ul>
+<li>片尾定格</li>
+<li>产品最终展示姿态</li>
+<li>角色最后站位</li>
+<li>预设 Ending Card 之前的动作收束</li>
+</ul>
+<h3 id="_14">关键点</h3>
+<ul>
+<li><code>&lt;Picture 1&gt;</code> 属于最后的 <code>[Shot N]</code>，不是天然属于 Shot 1。</li>
+<li>前态必须与尾帧在物理和叙事上兼容。</li>
+<li>最后几秒要减少新信息，让模型有足够时间收敛到目标画面。</li>
+</ul>
+<hr />
+<h2 id="7-shot">7. Shot 与时间轴语法</h2>
+<h2 id="71-shot-1">7.1 Shot 1 不写时间戳</h2>
+<p>正确：</p>
+<pre><code class="language-text">[Shot 1] Live-action, cinematic, a medium shot frames ...
+</code></pre>
+<p>不推荐：</p>
+<pre><code class="language-text">[Shot 1] From 00:00.000 to 00:05.000 ...
+</code></pre>
+<h2 id="72-shot">7.2 后续 Shot 使用严格递增的切点</h2>
+<pre><code class="language-text">[Shot 2] At 00:04.500, the camera cuts to ...
+[Shot 3] At 00:10.000, the shot cuts to ...
+</code></pre>
+<p>时间点必须：</p>
+<ul>
+<li>严格递增；</li>
+<li>小于视频总时长；</li>
+<li>与对白和动作所需时间匹配；</li>
+<li>不在同一瞬间要求多个冲突事件。</li>
+</ul>
+<h2 id="73">7.3 什么情况值得切镜</h2>
+<p>切镜应带来至少一种新信息：</p>
+<ul>
+<li>新主体</li>
+<li>新空间</li>
+<li>新状态</li>
+<li>新视角</li>
+<li>新时间阶段</li>
+<li>关键反应</li>
+</ul>
+<p>若只是从中景轻微变近，优先使用 <code>Push In</code> 或 <code>Zoom In</code>，不要浪费一个 Cut。</p>
+<h2 id="74-15">7.4 15 秒信息预算</h2>
+<p>以下是工程启发式，不是官方硬限制：</p>
+<ul>
+<li>单镜头：适合产品动作、情绪表演、首尾帧过渡。</li>
+<li>2 个镜头：通常最稳定，适合“建立—结果”。</li>
+<li>3 个镜头：适合“建立—行动—反应”。</li>
+<li>4 个以上镜头：容易出现身份漂移、空间断裂和声音拥挤。</li>
+</ul>
+<p>每个镜头最好只有一个主要动作目标。多个次动作必须服务于同一目标。</p>
+<hr />
+<h2 id="8">8. 摄影机语言</h2>
+<p>官方把运镜拆成三个维度：</p>
+<pre><code class="language-text">运动类型 + 幅度 + 速度
+</code></pre>
+<h3 id="81">8.1 官方常用运动类型</h3>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文含义</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Zoom In / Zoom Out</code></td>
+<td>变焦推近/拉远，机位不动</td>
+<td>强调细节、制造压缩感</td>
+</tr>
+<tr>
+<td><code>Push In / Pull Out</code></td>
+<td>摄影机物理前移/后移</td>
+<td>情绪推进、揭示空间</td>
+</tr>
+<tr>
+<td><code>Pan Left / Pan Right</code></td>
+<td>固定机位水平摇镜</td>
+<td>跟随横向信息</td>
+</tr>
+<tr>
+<td><code>Truck Left / Truck Right</code></td>
+<td>摄影机水平平移</td>
+<td>保持距离的横向运动</td>
+</tr>
+<tr>
+<td><code>Tilt Up / Tilt Down</code></td>
+<td>固定机位垂直摇镜</td>
+<td>从脚到脸、从地面到天空</td>
+</tr>
+<tr>
+<td><code>Pedestal Up / Down</code></td>
+<td>整体机位垂直移动</td>
+<td>高度变化、空间揭示</td>
+</tr>
+<tr>
+<td><code>Arc Shot</code></td>
+<td>围绕主体弧线运动</td>
+<td>英雄展示、关系变化</td>
+</tr>
+<tr>
+<td><code>Tracking Shot</code></td>
+<td>跟随移动主体</td>
+<td>行走、奔跑、追逐</td>
+</tr>
+<tr>
+<td><code>Static Shot</code></td>
+<td>机位和镜头保持静止</td>
+<td>数字人、产品、稳定对白</td>
+</tr>
+<tr>
+<td><code>Shake Slightly / Strongly</code></td>
+<td>轻微/强烈震动</td>
+<td>冲击、灾难、主观紧张</td>
+</tr>
+<tr>
+<td><code>POV</code></td>
+<td>主观视角</td>
+<td>代入、扫描、观察</td>
+</tr>
+<tr>
+<td><code>Roll Clockwise / Counterclockwise</code></td>
+<td>绕镜头轴旋转</td>
+<td>失衡、梦境、转场</td>
+</tr>
+</tbody>
+</table>
+<p>幅度：</p>
+<pre><code class="language-text">with small amplitude
+with large amplitude
+</code></pre>
+<p>速度：</p>
+<pre><code class="language-text">at slow speed
+at fast speed
+</code></pre>
+<h3 id="82">8.2 写成自然动作句</h3>
+<p>推荐：</p>
+<pre><code class="language-text">The camera pushes in with small amplitude at slow speed toward the letter in her hands.
+</code></pre>
+<p>不推荐把多个标签堆在句尾：</p>
+<pre><code class="language-text">cinematic, push in, zoom, pan, orbit, handheld, fast, epic
+</code></pre>
+<h3 id="83">8.3 运镜冲突</h3>
+<p>以下组合容易产生不可执行或随机结果：</p>
+<ul>
+<li>同一时间既 <code>Static Shot</code> 又 <code>Tracking Shot</code>；</li>
+<li>摄影机向左平移，同时要求主体始终固定在画面最左边，却没有补偿逻辑；</li>
+<li>一秒内同时推、拉、摇、环绕和翻滚；</li>
+<li>硬切后仍要求上一镜头连续的单一物理运镜。</li>
+</ul>
+<p>工程原则：每个时间段只指定一个主运镜，次级手持感只作为微小风格。</p>
+<hr />
+<h2 id="9">9. 人物、物体和场景连续性</h2>
+<h3 id="91">9.1 建立角色锁定卡</h3>
+<p>角色第一次出现时，优先写稳定且可观察的特征：</p>
+<ul>
+<li>年龄段和性别表达</li>
+<li>脸型、肤色、发型</li>
+<li>身材比例</li>
+<li>服装版型和颜色</li>
+<li>固定配饰或标志</li>
+<li>当前姿态和屏幕位置</li>
+</ul>
+<p>示例：</p>
+<pre><code class="language-text">a 24-year-old East Asian man with fair natural skin, short carefully styled black hair, a lean build, and a dark navy open-collar shirt
+</code></pre>
+<p>不要频繁更换同一人物的形容词。同义词对人类相近，对模型可能意味着重新采样身份。</p>
+<h3 id="92">9.2 把连续性写成状态，而不是口号</h3>
+<p>弱：</p>
+<pre><code class="language-text">Keep everything consistent.
+</code></pre>
+<p>强：</p>
+<pre><code class="language-text">He remains on the right side of the desk, wearing the same navy shirt; the monitor stays on his left, and the warm window light continues from camera left.
+</code></pre>
+<h3 id="93">9.3 对象状态机</h3>
+<p>复杂物理动作应拆成明确状态：</p>
+<pre><code class="language-text">门关闭
+→ 手接近把手
+→ 手掌握住把手
+→ 铰链方向旋转
+→ 门完全打开
+→ 手松开
+</code></pre>
+<p>这样比“人物自然打开冰箱门”更容易避免穿模、反向开门和手穿过门板。</p>
+<h3 id="94">9.4 屏幕轴线</h3>
+<p>系列视频应记录：</p>
+<ul>
+<li>人物在左还是右；</li>
+<li>面朝哪个方向；</li>
+<li>视线指向哪个对象；</li>
+<li>主光来自哪侧；</li>
+<li>门、窗、显示器和桌子的相对位置。</li>
+</ul>
+<p>跨镜头若改变轴线，要写明切到反打或新视角，不要让模型猜。</p>
+<hr />
+<h2 id="10">10. 说话人、对白与口型</h2>
+<h2 id="101-id">10.1 稳定说话人 ID</h2>
+<p>所有真实发声主体使用稳定 ID：</p>
+<pre><code class="language-text">(S1), (S2), (S3)
+</code></pre>
+<p>多人同时说话：</p>
+<pre><code class="language-text">(S1,S2)
+</code></pre>
+<p>说话人 ID 按目标视频中<strong>第一次实际发声的顺序</strong>分配，并在所有镜头复用。没有发声的角色不要分配 ID。</p>
+<h2 id="102-d">10.2 <code>&lt;d&gt;</code> 只放语言与台词</h2>
+<p>正确：</p>
+<pre><code class="language-text">The young woman with a quiet, breathy voice (S1) says: &lt;d&gt;[English] I get off at the next station.&lt;/d&gt;
+</code></pre>
+<p>中文：</p>
+<pre><code class="language-text">The calm young man (S1) says: &lt;d&gt;[Chinese] 我们现在出发。&lt;/d&gt;
+</code></pre>
+<p><code>&lt;d&gt;</code> 外写：</p>
+<ul>
+<li>谁说</li>
+<li>音色</li>
+<li>年龄感</li>
+<li>语速</li>
+<li>情绪</li>
+<li>动作和表情</li>
+</ul>
+<p><code>&lt;d&gt;</code> 内只写：</p>
+<ul>
+<li><code>[Language]</code></li>
+<li>用户要求的完整台词</li>
+</ul>
+<p>不要把“轻声地、悲伤地、用低沉男声”等表演说明塞进 <code>&lt;d&gt;</code>。</p>
+<h2 id="103">10.3 旁白的官方写法</h2>
+<p>使用明确短语：</p>
+<pre><code class="language-text">says in an off-screen voiceover
+</code></pre>
+<p>紧接着说明画面中对应人物嘴唇保持闭合：</p>
+<pre><code class="language-text">The man (S1) says in an off-screen voiceover: &lt;d&gt;[Chinese] 我仍然记得那条路。&lt;/d&gt; while his lips remain completely closed.
+</code></pre>
+<p>如果旁白不是画面角色，应定义为稳定的旁白声音来源，例如：</p>
+<pre><code class="language-text">A calm adult female narrator with a warm, measured Mandarin delivery (S1) says in an off-screen voiceover: ...
+</code></pre>
+<h2 id="104">10.4 对白跨镜头</h2>
+<p>同一句话跨 Cut 时，使用 <code>&lt;scenetrans&gt;</code> 并明确声音无缝延续。不要在两个镜头各复制完整台词，否则可能读两遍。</p>
+<h2 id="105">10.5 结尾截断</h2>
+<p>台词被片尾故意截断时使用：</p>
+<pre><code class="language-text">&lt;cutoff&gt;
+</code></pre>
+<p>不要让长台词自然溢出视频时长，再期待模型自动处理。</p>
+<h2 id="106">10.6 口型稳定技巧</h2>
+<p>工程建议：</p>
+<ul>
+<li>一段 15 秒视频中，尽量减少频繁切换说话人。</li>
+<li>一个镜头内只让一个主体承担主要台词。</li>
+<li>台词期间不要同时要求高速跑动、遮脸、转身和大幅运镜。</li>
+<li>台词结束后明确 <code>closes his mouth naturally</code>，再写后续表情或动作。</li>
+<li>旁白场景明确画面角色嘴唇闭合，防止旁白错误绑定到人物口型。</li>
+<li>台词必须与可用时长匹配；宁可拆段，也不要强行加速。</li>
+</ul>
+<hr />
+<h2 id="11-logo">11. 画面文字、字幕与 Logo</h2>
+<h3 id="111">11.1 官方规则</h3>
+<p>真正需要出现在画面中的横幅、招牌、标签、字幕或霓虹文字，应放在英文双引号中，并保留原文和标点：</p>
+<pre><code class="language-text">A red neon sign reading &quot;营业中&quot; glows above the doorway.
+</code></pre>
+<h3 id="112">11.2 生成文字的风险</h3>
+<p>视频生成模型对长文字、细小文字、动态文字和连续多帧一致拼写通常不如后期排版可靠。高要求文字建议：</p>
+<ol>
+<li>生成阶段预留干净区域；</li>
+<li>后期使用 ASS、AE、Premiere、FFmpeg 或前端图层制作；</li>
+<li>生成后逐帧 OCR 检查乱码和漂移。</li>
+</ol>
+<h3 id="113">11.3 不需要字幕时</h3>
+<p>官方 Base Guide 没有定义 <code>subtitle=false</code> 之类的硬开关。以下属于工程建议：</p>
+<ul>
+<li>不要把台词再作为可见文字放入英文双引号；</li>
+<li>不要在 <code>overall_soundscape</code> 或配乐段重复台词；</li>
+<li>用官方 <code>&lt;d&gt;</code> 结构表达“说出来的内容”；</li>
+<li>正向描述画面下方实际应该出现的视觉内容，例如桌面、地板或衣服；</li>
+<li>生成后检查原始视频，因为字幕可能已经被生成进像素，不是可关闭的字幕轨；</li>
+<li>若原始像素已有字幕，只能重新生成、局部修复、裁切或逐帧去字，不能通过删除字幕轨解决。</li>
+</ul>
+<p>不要把 Prompt 负面句当成确定性屏蔽器。若部署工作流没有独立 negative conditioning，文字中的否定概念仍然只是普通文本条件，遵循率不受保证。</p>
+<hr />
+<h2 id="12">12. 声音分层</h2>
+<h3 id="121">12.1 四类声音</h3>
+<table>
+<thead>
+<tr>
+<th>声音</th>
+<th>放置位置</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对白、歌唱</td>
+<td>当前 Shot 的 <code>&lt;d&gt;</code></td>
+<td>角色说话、旁白、歌词</td>
+</tr>
+<tr>
+<td>同步画内声音</td>
+<td>当前 Shot</td>
+<td>按钮点击、门铃、枪声、收音机</td>
+</tr>
+<tr>
+<td>全片环境与物理声</td>
+<td><code>overall_soundscape</code></td>
+<td>雨声、风声、脚步、衣料</td>
+</tr>
+<tr>
+<td>观众专属配乐</td>
+<td><code>non_diegetic_music</code></td>
+<td>钢琴、弦乐、鼓点</td>
+</tr>
+</tbody>
+</table>
+<h3 id="122">12.2 画内音乐与画外配乐</h3>
+<ul>
+<li>角色能听到的收音机、演奏、手机音乐，属于画内事件，写在 Shot 中。</li>
+<li>只有观众听到的配乐，写在 <code>non_diegetic_music</code>。</li>
+</ul>
+<h3 id="123">12.3 避免重复</h3>
+<p>完整台词和歌词只写在 <code>&lt;d&gt;</code> 中一次。不要在：</p>
+<ul>
+<li><code>overall_soundscape</code></li>
+<li><code>non_diegetic_music</code></li>
+<li>说明段</li>
+<li>另一个 Shot</li>
+</ul>
+<p>再次完整复制，否则容易出现重复朗读或多声音源。</p>
+<h3 id="124">12.4 原生音频连续性</h3>
+<p>工程建议：跨多个独立生成片段时，仅靠文本描述通常无法绝对锁定同一音色。提高一致性的优先级是：</p>
+<ol>
+<li>Ref2VA 使用相同 <code>&lt;Audio N&gt;</code> 音色参考；</li>
+<li>固定说话人描述和 <code>(Sx)</code>；</li>
+<li>固定语言、性别、年龄感、音高、语速、口音和情绪基线；</li>
+<li>每段避免突然改变录音环境和混响；</li>
+<li>发布前做响度、底噪和声线一致性检查。</li>
+</ol>
+<hr />
+<h2 id="13-ref2va">13. Ref2VA：全参考模式</h2>
+<p>Ref2VA 不使用 Base 三段式，而使用六段式：</p>
+<pre><code class="language-text">subject_definitions:
+...
+
+summary:
+...
+
+retention_analysis:
+...
+
+detailed_description:
+...
+
+overall_soundscape:
+...
+
+non_diegetic_music:
+...
+</code></pre>
+<p>所有重写字段使用英文；仅对白、歌词和真正可见的文字保留原语言。</p>
+<h2 id="131">13.1 四类标签</h2>
+<h3 id="subject-n"><code>&lt;Subject N&gt;</code></h3>
+<p>代表可复用的可见内容：</p>
+<ul>
+<li>人物、动物、物体</li>
+<li>场景和环境</li>
+<li>服装、道具、界面、特效</li>
+<li>风格、动作、表情或姿势</li>
+</ul>
+<p>它描述“要追踪的内容单元”，不等同于源文件。</p>
+<pre><code class="language-text">&lt;Subject 1&gt; is the young woman in &lt;Picture 1&gt;, with long dark hair, a blue cardigan, and a thin silver necklace.
+</code></pre>
+<h3 id="picture-n"><code>&lt;Picture N&gt;</code></h3>
+<p>只有当图片本身承担具体帧锚点、构图锚点或分镜参考时，才单独定义 <code>&lt;Picture N&gt;</code>。</p>
+<p>若图片只提供人物身份，不要多建 Picture 条目；在对应 <code>&lt;Subject N&gt;</code> 中引用图片即可。</p>
+<h3 id="video-n"><code>&lt;Video N&gt;</code></h3>
+<p>用于整个视频级关系：</p>
+<ul>
+<li>编辑原视频</li>
+<li>从原视频结尾继续</li>
+<li>参考运镜、切点、节奏或时间结构</li>
+</ul>
+<p>视频中的人物、道具和场景仍然应抽象为 <code>&lt;Subject N&gt;</code>，不能让 <code>&lt;Video N&gt;</code> 代替主体标签。</p>
+<h3 id="audio-n"><code>&lt;Audio N&gt;</code></h3>
+<p>用于独立音频或启用的参考视频音轨：</p>
+<ul>
+<li>完整或部分复制音频</li>
+<li>参考音乐风格</li>
+<li>参考音色和演绎</li>
+<li>参考台词、歌词、音效</li>
+<li>参考节拍、韵律或音频连续性</li>
+</ul>
+<p>图片、视频和音频的编号分别独立，不表示彼此天然配对。</p>
+<h2 id="132-subject_definitions">13.2 <code>subject_definitions</code></h2>
+<p>每个需要追踪的主体单独一行，说明：</p>
+<ul>
+<li>它是什么；</li>
+<li>来自哪个素材；</li>
+<li>该素材承担什么角色；</li>
+<li>哪些特征需要保留。</li>
+</ul>
+<p>不要在这里写剧情时间轴。</p>
+<h2 id="133-summary">13.3 <code>summary</code></h2>
+<p>用一个短英文段落总结目标视频和参考关系，并以任务类型开头：</p>
+<pre><code class="language-text">[reference generation] ...
+[video continuation + keyframe completion] ...
+[video editing + audio reuse] ...
+</code></pre>
+<p>官方任务关系包括：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keyframe completion</code></td>
+<td>图片是首帧、关键帧、尾帧或编辑帧锚点</td>
+</tr>
+<tr>
+<td><code>reference generation</code></td>
+<td>素材只提供角色、场景、风格、动作、镜头等指导</td>
+</tr>
+<tr>
+<td><code>video editing</code></td>
+<td>直接编辑现有视频</td>
+</tr>
+<tr>
+<td><code>video continuation</code></td>
+<td>从现有视频继续、延长或衔接</td>
+</tr>
+<tr>
+<td><code>audio reuse</code></td>
+<td>直接复用全部或部分音频信号</td>
+</tr>
+<tr>
+<td><code>audio reference</code></td>
+<td>只参考音色、节奏、风格、内容或质感，不复制原信号</td>
+</tr>
+</tbody>
+</table>
+<p>素材存在不等于自动产生任务类型。参考视频只提供运镜时，通常属于 <code>reference generation</code>，不是 <code>video editing</code>。</p>
+<h2 id="134-retention_analysis">13.4 <code>retention_analysis</code></h2>
+<h3 id="_15">视觉关系标记</h3>
+<table>
+<thead>
+<tr>
+<th>标记</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fully_preserved</code></td>
+<td>定义的参考角色完全保留</td>
+</tr>
+<tr>
+<td><code>partially_preserved</code></td>
+<td>仍使用参考，但部分特征改变或仅部分保留</td>
+</tr>
+<tr>
+<td><code>attribute_transfer</code></td>
+<td>把参考属性转移给另一个可识别主体</td>
+</tr>
+<tr>
+<td><code>weak_reference</code></td>
+<td>只保留宽泛风格、类别、构图或气氛</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_16">音频关系标记</h3>
+<table>
+<thead>
+<tr>
+<th>标记</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fully_copy</code></td>
+<td>源音频完整成为目标最终音轨</td>
+</tr>
+<tr>
+<td><code>partially_copy</code></td>
+<td>只复制部分时间或部分声音层，或复制后发生增删改</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>只参考音色、节奏、音乐风格、台词内容或声音质感</td>
+</tr>
+<tr>
+<td><code>weak_reference</code></td>
+<td>只保留宽泛类别或气氛</td>
+</tr>
+</tbody>
+</table>
+<p>每个标签一行，不要改变其在 <code>subject_definitions</code> 中已经定义的含义。</p>
+<h2 id="135-detailed_description">13.5 <code>detailed_description</code></h2>
+<p>这是 Ref2VA 的主时间轴。与 Base 的差异：</p>
+<ul>
+<li>Base 主字段是 <code>integrated_multimodal_description</code>；Ref2VA 是 <code>detailed_description</code>。</li>
+<li>Ref2VA 先用 1–2 句英文定义总体风格，再进入 <code>[Shot 1]</code>。</li>
+<li>每个参考主体首次清晰出现时，说明其位置、外观和当前动作。</li>
+<li>在参考关系实际生效的时间段自然引用 <code>&lt;Picture N&gt;</code>、<code>&lt;Video N&gt;</code>、<code>&lt;Audio N&gt;</code>。</li>
+</ul>
+<p>生成类任务通常可写约 350–500 个英文单词；对白密集任务优先满足完整时间轴，不必机械凑字数。这个范围来自官方 Ref Guide，不是所有简单编辑任务的硬要求。</p>
+<h2 id="136">13.6 参考关系冲突处理</h2>
+<p>当多张图或视频相互冲突时，先指定职责：</p>
+<pre><code class="language-text">&lt;Picture 1&gt; defines face and hairstyle.
+&lt;Picture 2&gt; defines wardrobe and body proportions.
+&lt;Video 1&gt; provides walking motion and camera rhythm only.
+</code></pre>
+<p>不要写“综合所有参考”后让模型自行决定，因为模型可能平均化脸型、混合服装或复制错误背景。</p>
+<hr />
+<h2 id="14-prompt">14. Prompt 的底层原理</h2>
+<h2 id="141-prompt">14.1 Prompt 是条件图，不是关键词袋</h2>
+<p>可以把 H3 Prompt 抽象为一个有向图：</p>
+<pre><code class="language-text">节点：人物、物体、场景、镜头、声音、关键帧
+边：出现于、来自、保持、移动到、说出、复制、参考、结束于
+时间：每条边在何时生效
+</code></pre>
+<p>高质量 Prompt 的关键不是节点多，而是边清晰。</p>
+<p>例如：</p>
+<pre><code class="language-text">“参考图中的女孩在咖啡馆说话”
+</code></pre>
+<p>关系不清晰：参考图提供脸还是构图？咖啡馆来自哪里？谁说话？音色是否参考？</p>
+<p>结构化后：</p>
+<pre><code class="language-text">&lt;Subject 1&gt;：女孩身份来自 Picture 1
+&lt;Subject 2&gt;：咖啡馆场景来自 Picture 2
+&lt;Audio 1&gt;：只参考女孩音色
+Shot 1：Subject 1 位于 Subject 2 中并发声
+</code></pre>
+<h2 id="142">14.2 时间约束比形容词更重要</h2>
+<p>视频模型必须预测连续 latent。若 Prompt 只写“史诗、震撼、电影感”，模型知道风格，却不知道变化路径。</p>
+<p>可执行描述应包含：</p>
+<pre><code class="language-text">谁
+在何处
+从什么状态
+通过什么动作
+变成什么状态
+摄影机如何观察
+声音何时发生
+</code></pre>
+<h2 id="143">14.3 状态守恒</h2>
+<p>每个镜头结束时都形成下一镜头的初始状态：</p>
+<pre><code class="language-text">State(N, end) ≈ State(N+1, start)
+</code></pre>
+<p>需要连续的项目应显式守恒：</p>
+<ul>
+<li>人物身份</li>
+<li>衣着和发型</li>
+<li>道具数量</li>
+<li>左右位置</li>
+<li>光线方向</li>
+<li>情绪发展</li>
+<li>音频环境</li>
+</ul>
+<p>若某项要改变，应写出触发动作，而不是让它凭空变化。</p>
+<h2 id="144">14.4 约束竞争</h2>
+<p>模型容量和时间有限。以下要求会竞争：</p>
+<ul>
+<li>多角色身份</li>
+<li>多地点</li>
+<li>高速动作</li>
+<li>长对白</li>
+<li>复杂运镜</li>
+<li>精准文字</li>
+<li>多参考素材</li>
+<li>首尾帧强约束</li>
+</ul>
+<p>当结果不稳定时，优先减少同时竞争的目标，而不是继续堆更多形容词。</p>
+<h2 id="145">14.5 参考素材的信息污染</h2>
+<p>参考素材不仅携带你想要的内容，也携带背景、姿势、文字、光线、压缩噪声和平台水印。</p>
+<p>Ref2VA 的职责分配就是在回答：</p>
+<pre><code class="language-text">这个素材的哪些信息应该进入目标？
+哪些只属于来源，不应扩散？
+</code></pre>
+<p>职责越窄，控制越强；职责越模糊，素材混合越随机。</p>
+<h2 id="146-2k">14.6 为什么 2K 再生成不同于普通超分</h2>
+<p>普通超分主要从现有像素推测高频细节；官方 H3-Regenerate-2K 会再次使用原始上下文，因此理论上能结合人物、文字、场景和多模态条件恢复细节。</p>
+<p>但开源 Base 与官方完整 2K 系统并不等价。使用 FlashVSR、SeedVR2、Real-ESRGAN 等外部工具时，应称为后处理超分，不应混称为官方 H3-Regenerate-2K。</p>
+<hr />
+<h2 id="15">15. 生产模板</h2>
+<h2 id="151-t2va">15.1 T2VA 模板</h2>
+<pre><code class="language-text">integrated_multimodal_description: [Shot 1] [Style], [initial composition]. [Subject identity, position, environment, lighting]. [Primary action]. [Speaker description] (S1) says: &lt;d&gt;[Language] Exact dialogue.&lt;/d&gt; [Reaction and state change].
+[Shot 2] At 00:SS.mmm, the camera cuts to [new information]. [Action, camera, synchronized sound, result].
+
+overall_soundscape: [Ambient baseline]. [Physical and non-verbal sounds across the video].
+
+non_diegetic_music: [Instrumentation, tempo, rhythm, dynamic development] / N/A
+</code></pre>
+<h2 id="152-i2va">15.2 I2VA 模板</h2>
+<pre><code class="language-text">For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] [Style], the subject shown in &lt;Picture 1&gt; remains in the same opening composition, preserving [identity, clothing, pose, objects, spatial layout]. [Observable motion begins]. [Continuous development]. [Result or reaction].
+
+overall_soundscape: ...
+
+non_diegetic_music: ...
+</code></pre>
+<h2 id="153-fl2va">15.3 FL2VA 模板</h2>
+<pre><code class="language-text">How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the SS.SS-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] [Style], the shot begins in the exact state and composition established by Picture 1. [Step-by-step physical path]. [Intermediate visible changes]. The motion gradually settles into the pose, object state, lighting, spacing, and final composition established by Picture 2.
+
+overall_soundscape: ...
+
+non_diegetic_music: ...
+</code></pre>
+<h2 id="154-l2va">15.4 L2VA 模板</h2>
+<pre><code class="language-text">How the reference pictures align with the target video — &lt;Picture 1&gt; (from [Shot N]) aligns with the SS.SS-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] [Style], [plausible earlier state compatible with Picture 1]. [Action path]. [Shot N] At 00:SS.mmm, [final convergence]. The subject and scene settle into the exact final pose, geometry, lighting, and composition established by &lt;Picture 1&gt;.
+
+overall_soundscape: ...
+
+non_diegetic_music: ...
+</code></pre>
+<h2 id="155-ref2va">15.5 Ref2VA 骨架</h2>
+<pre><code class="language-text">subject_definitions:
+&lt;Subject 1&gt; is ... from &lt;Picture 1&gt;, providing ...
+&lt;Subject 2&gt; is ... from &lt;Video 1&gt;, providing ...
+&lt;Audio 1&gt; is the voice-timbre reference for &lt;Subject 1&gt; (S1).
+
+summary:
+[reference generation + audio reference] The target video ...
+
+retention_analysis:
+&lt;Subject 1&gt; (appears in [Shot 1], [Shot 2]): fully_preserved - ...
+&lt;Subject 2&gt; (appears in [Shot 1]): weak_reference - ...
+&lt;Audio 1&gt;: reference - ...
+
+detailed_description:
+The target video uses ...
+[Shot 1] ...
+[Shot 2] At 00:SS.mmm, ...
+
+overall_soundscape:
+...
+
+non_diegetic_music:
+...
+</code></pre>
+<h2 id="156">15.6 中文对白示例</h2>
+<pre><code class="language-text">A calm adult Mandarin narrator with a warm, measured delivery (S1) says in an off-screen voiceover: &lt;d&gt;[Chinese] 今天，我们从这里出发。&lt;/d&gt; while the on-screen character's lips remain completely closed.
+</code></pre>
+<hr />
+<h2 id="16">16. 常见失败与修正</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>常见原因</th>
+<th>修正方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人脸漂移</td>
+<td>多个参考职责重叠；角色描述变化；镜头过多</td>
+<td>缩窄参考职责；固定角色卡；减少切镜</td>
+</tr>
+<tr>
+<td>服装变化</td>
+<td>同一角色使用不同颜色或同义描述</td>
+<td>保留同一服装短语；写清状态变化触发</td>
+</tr>
+<tr>
+<td>首帧不像输入</td>
+<td>未使用官方 I2VA 首行；重新设计了参考图</td>
+<td>使用 <code>&lt;Picture 1&gt;</code> 固定首行；从图后动作写起</td>
+</tr>
+<tr>
+<td>尾帧未命中</td>
+<td>中间动作过多；最后才突然要求收敛</td>
+<td>提前进入收敛阶段；减少末尾新动作</td>
+</tr>
+<tr>
+<td>视频之间卡顿</td>
+<td>片尾仍高速运动；编码拼接参数不一致；音频相位突变</td>
+<td>片尾动作收束；统一 fps/编码；做音频淡化或连续参考</td>
+</tr>
+<tr>
+<td>一帧一帧跳</td>
+<td>镜头约束冲突；运镜过多；参考帧差异过大</td>
+<td>每段一个主运镜；减少相互矛盾的构图要求</td>
+</tr>
+<tr>
+<td>台词重复</td>
+<td>同一句在多个区块或镜头重复</td>
+<td>台词只在一个 <code>&lt;d&gt;</code> 中出现；跨切使用 <code>&lt;scenetrans&gt;</code></td>
+</tr>
+<tr>
+<td>台词错语言</td>
+<td>缺少 <code>[Language]</code>；文字在 <code>&lt;d&gt;</code> 外</td>
+<td>使用标准 <code>&lt;d&gt;[Chinese] ...&lt;/d&gt;</code></td>
+</tr>
+<tr>
+<td>旁白绑定口型</td>
+<td>没有使用官方 voiceover 句式</td>
+<td>使用 <code>says in an off-screen voiceover</code> 并写嘴唇闭合</td>
+</tr>
+<tr>
+<td>对白过快</td>
+<td>台词量超过时长；同时动作过多</td>
+<td>拆成多个片段；减少词数；给停顿时间</td>
+</tr>
+<tr>
+<td>自动字幕</td>
+<td>台词被当成可见文字；模型随机生成</td>
+<td>不把台词写成可见文字；按官方结构重写；生成后 QA</td>
+</tr>
+<tr>
+<td>乱码招牌</td>
+<td>让模型生成长而小的文字</td>
+<td>文字后期完成；生成阶段预留安全区</td>
+</tr>
+<tr>
+<td>手穿过物体</td>
+<td>动作缺少接触与铰链路径</td>
+<td>把动作拆为接近、接触、施力、运动、停止</td>
+</tr>
+<tr>
+<td>多出人物/动物</td>
+<td>群体描述模糊；参考图背景有额外主体</td>
+<td>明确可见主体数量和进入路径；裁净参考素材</td>
+</tr>
+<tr>
+<td>环境声混乱</td>
+<td>声音在多个层重复；画内外音乐未区分</td>
+<td>按 Shot、soundscape、music 三层重新分配</td>
+</tr>
+<tr>
+<td>多图效果变差</td>
+<td>每张图职责不清；身份、场景、动作互相竞争</td>
+<td>建立素材角色表；一图一主职责；移除低价值参考</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="17">17. 生成前审计清单</h2>
+<h3 id="_17">模式</h3>
+<ul>
+<li>[ ] 已明确 T2VA / I2VA / FL2VA / L2VA / Ref2VA</li>
+<li>[ ] 关键帧与普通身份参考没有混淆</li>
+<li>[ ] 没有把 Ref2VA 的六段式与 Base 三段式混用</li>
+</ul>
+<h3 id="_18">结构</h3>
+<ul>
+<li>[ ] 字段名和顺序符合官方格式</li>
+<li>[ ] I2VA/FL2VA/L2VA 固定首行正确</li>
+<li>[ ] 固定首行后有一个空行</li>
+<li>[ ] Shot 1 没有时间戳</li>
+<li>[ ] 后续 Shot 时间严格递增</li>
+</ul>
+<h3 id="_19">时间</h3>
+<ul>
+<li>[ ] 所有动作可在 4–15 秒完成</li>
+<li>[ ] 台词长度符合可用时间</li>
+<li>[ ] 末尾留有动作或情绪收束时间</li>
+<li>[ ] 尾帧任务给了足够的收敛时间</li>
+</ul>
+<h3 id="_20">主体</h3>
+<ul>
+<li>[ ] 角色身份、服装、发型和体型固定</li>
+<li>[ ] 主体数量明确</li>
+<li>[ ] 道具数量与状态明确</li>
+<li>[ ] 左右位置、视线和光线方向没有冲突</li>
+</ul>
+<h3 id="_21">对白</h3>
+<ul>
+<li>[ ] 每个真实发声源都有稳定 <code>(Sx)</code></li>
+<li>[ ] ID 按首次实际发声顺序分配</li>
+<li>[ ] <code>&lt;d&gt;</code> 内只有语言标签和原台词</li>
+<li>[ ] 旁白使用官方句式</li>
+<li>[ ] 跨镜头台词使用 <code>&lt;scenetrans&gt;</code> 或明确连续关系</li>
+<li>[ ] 台词没有在 soundscape/music 中重复</li>
+</ul>
+<h3 id="_22">音频</h3>
+<ul>
+<li>[ ] 同步动作声写在对应 Shot</li>
+<li>[ ] 全局环境声写在 <code>overall_soundscape</code></li>
+<li>[ ] 画外配乐写在 <code>non_diegetic_music</code></li>
+<li>[ ] 没有配乐时使用 <code>N/A</code></li>
+</ul>
+<h3 id="_23">参考素材</h3>
+<ul>
+<li>[ ] 每个参考素材职责明确且狭窄</li>
+<li>[ ] <code>&lt;Subject N&gt;</code> / <code>&lt;Picture N&gt;</code> / <code>&lt;Video N&gt;</code> / <code>&lt;Audio N&gt;</code> 含义稳定</li>
+<li>[ ] Ref2VA 每个标签都有 retention 关系</li>
+<li>[ ] 没有意外继承水印、字幕、背景人或错误文字</li>
+</ul>
+<hr />
+<h2 id="18">18. 生成后验收清单</h2>
+<h3 id="_24">文件层</h3>
+<ul>
+<li>[ ] 文件可正常解码</li>
+<li>[ ] 时长符合请求</li>
+<li>[ ] 24 FPS 或项目指定帧率一致</li>
+<li>[ ] 分辨率和画幅正确</li>
+<li>[ ] 音轨存在且无明显爆音、静音或截断</li>
+</ul>
+<h3 id="_25">画面层</h3>
+<ul>
+<li>[ ] 首帧和尾帧锚点正确</li>
+<li>[ ] 角色脸、服装和身材未漂移</li>
+<li>[ ] 道具数量未变化</li>
+<li>[ ] 动作没有穿模、逆序或瞬移</li>
+<li>[ ] 没有冻结、黑帧和异常闪烁</li>
+<li>[ ] 没有多余字幕、乱码、Logo 或水印</li>
+</ul>
+<h3 id="_26">音频层</h3>
+<ul>
+<li>[ ] 说话人正确</li>
+<li>[ ] 台词完整且只读一次</li>
+<li>[ ] 语言、语速和情绪正确</li>
+<li>[ ] 口型与声音大致同步</li>
+<li>[ ] 环境声和配乐没有盖住对白</li>
+<li>[ ] 跨片段响度和底噪接近</li>
+</ul>
+<h3 id="_27">连续性层</h3>
+<ul>
+<li>[ ] 上一段结尾与下一段开头构图相容</li>
+<li>[ ] 镜头轴线没有无缘无故反转</li>
+<li>[ ] 动作状态能自然接续</li>
+<li>[ ] 情绪曲线连续</li>
+<li>[ ] 声音没有硬断或重复起句</li>
+</ul>
+<hr />
+<h2 id="19-agent">19. Agent 执行规范</h2>
+<p>当本 Skill 被调用时，Agent 应按以下顺序工作：</p>
+<ol>
+<li>读取用户脚本和所有参考素材说明。</li>
+<li>判断生成模式；只有关键事实缺失且无法安全推断时才提问。</li>
+<li>建立素材角色表和说话人表。</li>
+<li>检查内容是否能放入 4–15 秒；必要时主动拆段。</li>
+<li>先写镜头时间轴，再编译成官方格式。</li>
+<li>保留用户对白原文，不擅自翻译、润色或补台词。</li>
+<li>输出字段正文使用英文；对白、歌词和可见文字保留原语言。</li>
+<li>不发明不存在的参考标签。</li>
+<li>不把环境声、对白和画外配乐混在同一区块。</li>
+<li>输出前执行审计清单。</li>
+</ol>
+<h3 id="_28">默认输出格式</h3>
+<p>除非用户只要求 Prompt，否则按以下结构输出：</p>
+<pre><code class="language-text">推荐模式：I2VA
+时长：15 秒
+画幅：16:9
+参考关系：Picture 1 = 首帧与人物/场景锚点
+
+最终 H3 Prompt：
+```text
+...
+```
+
+检查结果：
+- 时间轴通过
+- 说话人 ID 通过
+- 音频分层通过
+- 关键帧标签通过
+</code></pre>
+<hr />
+<h2 id="20">20. 最重要的十条原则</h2>
+<ol>
+<li><strong>先选模式，再写 Prompt。</strong></li>
+<li><strong>先写时间轴，再写风格词。</strong></li>
+<li><strong>Base 模式只用官方三段式。</strong></li>
+<li><strong>Ref2VA 使用官方六段式和稳定标签。</strong></li>
+<li><strong>Shot 1 无时间戳，后续 Cut 严格递增。</strong></li>
+<li><strong>对白只在 <code>&lt;d&gt;[Language] ...&lt;/d&gt;</code> 中出现一次。</strong></li>
+<li><strong>旁白使用官方 off-screen voiceover 句式并锁住嘴唇。</strong></li>
+<li><strong>关键帧要描述变化路径，而不是重复描述两张图片。</strong></li>
+<li><strong>一个参考素材最好只有一个主要职责。</strong></li>
+<li><strong>Prompt 是生成规格，最终质量必须靠生成后 QA 验证。</strong></li>
+</ol>
+<h2 id="21">21. 官方文档完整覆盖说明</h2>
+<p>本章到第 25 章用于保证本手册不只提炼“常用规则”，而是覆盖下列四份官方文档在 <strong>2026-08-31</strong> 版本中的全部有效信息：</p>
+<table>
+<thead>
+<tr>
+<th>官方文件</th>
+<th>本文对应位置</th>
+<th>覆盖内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.zh-CN.md</code></td>
+<td>第 22 章</td>
+<td>安装、在线入口、系统规格、模型架构、部署、768p 验证、2K 工作流、许可证与联系方式</td>
+</tr>
+<tr>
+<td><code>skills/h3-prompt-writing/SKILL.md</code></td>
+<td>第 23 章</td>
+<td>官方 Skill 的工作流、模式路由、输出规则和效果建议</td>
+</tr>
+<tr>
+<td><code>references/base-en.txt</code> / Hugging Face Base Guide</td>
+<td>第 24 章</td>
+<td>T2VA、I2VA、FL2VA、L2VA 的完整结构、规则、相机、对白、音频和四个案例</td>
+</tr>
+<tr>
+<td><code>references/ref-en.txt</code></td>
+<td>第 25 章</td>
+<td>Ref2VA 六段式、四类标签、任务类型、保留关系、说话人与音频规则和完整案例</td>
+</tr>
+</tbody>
+</table>
+<h3 id="211">21.1 “完整覆盖”的含义</h3>
+<ul>
+<li>所有官方章节、规则、限制、固定字符串、参数规格、部署命令和示例所表达的信息均写入本文。</li>
+<li>固定字段、标签、时间格式、特殊 token、命令行参数和关键句式保留英文原形，避免中文翻译破坏可执行性。</li>
+<li>官方长案例既给出可直接使用的英文结构，也给出中文解释。</li>
+<li>README 中纯装饰性的页眉 GIF、徽章和结果视频缩略图不复制进正文，但其指向的产品、仓库、脚本与结果资源均以链接或表格记录。</li>
+<li>第 1–20 章包含生产经验；第 21–25 章是官方资料的中文化完整覆盖。两者冲突时，以第 21–25 章记录的官方固定格式为准。</li>
+</ul>
+<h3 id="212">21.2 官方内容索引</h3>
+<pre><code class="language-text">官方 README
+├── 提示词编写技能
+├── 在线 API / 在线应用
+├── 系统概览与输入输出规格
+├── H3-Context-IR
+├── H3-Base
+│   ├── H3-Encoder
+│   ├── H3-VisualVAE / H3-AudioVAE
+│   └── H3-Omni-Transformer
+├── H3-Regenerate-2K
+├── H3-Base 本地部署
+├── SGLang 部署
+├── 可复现 768p 示例
+├── 完整 2K 工作流
+└── 许可证 / 联系方式
+
+官方 Prompt Skill
+├── 模式识别
+├── Base Guide 路由
+├── Ref Guide 路由
+├── 输出规则
+└── 效果建议
+
+官方 Base Guide
+├── 四种任务
+├── 固定首行与三段式
+├── 关键帧路径
+├── 镜头、运镜、对白、文字与声音
+└── 四个完整案例
+
+官方 Ref Guide
+├── 六段式
+├── Subject / Picture / Video / Audio
+├── summary 任务类型
+├── retention_analysis
+├── detailed_description
+├── 音频与说话人
+└── 完整案例
+</code></pre>
+<hr />
+<h2 id="22-readme">22. 官方仓库 README 完整中文覆盖</h2>
+<h2 id="221-skill">22.1 官方提示词 Skill 的安装与兼容性</h2>
+<p>官方仓库一共内置九个 Skill。通用的 H3 提示词 Skill 安装命令为：</p>
+<pre><code class="language-bash">npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --skill h3-prompt-writing
+</code></pre>
+<p>该 Skill 在 <code>skills/h3-prompt-writing/references/</code> 中提供：</p>
+<ul>
+<li><code>base-en.txt</code>：文本与关键帧模式，即 T2VA、I2VA、FL2VA、L2VA。</li>
+<li><code>ref-en.txt</code>：全参考 Ref2VA 模式。</li>
+</ul>
+<p><code>h3-prompt-writing</code> 是纯 Markdown 与本地参考文件，不调用外部 API，因而可移植到 Claude Code、Claude Agent SDK、Cursor、Windsurf、OpenAI/Codex 类 Agent、LangChain，以及任何能读取 <code>SKILL.md</code> 和本地文件的环境。<code>agents/openai.yaml</code> 只提供可选的 ChatGPT/Codex UI 元数据，不会把 Skill 限定在 OpenAI 环境。</p>
+<p>其余八个 Skill 面向 MiniMax Hub 画布中的 <code>hub_generate_video</code>、<code>hub_generate_image</code>、画布节点和选择卡片等专有工作流，官方明确说明它们不能直接移植到通用 Agent：</p>
+<ol>
+<li><code>minimalist-product-ad-generator</code></li>
+<li><code>3d-animation-short-generator</code></li>
+<li><code>papercraft-stop-motion-explainer</code></li>
+<li><code>brand-promo-video-generator</code></li>
+<li><code>music-video-subtitle-generator</code></li>
+<li><code>co-op-game-intro-generator</code></li>
+<li><code>paper-collage-explainer-generator</code></li>
+<li><code>handdrawn-live-video-generator</code></li>
+</ol>
+<h2 id="222">22.2 官方在线入口</h2>
+<h3 id="api">API</h3>
+<ul>
+<li>Global：<a href="https://platform.minimax.io/docs/api-reference/video-generation-v2-create">MiniMax Global Video Generation V2 API</a></li>
+<li>中国区：<a href="https://platform.minimaxi.com/docs/api-reference/video-generation-v2-create">MiniMax CN Video Generation V2 API</a></li>
+</ul>
+<h3 id="_29">应用</h3>
+<ul>
+<li>Web Global：<a href="https://hailuoai.video/tools/minimax-h3">hailuoai.video</a></li>
+<li>Web 中国区：<a href="https://hailuoai.com/">hailuoai.com</a></li>
+<li>Desktop / Hub Global：<a href="https://hub.minimax.io/">hub.minimax.io</a></li>
+<li>Desktop / Hub 中国区：<a href="https://hub.minimaxi.com/">hub.minimaxi.com</a></li>
+</ul>
+<h3 id="_30">官方站点与社区</h3>
+<ul>
+<li>MiniMax 官网：<a href="https://www.minimax.io">https://www.minimax.io</a></li>
+<li>GitHub：<a href="https://github.com/MiniMax-AI/MiniMax-H3">https://github.com/MiniMax-AI/MiniMax-H3</a></li>
+<li>Hugging Face：<a href="https://huggingface.co/MiniMaxAI/MiniMax-H3">https://huggingface.co/MiniMaxAI/MiniMax-H3</a></li>
+<li>ModelScope：<a href="https://modelscope.cn/organization/minimax">https://modelscope.cn/organization/minimax</a></li>
+<li>中国区联系入口：<a href="https://platform.minimaxi.com/docs/faq/contact-us">https://platform.minimaxi.com/docs/faq/contact-us</a></li>
+<li>Discord：<a href="https://discord.com/invite/dbMxutw7tP">https://discord.com/invite/dbMxutw7tP</a></li>
+</ul>
+<p>官方 README 同时提供英文、简体中文、韩文、日文版本；本文以官方简体中文 README 与两份英文 Prompt Guide 为覆盖基准。</p>
+<h2 id="223">22.3 系统概览与官方规格</h2>
+<p>MiniMax H3 是通用全模态生成系统：统一理解由文本、图像、视频和音频组成的上下文，并生成带原生立体声音频的视频。官方系统最高可到 2K、最长 15 秒，重点是复杂多模态指令遵循与任务泛化。</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>官方规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输出时长</td>
+<td>4–15 秒</td>
+</tr>
+<tr>
+<td>宽高比</td>
+<td>支持多种比例，包括但不限于 21:9、16:9、4:3、1:1、3:4、9:16</td>
+</tr>
+<tr>
+<td>分辨率</td>
+<td>多种尺寸；默认短边 768 像素；经 H3-Regenerate-2K 可生成 2K</td>
+</tr>
+<tr>
+<td>帧率</td>
+<td>24 FPS</td>
+</tr>
+<tr>
+<td>音频</td>
+<td>32 kHz 立体声</td>
+</tr>
+<tr>
+<td>稳定对白语言</td>
+<td>阿拉伯语、中文、英语、法语、德语、意大利语、日语、韩语、葡萄牙语、俄语、西班牙语，共 11 种；其他语言也有不同程度支持</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_31">两个模型变体</h3>
+<table>
+<thead>
+<tr>
+<th>变体</th>
+<th>输入模式</th>
+<th>官方输入限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>H3-Base-FL2VA</code></td>
+<td>T2VA / I2VA / FL2VA / L2VA</td>
+<td>0 张图=T2VA；1 张图=首帧或尾帧；2 张图=首尾帧</td>
+</tr>
+<tr>
+<td><code>H3-Base-Ref2VA</code></td>
+<td>全参考 Ref2VA</td>
+<td>图片 ≤9；视频 ≤3，每段 2–15 秒且总时长 ≤15 秒；音频 ≤3，每段 2–15 秒且总时长 ≤15 秒；音频不能作为唯一输入，必须和图片或视频一起使用；混合输入总文件数 ≤12</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h3">完整 H3 系统的三层结构</h3>
+<ol>
+<li><strong>H3-Context-IR</strong>：理解、关联和细化自由形式的多模态输入，转换为 H3-Base 容易执行的上下文中间表示。</li>
+<li><strong>H3-Base</strong>：根据 Context-IR 输出联合生成 768p 视频与音频。</li>
+<li><strong>H3-Regenerate-2K</strong>：把 768p 结果连同原始上下文再次送入 H3，以 in-context 方式重新生成 2K。</li>
+</ol>
+<p>官方特别强调：H3-Context-IR 对最终质量非常重要。生产流水线应接入该模块，或依据官方提示词指南自行构建具有相同职责的上下文处理系统。</p>
+<h2 id="224-h3-context-ir">22.4 H3-Context-IR</h2>
+<p>H3-Context-IR 是托管式预处理与编排系统，面向自由形式的多模态输入。它负责：</p>
+<ul>
+<li>解析文本、图像、音频、参考视频之间的关系。</li>
+<li>解析这些素材与目标结果之间的关系。</li>
+<li>执行指令解析、跨模态关联、时间理解和复杂逻辑推理。</li>
+<li>把理解结果序列化为 H3-Base 可接受的结构化表示。</li>
+<li>在不偏离用户原意的前提下，适度补全缺失或描述不足的语义细节。</li>
+</ul>
+<p>因为 Context-IR 依赖多阶段工作流与多个托管模型/服务，初始开源版本不包含它。MiniMax 提供 API 复现官方工作流，并提供 Prompt Guide 供开发者自行实现上下文处理。</p>
+<h3 id="_32">官方安全防护说明</h3>
+<p>用户提交的文本、图像、视频以及增强后的 Prompt 会经过自动审核；涉嫌违法、色情或侵犯第三方权利的内容可能被拦截。官方说明过滤无法完全消除误判与漏判，且不会替代被许可方在 MiniMax H3 Community License 下承担的合法使用义务。</p>
+<h2 id="225-h3-base">22.5 H3-Base 架构</h2>
+<h3 id="2251">22.5.1 总体数据流</h3>
+<pre><code class="language-text">文本 ───────────────→ H3-Encoder ──────────────┐
+图像/视频 ─→ H3-Encoder + H3-VisualVAE ───────┤
+音频 ───────────────→ H3-AudioVAE ─────────────┤
+                                                ↓
+                                  统一打包多模态序列 + RoPE
+                                                ↓
+                                    H3-Omni-Transformer
+                                                ↓
+                              联合预测视频 latent + 音频 latent
+                                                ↓
+                                  视频解码 + 32kHz 立体声音频
+</code></pre>
+<ul>
+<li>文本由 H3-Encoder 编码。</li>
+<li>视觉输入同时由 H3-Encoder 和 H3-VisualVAE 编码。</li>
+<li>音频只由 H3-AudioVAE 编码。</li>
+<li>编码后的不同模态被打包成统一序列，并用 RoPE 表示必要的时空关系。</li>
+<li>H3-Omni-Transformer 联合预测视频和音频 latent，随后分别解码。</li>
+<li>H3 原生支持稀疏注意力训练与推理；初始开源版本只提供全注意力推理，官方计划后续发布稀疏注意力实现。</li>
+</ul>
+<h3 id="2252-h3-encoder">22.5.2 H3-Encoder</h3>
+<ul>
+<li>使用 <strong>Qwen3-VL-32B 的完整预训练权重</strong>。</li>
+<li>将第 <strong>50 层 hidden states</strong> 提供给 H3-Omni-Transformer。</li>
+<li>tokenizer 中加入了包括 <code>&lt;d&gt;</code> 在内的特殊 token。</li>
+<li>推理时必须使用 H3 仓库提供的 tokenizer 与相关配置，不能随意换成同源模型的普通 tokenizer。</li>
+</ul>
+<h3 id="2253-h3-visualvae">22.5.3 H3-VisualVAE</h3>
+<ul>
+<li>时间因果视频自编码器。</li>
+<li>空间压缩因子 16×。</li>
+<li>时间压缩因子 4×。</li>
+<li>latent 通道数 24。</li>
+<li>官方记法：<code>f16t4d24</code>。</li>
+<li>Transformer 前，visual latent 在 <code>(time, height, width)</code> 上按 <code>1 × 2 × 2</code> 继续 patchify。</li>
+<li>因此进入 Transformer 的视觉 token 有效空间下采样为 32×，时间下采样仍为 4×。</li>
+<li>latent 空间同时为重建质量与生成学习便利性优化。</li>
+<li>编码器训练后，官方额外训练了 ViT-based decoder，用于降低解码成本并提高重建质量。</li>
+</ul>
+<h3 id="2254-h3-audiovae">22.5.4 H3-AudioVAE</h3>
+<ul>
+<li>左右声道使用相同编码器和解码器，但两个声道独立处理。</li>
+<li>解码后再重新合并为立体声。</li>
+<li>每个声道把 32 kHz 音频压缩为时间率 40 Hz 的 latent token 序列。</li>
+<li>latent 空间参考 VA-VAE 的思想，在音频重建质量与生成学习便利性之间优化。</li>
+</ul>
+<h3 id="2255-h3-omni-transformer">22.5.5 H3-Omni-Transformer</h3>
+<ul>
+<li>33B 参数、稠密、单流 Transformer。</li>
+<li>约 13B 参数位于 AdaLN 相关分支。</li>
+<li>AdaLN 调制输出可以预计算并缓存，因此纯推理部署无需加载这部分参数；官方仍发布完整权重以支持微调等二次开发。</li>
+<li>Attention 和 FFN 都没有模态特定结构。</li>
+<li>模态特定参数仅位于输入/输出层与 AdaLN 分支。</li>
+<li>模态特定 AdaLN 以较低训练与推理开销提升生成质量。</li>
+<li>使用三维多模态旋转位置编码 <code>MM-RoPE</code>，表达 <code>(t, h, w)</code> 三个维度。</li>
+<li>训练末期引入原生稀疏注意力；初始开源版本暂不包含实现。</li>
+</ul>
+<h2 id="226-h3-regenerate-2k">22.6 H3-Regenerate-2K 的官方定义</h2>
+<p>H3 的 2K 不是传统“单独训练一个超分模型，对 768p 像素做放大”。官方做法是：让 H3 Base 在原始多模态上下文和低分辨率结果的共同条件下，进行 <strong>in-context 重新生成</strong>。</p>
+<p>官方列出的优势：</p>
+<ol>
+<li>最大限度复用 H3 Base 自身的生成能力。</li>
+<li>重新利用原始上下文，恢复传统超分只能猜测的信息，例如小文字和精细细节。</li>
+<li>这是 H3 任务泛化能力的一种体现。</li>
+</ol>
+<p>该模块因系统复杂度尚未开源；官方提供 API 验证完整结果，并表示准备就绪后再发布。</p>
+<h2 id="227">22.7 推荐工作流</h2>
+<p>官方给出两种验证路径：</p>
+<h3 id="a-768p">路径 A：本地 768p</h3>
+<pre><code class="language-text">符合 Guide 的 Prompt
+→ 本地 H3-Base
+→ 768p 原生音视频
+</code></pre>
+<h3 id="b-2k">路径 B：完整 2K</h3>
+<pre><code class="language-text">原始多模态输入
+→ 官方 H3-Context-IR API
+→ 本地 H3-Base
+→ 官方 H3-Regenerate-2K API
+→ 2K 原生音视频
+</code></pre>
+<p>第二条路径把托管 API 和本地 Base 结合起来，用于复现官方直接 API 的 2K 质量。</p>
+<h2 id="228-checkpoint">22.8 本地 checkpoint 与目录结构</h2>
+<p>官方发布两个任务专用 BF16 checkpoint。每个 checkpoint 都包含专用 Omni Transformer，以及 processor、tokenizer、text encoder、Visual VAE、Audio VAE。</p>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>支持任务</th>
+<th>条件</th>
+<th>输出</th>
+<th>精度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiniMax-H3 Base FL2VA</td>
+<td><code>t2va</code>、<code>fl2va</code>，包含首帧/尾帧/首尾帧</td>
+<td>文本；可选首帧、尾帧或两者</td>
+<td>视频+音频</td>
+<td>BF16</td>
+</tr>
+<tr>
+<td>MiniMax-H3 Base Ref2VA</td>
+<td><code>ref2va</code></td>
+<td>文本和参考图像/视频/音频</td>
+<td>视频+音频</td>
+<td>BF16</td>
+</tr>
+</tbody>
+</table>
+<p>官方发布的是经过 <strong>CFG distillation</strong> 的 Omni Transformer 权重。</p>
+<p>每个任务仓库是自包含 Hugging Face 风格目录：</p>
+<pre><code class="language-text">&lt;TASK&gt;/
+├── model_index.json
+├── processor/
+├── tokenizer/
+├── text_encoder/
+├── transformer/
+├── visual_vae/
+└── audio_vae/
+</code></pre>
+<p>仓库同时托管原始 checkpoint 与 diffusers 格式。仓库级公开入口为根目录 <code>model_index.json</code>；任务族索引仍在 <code>FL2VA/model_index.json</code> 与 <code>Ref2VA/model_index.json</code>。</p>
+<pre><code class="language-bash"># 原始 checkpoint：下载两个任务族，供 SGLang / vLLM 等使用
+hf download MiniMaxAI/MiniMax-H3 \
+  --include &quot;model_index.json&quot; &quot;FL2VA/*&quot; &quot;Ref2VA/*&quot; \
+  --local-dir MiniMax-H3
+
+# 只下载 FL2VA 任务族
+hf download MiniMaxAI/MiniMax-H3 \
+  --include &quot;model_index.json&quot; &quot;FL2VA/*&quot; \
+  --local-dir MiniMax-H3
+</code></pre>
+<p>Diffusers 用户不必手工下载全部文件：</p>
+<pre><code class="language-python">ModularPipeline.from_pretrained(&quot;MiniMaxAI/MiniMax-H3&quot;)
+</code></pre>
+<p>它会按需拉取组件。</p>
+<p>官方推荐推理框架：</p>
+<ul>
+<li><a href="https://docs.sglang.io/cookbook/diffusion/MiniMax/MiniMax-H3">SGLang Cookbook</a></li>
+<li><a href="https://recipes.vllm.ai/MiniMaxAI/MiniMax-H3">vLLM Recipes</a></li>
+<li><a href="https://github.com/huggingface/diffusers/blob/minimax-h3/docs/source/en/api/pipelines/minimax_h3.md">Diffusers MiniMax H3 文档</a></li>
+<li><a href="https://docs.comfy.org/tutorials/video/minimax/minimax-h3">ComfyUI 教程</a></li>
+<li><a href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_r2v.json">ComfyUI R2V 模板</a></li>
+<li><a href="https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_t2v.json">ComfyUI T2V 模板</a></li>
+</ul>
+<h2 id="229-sglang">22.9 官方 SGLang 启动命令</h2>
+<h3 id="fl2va_2">FL2VA</h3>
+<pre><code class="language-bash">sglang serve \
+  --model-path MiniMaxAI/MiniMax-H3 \
+  --num-gpus 4 \
+  --ulysses-degree 4 \
+  --performance-mode speed \
+  --host 0.0.0.0 \
+  --port 30010 \
+  --model-variant fl2va
+</code></pre>
+<h3 id="ref2va">Ref2VA</h3>
+<pre><code class="language-bash">sglang serve \
+  --model-path MiniMaxAI/MiniMax-H3 \
+  --num-gpus 4 \
+  --ulysses-degree 4 \
+  --performance-mode speed \
+  --host 0.0.0.0 \
+  --port 30011 \
+  --model-variant ref2va
+</code></pre>
+<h2 id="2210-768p">22.10 可复现的 768p 官方案例</h2>
+<p>官方仓库提供三个请求脚本与结果：</p>
+<table>
+<thead>
+<tr>
+<th>用例</th>
+<th>请求脚本</th>
+<th>官方结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T2VA</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/reproducible-768p-t2va-request.sh"><code>reproducible-768p-t2va-request.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/t2va.mp4"><code>t2va.mp4</code></a></td>
+</tr>
+<tr>
+<td>FL2VA</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/reproducible-768p-fl2va-request.sh"><code>reproducible-768p-fl2va-request.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/fl2va.mp4"><code>fl2va.mp4</code></a></td>
+</tr>
+<tr>
+<td>Ref2VA</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/reproducible-768p-ref2va-request.sh"><code>reproducible-768p-ref2va-request.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/ref2va.mp4"><code>ref2va.mp4</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2211-2k">22.11 完整 2K 工作流</h2>
+<p>先设置本地 SGLang 服务地址、API 区域和 Token：</p>
+<pre><code class="language-bash">SGLANG_DEPLOYMENT_URL=&quot;&lt;sglang-deployment-url&gt;&quot;
+
+# 中国区
+MINIMAX_API_BASE=&quot;https://api.minimaxi.com&quot;
+
+# Global（二选一）
+# MINIMAX_API_BASE=&quot;https://api.minimax.io&quot;
+
+TOKEN=&quot;&lt;token&gt;&quot;
+</code></pre>
+<p>涉及三个官方 API：</p>
+<ol>
+<li>创建 H3-2K：<code>/video-generation-v2-create</code></li>
+<li>Context-IR：<code>/video-generation-v2-h3-context-ir</code></li>
+<li>Regenerate-2K：<code>/video-generation-v2-regeneration</code></li>
+</ol>
+<p>README 示例为了演示，会把本地 H3-Base 输出编码成 Base64 Data URL；官方建议生产环境将 base video 上传到可公开访问的 URL，再把 URL 作为 <code>base_video</code> 传入，避免巨大 Base64 请求。</p>
+<h3 id="2k">官方 2K 请求脚本与结果文件</h3>
+<h4 id="t2va">T2VA</h4>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>请求脚本</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H3-Context-IR</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-t2va-h3-context-ir.sh"><code>full-2k-t2va-h3-context-ir.sh</code></a></td>
+<td>返回结构化 Prompt JSON</td>
+</tr>
+<tr>
+<td>H3-Base</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-t2va-h3-base.sh"><code>full-2k-t2va-h3-base.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/t2va.mp4"><code>t2va.mp4</code></a></td>
+</tr>
+<tr>
+<td>H3-Regenerate-2K</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-t2va-h3-regenerate-2k.sh"><code>full-2k-t2va-h3-regenerate-2k.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/t2va_2k.mp4"><code>t2va_2k.mp4</code></a></td>
+</tr>
+<tr>
+<td>开放平台直接 2K</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-t2va-reference-2k-result-by-directly-calling-open-platform-api.sh"><code>full-2k-t2va-reference-2k-result-by-directly-calling-open-platform-api.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/h3_direct_2k.mp4"><code>h3_direct_2k.mp4</code></a></td>
+</tr>
+<tr>
+<td>开放平台直接 768p</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-t2va-reference-768p-result-by-directly-calling-open-platform-api.sh"><code>full-2k-t2va-reference-768p-result-by-directly-calling-open-platform-api.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/h3_direct_768p.mp4"><code>h3_direct_768p.mp4</code></a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="i2va">I2VA</h4>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>请求脚本</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H3-Context-IR</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-i2va-h3-context-ir.sh"><code>full-2k-i2va-h3-context-ir.sh</code></a></td>
+<td>返回结构化 Prompt JSON</td>
+</tr>
+<tr>
+<td>H3-Base</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-i2va-h3-base.sh"><code>full-2k-i2va-h3-base.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/i2va.mp4"><code>i2va.mp4</code></a></td>
+</tr>
+<tr>
+<td>H3-Regenerate-2K</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-i2va-h3-regenerate-2k.sh"><code>full-2k-i2va-h3-regenerate-2k.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/i2va_2k.mp4"><code>i2va_2k.mp4</code></a></td>
+</tr>
+<tr>
+<td>开放平台直接 2K</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-i2va-reference-2k-result-by-directly-calling-open-platform-api.sh"><code>full-2k-i2va-reference-2k-result-by-directly-calling-open-platform-api.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/i2va_direct_2k.mp4"><code>i2va_direct_2k.mp4</code></a></td>
+</tr>
+<tr>
+<td>开放平台直接 768p</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-i2va-reference-768p-result-by-directly-calling-open-platform-api.sh"><code>full-2k-i2va-reference-768p-result-by-directly-calling-open-platform-api.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/i2va_direct_768p.mp4"><code>i2va_direct_768p.mp4</code></a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="ref2va_1">Ref2VA</h4>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>请求脚本</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H3-Context-IR</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-ref2va-h3-context-ir.sh"><code>full-2k-ref2va-h3-context-ir.sh</code></a></td>
+<td>返回结构化 Prompt JSON</td>
+</tr>
+<tr>
+<td>H3-Base</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-ref2va-h3-base.sh"><code>full-2k-ref2va-h3-base.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/r2va.mp4"><code>r2va.mp4</code></a></td>
+</tr>
+<tr>
+<td>开放平台直接 2K 参考结果</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-ref2va-reference-2k-result-by-directly-calling-open-platform-api.sh"><code>full-2k-ref2va-reference-2k-result-by-directly-calling-open-platform-api.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/r2va_2k.mp4"><code>r2va_2k.mp4</code></a></td>
+</tr>
+<tr>
+<td>开放平台 H3 API 2K</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-ref2va-h3-api-2k-in-open-platform-for-reference.sh"><code>full-2k-ref2va-h3-api-2k-in-open-platform-for-reference.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/r2va_direct_2k.mp4"><code>r2va_direct_2k.mp4</code></a></td>
+</tr>
+<tr>
+<td>开放平台直接 768p</td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/scripts/readme/full-2k-ref2va-reference-768p-result-by-directly-calling-open-platform-api.sh"><code>full-2k-ref2va-reference-768p-result-by-directly-calling-open-platform-api.sh</code></a></td>
+<td><a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/assets/r2va_direct_768p.mp4"><code>r2va_direct_768p.mp4</code></a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2k_1">2K 案例总表</h3>
+<table>
+<thead>
+<tr>
+<th>用例</th>
+<th>类型</th>
+<th style="text-align: right;">时长</th>
+<th>比例</th>
+<th>Context-IR 示例语义</th>
+<th>示例 usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T2VA</td>
+<td>文生音视频</td>
+<td style="text-align: right;">10 秒</td>
+<td>16:9</td>
+<td>星舰舰桥、女舰长、舰队跃迁；两镜头；环境机械声与太空歌剧配乐</td>
+<td>total 8565 / prompt 5650 / completion 2915</td>
+</tr>
+<tr>
+<td>I2VA</td>
+<td>首帧图生音视频</td>
+<td style="text-align: right;">8 秒</td>
+<td>自适应（示例返回 16:9）</td>
+<td>日式家庭餐桌，前景拉面；静态机位完成从拉面到家人的平滑 rack focus</td>
+<td>total 22822 / prompt 12800 / completion 10022</td>
+</tr>
+<tr>
+<td>Ref2VA</td>
+<td>视频+音频全参考</td>
+<td style="text-align: right;">5 秒</td>
+<td>自适应（示例返回 16:9）</td>
+<td>粉色西装男子抱黑色小羊；保留原视频与 BGM，参考另一音频的男声音色生成新对白</td>
+<td>total 39299 / prompt 33323 / completion 5976</td>
+</tr>
+</tbody>
+</table>
+<p>每个案例都包含 Context-IR 请求、本地 Base、Regenerate-2K，以及直接开放平台 2K/768p 参考结果；Ref2VA 还给出开放平台 H3 API 的 2K 参考结果。官方脚本目录：</p>
+<ul>
+<li><a href="https://github.com/MiniMax-AI/MiniMax-H3/tree/main/scripts/readme">T2VA 完整 2K 脚本</a></li>
+<li><a href="https://github.com/MiniMax-AI/MiniMax-H3/tree/main/scripts/readme">I2VA 完整 2K 脚本</a></li>
+<li><a href="https://github.com/MiniMax-AI/MiniMax-H3/tree/main/scripts/readme">Ref2VA 完整 2K 脚本</a></li>
+</ul>
+<h3 id="context-ir">三个 Context-IR 案例的关键信息</h3>
+<ul>
+<li><strong>T2VA 星舰案例</strong>：<code>Shot 1</code> 从舰桥中景缓慢推进，女舰长背对镜头观察暗灰舰队；推进器蓝光增强。<code>Shot 2</code> 在 <code>00:04.500</code> 切脸部特写并强烈震动，跃迁白光、舰体应力声、舰长踉跄与最后闭眼形成完整状态变化。</li>
+<li><strong>I2VA 拉面案例</strong>：固定机位 8 秒，不靠移动摄影，而是用焦点转移制造叙事。开始拉面、叉烧、葱、海苔、筷子、茶杯清晰，七人家庭虚化；随后焦点平滑转到家人，蒸汽持续作为前景动态层。</li>
+<li><strong>Ref2VA 羊群案例</strong>：使用 <code>subject_definitions → summary → retention_analysis → detailed_description → overall_soundscape → non_diegetic_music</code>。人物、原视频、同步 BGM、声音音色分别定义；对白结束时明确嘴唇闭合，并继续抚摸小羊。</li>
+</ul>
+<h2 id="2212">22.12 官方许可证与联系方式</h2>
+<p>官方 README 的“提示词指导”说明：为了保持 GitHub README 的 Markdown 布局简洁，Hugging Face 发布中的完整提示词指南没有重复嵌入 README；本手册第 24、25 章已经把对应 Base 与 Ref Guide 纳入同一份中文文档。</p>
+<ul>
+<li>许可证：<a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE">MiniMax H3 Community License Agreement</a></li>
+<li>联系邮箱：<a href="mailto:model@minimax.io">model@minimax.io</a></li>
+</ul>
+<hr />
+<h2 id="23-h3-prompt-writing-skill">23. 官方 <code>h3-prompt-writing</code> Skill 完整中文覆盖</h2>
+<p>官方 Skill 本身是一个路由与约束层，完整工作流如下：</p>
+<ol>
+<li>判断输入模式：T2VA、I2VA、FL2VA、L2VA 或 Ref2VA。</li>
+<li>Base 文本/关键帧模式必须读取 <code>references/base-en.txt</code>，遵循其最终 Prompt 结构。</li>
+<li>全参考模式必须读取 <code>references/ref-en.txt</code>，遵循六段式。</li>
+<li>所选 Guide 中的字段名、章节顺序、标签和时间标记必须保持原样。</li>
+</ol>
+<h3 id="231-base">23.1 Base 模式职责</h3>
+<ul>
+<li>T2VA：仅从文本构建完整视听时间线。</li>
+<li>I2VA：从首帧出发，向后连续发展。</li>
+<li>FL2VA：写清首帧与尾帧之间的连续可见路径。</li>
+<li>L2VA：推断合理的前置状态，并收敛到给定尾帧。</li>
+</ul>
+<p>三个字段顺序固定：</p>
+<pre><code class="language-text">integrated_multimodal_description
+→ overall_soundscape
+→ non_diegetic_music
+</code></pre>
+<h3 id="232-ref2va">23.2 Ref2VA 职责</h3>
+<p>六个字段顺序固定：</p>
+<pre><code class="language-text">subject_definitions
+→ summary
+→ retention_analysis
+→ detailed_description
+→ overall_soundscape
+→ non_diegetic_music
+</code></pre>
+<p>所有 Reference Label 必须跨六段保持一致。</p>
+<h3 id="233">23.3 官方输出规则</h3>
+<ul>
+<li>Rewrite section 使用英文；只在 <code>&lt;d&gt;</code> 中的对白/歌词以及画面内可见文字保留原语言。</li>
+<li>每个 shot 应描述构图、主体、环境、动作、相机、声音，以及参考内容实际出现或生效的准确位置。</li>
+<li>避免只写剧情摘要。</li>
+<li>避免未解析或前后不一致的 Reference Label。</li>
+<li>时间必须与用户要求的 4–15 秒匹配。</li>
+</ul>
+<h3 id="234">23.4 官方效果建议</h3>
+<ul>
+<li>描述总时长必须与目标时长一致。</li>
+<li><code>&lt;Picture 1&gt;</code>、<code>&lt;Video 1&gt;</code>、<code>&lt;Audio 1&gt;</code> 等标签必须在所有段落中保持一致。</li>
+<li>比起抽象词 <code>cinematic</code>、<code>beautiful</code>，优先写具体可视、可听事实。</li>
+<li>I2VA / FL2VA / L2VA 必须明确首帧和/或尾帧如何连接到时间线。</li>
+</ul>
+<hr />
+<h2 id="24-base-prompt-guide">24. 官方 Base Prompt Guide 完整中文覆盖</h2>
+<h2 id="241">24.1 四种任务</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>官方任务定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T2VA</td>
+<td>从文本构建完整音视频时间线</td>
+</tr>
+<tr>
+<td>I2VA</td>
+<td>T2VA 主体 + 首帧固定指令 + 从首帧向前发展的视觉路径</td>
+</tr>
+<tr>
+<td>FL2VA</td>
+<td>T2VA 主体 + 首尾帧固定指令 + 从首帧连续过渡到尾帧的路径</td>
+</tr>
+<tr>
+<td>L2VA</td>
+<td>T2VA 主体 + 尾帧固定指令 + 从合理前态收敛到尾帧的路径</td>
+</tr>
+</tbody>
+</table>
+<h2 id="242-prompt">24.2 最终 Prompt 结构</h2>
+<h3 id="t2va_1">T2VA</h3>
+<p>不写图像对齐指令，直接以三个核心字段开头。</p>
+<h3 id="i2va_1">I2VA 固定首行</h3>
+<pre><code class="language-text">For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+</code></pre>
+<h3 id="fl2va_3">FL2VA 固定首行</h3>
+<pre><code class="language-text">How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the S.SS-second mark of the target video.
+</code></pre>
+<h3 id="l2va">L2VA 固定首行</h3>
+<pre><code class="language-text">How the reference pictures align with the target video — &lt;Picture 1&gt; (from [Shot N]) aligns with the S.SS-second mark of the target video.
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>N</code> 是实际最后一个 shot 的编号。</li>
+<li><code>S.SS</code> 是有效视频时长，严格保留两位小数。</li>
+<li>指令必须位于最终 Prompt 第一行。</li>
+<li>固定指令后空一行，再写核心字段。</li>
+</ul>
+<h3 id="_33">三个核心字段</h3>
+<pre><code class="language-text">integrated_multimodal_description: [Shot 1] ...
+
+overall_soundscape: ...
+
+non_diegetic_music: ...
+</code></pre>
+<ul>
+<li><code>integrated_multimodal_description</code>：按时间写视觉、动作、镜头、说话人、对白、歌唱和画内音频。</li>
+<li><code>overall_soundscape</code>：总结环境、物理动作和非语言人声。</li>
+<li><code>non_diegetic_music</code>：描述角色听不到、只有观众听到的配乐。</li>
+</ul>
+<h2 id="243">24.3 关键帧融入方式</h2>
+<h3 id="i2va_2">I2VA</h3>
+<p><code>&lt;Picture 1&gt;</code> 是目标视频 0.00 秒真实首帧，属于 <code>[Shot 1]</code>。先建立图中的风格、主体、构图、场景锚点，再向后描述动作。人物身份、服装、颜色、关键物体、空间关系应保持一致。</p>
+<pre><code class="language-text">首帧锚点 → 动作启动 → 连续发展 → 结果或反应
+</code></pre>
+<h3 id="fl2va_4">FL2VA</h3>
+<p>Picture 1 是开头，Picture 2 是结尾。重点写：主体怎么移动、姿势怎么变化、物体如何被操作、构图如何演化、场景或光线如何过渡。</p>
+<p>官方通常更偏好单镜头插值；只有用户明确要求时才使用多镜头。结尾必须在视频末尾由最后 <code>[Shot N]</code> 到达。</p>
+<pre><code class="language-text">首帧状态 → 可观察的中间变化 → 差异逐渐缩小 → 尾帧状态
+</code></pre>
+<h3 id="l2va_1">L2VA</h3>
+<p><code>&lt;Picture 1&gt;</code> 是目标视频最后一帧，属于最后 <code>[Shot N]</code>，并不天然属于 Shot 1。根据用户意图与尾帧推断前态，再让人物、物体、相机和场景逐步接近参考图。</p>
+<pre><code class="language-text">合理前态 → 明确动作/过渡路径 → 最后 Shot 中逐渐收敛 → 准确落到尾帧
+</code></pre>
+<h2 id="244">24.4 主描述必须沿时间线展开</h2>
+<p>每个细节都应对应可见或可听事实：</p>
+<ul>
+<li>视觉风格。</li>
+<li>起始构图。</li>
+<li>主体外观与位置。</li>
+<li>场景和关键道具。</li>
+<li>动作与反应。</li>
+<li>镜头变化。</li>
+<li>语言与对白。</li>
+<li>同步画内声。</li>
+</ul>
+<p><code>[Shot 1]</code> 开始处应说明整体风格和初始构图。官方列举的风格包括：<code>Cinematic</code>、<code>live-action</code>、<code>2D-animated</code>、<code>3D CG</code>、<code>claymation</code>、<code>watercolor</code>、<code>vintage film</code>。关键帧任务从参考图推断风格；T2VA 从用户文本选择。</p>
+<pre><code class="language-text">[Shot 1] Live-action, cinematic, a medium-wide shot frames...
+</code></pre>
+<h2 id="245-shot-cut">24.5 Shot 与 Cut</h2>
+<ul>
+<li>Shot 1 不加时间戳。</li>
+<li>后续 shot 编号连续。</li>
+<li>每个后续 shot 必须用严格递增且位于视频时长内的切点开始。</li>
+</ul>
+<pre><code class="language-text">[Shot 2] At 00:03.500, the camera cuts to...
+</code></pre>
+<p>普通切镜可以使用：</p>
+<ul>
+<li><code>the camera cuts to</code></li>
+<li><code>the shot cuts to</code></li>
+<li><code>the shot transitions to</code></li>
+<li><code>the shot changes to</code></li>
+<li><code>the shot switches to</code></li>
+</ul>
+<p>只有用户明确要求时才使用 cross-dissolve、fade 或 wipe。切镜应带来主体、空间、状态、视角或时间的新信息；如果只是轻微角度或景别变化，优先使用相机运动而不是切镜。</p>
+<h2 id="246">24.6 运镜词表：类型 + 幅度 + 速度</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>官方表达</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>类型</td>
+<td><code>Zoom In / Zoom Out</code></td>
+<td>机位不动，改变焦距</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>Push In / Pull Out</code></td>
+<td>相机前移 / 后移</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>Pan Left / Pan Right</code></td>
+<td>机位不动，镜头水平转动</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>Truck Left / Truck Right</code></td>
+<td>相机横向平移</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>Tilt Up / Tilt Down</code></td>
+<td>机位不动，镜头垂直转动</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>Pedestal Up / Pedestal Down</code></td>
+<td>整台相机上移 / 下移</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>Arc Shot</code></td>
+<td>围绕主体做弧线运动</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>Tracking Shot</code></td>
+<td>跟随移动主体</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>Static Shot</code></td>
+<td>机位与镜头保持静止</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>Shake Slightly / Shake Strongly</code></td>
+<td>轻微 / 强烈震动</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>POV</code></td>
+<td>主体主观视角</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>Roll Clockwise / Roll Counterclockwise</code></td>
+<td>围绕镜头轴顺 / 逆时针滚转</td>
+</tr>
+<tr>
+<td>幅度</td>
+<td><code>with small amplitude</code></td>
+<td>小范围构图变化</td>
+</tr>
+<tr>
+<td>幅度</td>
+<td><code>with large amplitude</code></td>
+<td>大范围构图变化</td>
+</tr>
+<tr>
+<td>速度</td>
+<td><code>at slow speed</code></td>
+<td>慢速</td>
+</tr>
+<tr>
+<td>速度</td>
+<td><code>at fast speed</code></td>
+<td>快速</td>
+</tr>
+</tbody>
+</table>
+<p>中等幅度和正常速度通常省略。运镜要写成 shot 内自然英文动作，不要在句尾堆标签：</p>
+<pre><code class="language-text">The camera pushes in with small amplitude at slow speed toward the folded letter in her hands.
+The camera pans right with large amplitude at fast speed, revealing the open doorway.
+The camera holds a static shot as the runner exits the frame.
+</code></pre>
+<h2 id="247">24.7 说话人、对白与歌唱</h2>
+<ul>
+<li>发声的人物、歌者或画外人声使用稳定 <code>(S1)</code>、<code>(S2)</code>。</li>
+<li>多名已编号说话人同时发声使用 <code>(S1,S2)</code>。</li>
+<li>同一发声者跨 shot 保持相同 ID。</li>
+<li>从不发声的人不分配 speaker ID。</li>
+<li>首次出现要用人物类型、年龄、性别、是否在画面、音高、音色、语速或口音等信息建立身份。</li>
+<li>说话人身份、ID、动作、语气写在 <code>&lt;d&gt;</code> 外。</li>
+<li><code>&lt;d&gt;</code> 内只放语言标签和用户原始台词。</li>
+<li>用户原词与标点必须逐字保留，不翻译、不改写。</li>
+</ul>
+<pre><code class="language-text">The young woman with a quiet, breathy voice (S1) says: &lt;d&gt;[English] I get off at the next station.&lt;/d&gt;
+The two children (S1,S2) shout together, &lt;d&gt;[English] Wait for us!&lt;/d&gt;
+</code></pre>
+<h3 id="_34">画外旁白固定写法</h3>
+<p>必须使用短语 <code>says in an off-screen voiceover</code>。每个旁白 <code>&lt;d&gt;</code> 后立刻说明对应画面人物嘴唇完全闭合：</p>
+<pre><code class="language-text">The man (S1) says in an off-screen voiceover: &lt;d&gt;[English] I still remember that road.&lt;/d&gt; while his lips remain completely closed.
+</code></pre>
+<h3 id="_35">跨切镜对白</h3>
+<p>同一句对白或歌词跨 cut 时：</p>
+<ol>
+<li>两部分连接点都用 <code>&lt;scenetrans&gt;</code>。</li>
+<li>明确音频跨切镜连续。</li>
+<li>可用 <code>continues seamlessly across the cut</code>、<code>continues uninterrupted into the next shot</code>、<code>carries over from the previous shot</code>、<code>remains audible across the transition</code>。</li>
+<li>视频结束前台词被截断时用 <code>&lt;cutoff&gt;</code>。</li>
+</ol>
+<h2 id="248">24.8 画面文字</h2>
+<p>Banner、sign、label、subtitle、neon text 等实际可见文字必须放入英文双引号，原文和标点逐字保留，不翻译：</p>
+<pre><code class="language-text">A red neon sign reading &quot;营业中&quot; glows above the doorway.
+</code></pre>
+<h2 id="249-overall_soundscape">24.9 <code>overall_soundscape</code></h2>
+<ul>
+<li>1–4 个英文句子。</li>
+<li>单段连续文字。</li>
+<li>总结全片环境声、物理动作声和非语言人声，例如风雨、交通、脚步、衣物、碰撞、呼吸、笑声、喘息。</li>
+<li>对白、歌唱、画内音乐已经属于主描述，不在这里重复。</li>
+<li>只有用户明确要求全片完全静音时才写 <code>N/A</code>。</li>
+</ul>
+<pre><code class="language-text">overall_soundscape: Steady rain taps against the café windows while low room ambience continues underneath. The entrance bell rings once, followed by wet footsteps and the soft scrape of a chair.
+</code></pre>
+<h2 id="2410-non_diegetic_music">24.10 <code>non_diegetic_music</code></h2>
+<ul>
+<li>1–3 个英文句子。</li>
+<li>只写角色听不到、观众听到的画外配乐。</li>
+<li>聚焦乐器、速度、节奏与动态变化。</li>
+<li>不用抽象 mood words，也不解释配乐的情绪功能。</li>
+<li>角色能听到的歌唱、演奏、收音机、电视或手机音乐属于 diegetic event，应写进主描述。</li>
+<li>没有画外配乐时写 <code>N/A</code>。</li>
+</ul>
+<pre><code class="language-text">non_diegetic_music: Sparse piano notes at a slow tempo, joined by sustained low strings that gradually increase in volume before fading out.
+</code></pre>
+<h2 id="2411">24.11 官方四个完整案例</h2>
+<p>以下保留官方 Prompt 的英文可执行形式。</p>
+<h3 id="case-1t2va">Case 1：T2VA 面包店</h3>
+<pre><code class="language-text">integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium-wide shot frames a baker opening the shutters of a small street bakery before sunrise. The camera pushes in with small amplitude at slow speed as the middle-aged baker with a calm, slightly raspy voice (S1) places a fresh loaf on the wooden counter and says: &lt;d&gt;[English] First batch of the morning.&lt;/d&gt; [Shot 2] At 00:05.000, the camera cuts to a close-up of steam rising from the sliced bread while the baker's final words carry over from the previous shot.
+
+overall_soundscape: Wooden shutters scrape open over a quiet street as trays clink softly inside the bakery. The doorbell rings once, followed by light footsteps and the crisp sound of bread being sliced.
+
+non_diegetic_music: A soft acoustic-guitar pattern at a moderate tempo, joined by sparse upright-bass notes and a gentle fade at the end.
+</code></pre>
+<h3 id="case-2i2va">Case 2：I2VA 雨夜列车</h3>
+<pre><code class="language-text">For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, the young woman shown in &lt;Picture 1&gt; remains beside the rain-covered train window, preserving her appearance, clothing, seat position, and the carriage layout. The camera trucks right with small amplitude at slow speed as she lifts her gaze from the folded letter toward the passing city lights. Her reflection moves across the glass while the quiet, breathy young woman (S1) says: &lt;d&gt;[English] I get off at the next station.&lt;/d&gt; She folds the letter along its existing crease.
+
+overall_soundscape: The train wheels produce a steady metallic rhythm beneath a low ventilation hum. Rain ticks against the window while paper rustles softly in her hands.
+
+non_diegetic_music: Sustained cello notes at a slow tempo with widely spaced piano tones, gradually decreasing in volume.
+</code></pre>
+<h3 id="case-3fl2va">Case 3：FL2VA 雨中自行车与雨伞</h3>
+<pre><code class="language-text">How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 8.00-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a rain-soaked cyclist begins in the position and framing established by Picture 1, holding a closed black umbrella beside a silver bicycle. The camera pulls out with small amplitude at slow speed as she releases the bicycle handle, raises the umbrella above her shoulder, and presses the runner upward until the canopy opens. Water rolls from the expanding fabric while she steps beneath it, rotates the handle into the final angle, and settles into the pose, spacing, and composition established by Picture 2 at the end of the shot.
+
+overall_soundscape: Rain falls steadily on the pavement, followed by the metallic click of the umbrella runner and the soft snap of the canopy opening. Water drips from the bicycle frame as distant traffic passes.
+
+non_diegetic_music: N/A
+</code></pre>
+<h3 id="case-4l2va">Case 4：L2VA 玻璃杯破碎并落到尾帧</h3>
+<pre><code class="language-text">How the reference pictures align with the target video — &lt;Picture 1&gt; (from [Shot 1]) aligns with the 6.00-second mark of the target video.
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a close shot begins with an intact drinking glass near the edge of a dark wooden table, while the same hand and sleeve visible in &lt;Picture 1&gt; approach from the right. The camera pushes in with small amplitude at slow speed as the fingertips strike the rim. The glass tips, falls, and hits the floor with a sharp impact; cracks spread through it as fragments slide outward. Toward the end, the moving pieces lose momentum and settle into the exact broken arrangement, hand position, camera angle, lighting, and final composition established by &lt;Picture 1&gt;.
+
+overall_soundscape: Fingertips tap the glass before it scrapes across the tabletop, falls, and breaks with a sharp crash. Small fragments scatter and gradually stop sliding across the floor.
+
+non_diegetic_music: A low electronic pulse at a slow tempo, ending immediately after the glass breaks.
+</code></pre>
+<hr />
+<h2 id="25-ref2va-guide">25. 官方 Ref2VA Guide 完整中文覆盖</h2>
+<h2 id="251">25.1 总则</h2>
+<ul>
+<li>六个 rewrite section 全部使用英文。</li>
+<li>只有 <code>&lt;d&gt;</code> 内的对白、歌词以及场景中真实可见文字保留原语言。</li>
+<li><code>detailed_description</code> 要尽可能具体；每个 shot 明确当前构图、主体外观与位置、环境与光线、动作与状态变化、相机运动、当前声音，以及参考内容真正出现或生效的时点。</li>
+<li>不要把主描述压缩成剧情梗概或参考关系列表。</li>
+<li>Shot、运镜、speaker、dialogue 与 ordinary sound 的基础格式沿用 Base Guide；Ref Guide 重点规定引用标签、分析段与全参考差异。</li>
+</ul>
+<h2 id="252">25.2 六段式及固定顺序</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">顺序</th>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>subject_definitions</code></td>
+<td>定义参考内容及标签</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>summary</code></td>
+<td>概述任务类型、目标视频和主要参考关系</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>retention_analysis</code></td>
+<td>说明参考内容如何被保留、迁移或复用</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>detailed_description</code></td>
+<td>按播放顺序写视觉、动作、镜头、声音和对白</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>overall_soundscape</code></td>
+<td>总结环境与物理声音</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>non_diegetic_music</code></td>
+<td>描述只有观众听到的配乐</td>
+</tr>
+</tbody>
+</table>
+<h2 id="253-reference-label">25.3 四类 Reference Label</h2>
+<table>
+<thead>
+<tr>
+<th>标签</th>
+<th>官方含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;Subject N&gt;</code></td>
+<td>从参考素材抽象出的、可在目标视频复用或修改的可见内容</td>
+</tr>
+<tr>
+<td><code>&lt;Picture N&gt;</code></td>
+<td>作为具体目标帧或镜头规划锚点的参考图</td>
+</tr>
+<tr>
+<td><code>&lt;Video N&gt;</code></td>
+<td>提供直接编辑源、续写起点或全视频时间结构的参考视频</td>
+</tr>
+<tr>
+<td><code>&lt;Audio N&gt;</code></td>
+<td>被复制或被参考的音频信号</td>
+</tr>
+</tbody>
+</table>
+<p>标签一旦分配，跨六段必须保持相同含义。</p>
+<p><code>subject_definitions</code> 中每个需要单独追踪的参考内容各写一行，说明：标签指代什么、承担什么参考职责、哪些主要特征必须遵循，以及必要时的来源素材。如果某个 Picture/Video 只用来定义另一个 Subject，后续不会单独分析或使用，就只在 Subject 定义中引用来源，不单列 Picture/Video。</p>
+<h3 id="2531-subject-n">25.3.1 <code>&lt;Subject N&gt;</code></h3>
+<p>可用于：</p>
+<ul>
+<li>人、动物、物体。</li>
+<li>场景、背景、环境。</li>
+<li>服装、道具、界面、视觉特效。</li>
+<li>风格、动作、表情、姿势。</li>
+</ul>
+<p>它表示目标视频实际使用的“内容单元”，而不是文件本身。一个 Subject 可由多个素材共同定义，一个素材也可提供多个 Subject。</p>
+<pre><code class="language-text">&lt;Subject 1&gt; is the young woman in &lt;Picture 1&gt;, with long dark hair, a blue cardigan, and a thin silver necklace.
+</code></pre>
+<p>多源定义时要写清每个来源提供什么：</p>
+<pre><code class="language-text">&lt;Subject 1&gt; is the woman whose appearance comes from &lt;Picture 1&gt; and whose walking motion comes from &lt;Video 1&gt;.
+</code></pre>
+<h3 id="2532-picture-n">25.3.2 <code>&lt;Picture N&gt;</code></h3>
+<p>只有当图片本身承担以下职责时才单列：</p>
+<ul>
+<li>首帧。</li>
+<li>关键帧。</li>
+<li>尾帧。</li>
+<li>被编辑的关键帧。</li>
+<li>构图锚点。</li>
+</ul>
+<pre><code class="language-text">&lt;Picture 2&gt; is the first frame of [Shot 1], showing a woman seated beside a café window.
+</code></pre>
+<p>若图片只定义角色、场景、服装或风格，不单列 Picture，而是在 Subject 中注明来源。</p>
+<p>若图片充当 storyboard / shot-planning reference，要写明映射哪些 shot，以及提供了视角、主体位置、镜头顺序中的哪些信息：</p>
+<pre><code class="language-text">&lt;Picture 3&gt; is a storyboard reference for [Shot 1] and [Shot 2], defining their viewpoint, subject placement, and shot order.
+</code></pre>
+<h3 id="2533-video-n">25.3.3 <code>&lt;Video N&gt;</code></h3>
+<p>只保留给整段视频关系：</p>
+<ul>
+<li>直接编辑原视频。</li>
+<li>从原视频末尾续写。</li>
+<li>参考原视频的运镜、切镜、节奏或时间结构。</li>
+</ul>
+<pre><code class="language-text">&lt;Video 1&gt; is the source video for the target video edit.
+</code></pre>
+<p>从视频中复用的人、物、场景、动作或效果仍应定义为 Subject。Video 只表示素材/结构来源，不能代替 Subject。</p>
+<h3 id="2534-audio-n">25.3.4 <code>&lt;Audio N&gt;</code></h3>
+<p>表示独立音频或从参考视频中启用的同步音轨，常见职责：</p>
+<ul>
+<li>完整或部分复制音频信号。</li>
+<li>参考 BGM 风格。</li>
+<li>参考说话人音色与表达。</li>
+<li>使用原音频对白、歌词或音效。</li>
+<li>参考节拍、韵律或音频连续性。</li>
+</ul>
+<p>若 Audio 明确对应目标 speaker，沿用目标视频的全局 speaker ID：对应已定义主体时写 <code>&lt;Subject N&gt; (Sx)</code>；否则写稳定声音描述再接 <code>(Sx)</code>。Audio 定义不独立分配新编号。</p>
+<pre><code class="language-text">&lt;Audio 1&gt; is the voice-timbre reference for &lt;Subject 1&gt; (S1).
+</code></pre>
+<p>一个音频承担多个职责时，在同一句自然语言里写清，不创建额外子段。</p>
+<h3 id="2535">25.3.5 同一参考视频的视觉轨与音轨</h3>
+<ul>
+<li><code>&lt;Video N&gt;</code> 与 <code>&lt;Audio N&gt;</code> 独立编号。</li>
+<li>索引只代表各自类别中的出现顺序，不编码配对。</li>
+<li>因而同一个源文件完全可以是 <code>&lt;Video 1&gt;</code> 与 <code>&lt;Audio 2&gt;</code>。</li>
+<li>普通参考视频即使文件带声音，也不会自动产生 <code>&lt;Audio N&gt;</code>；只有启用其音轨作为参考或复用时才定义 Audio。</li>
+<li>Audio 定义主要说明音频职责，不必总写来自哪个 Video；只有存在来源歧义时才说明。</li>
+</ul>
+<pre><code class="language-text">&lt;Video 1&gt; is the source video for the target video edit.
+&lt;Audio 2&gt; is the synchronized audio track of &lt;Video 1&gt; and is reused in the target video.
+</code></pre>
+<h2 id="254-summary">25.4 <code>summary</code></h2>
+<p>使用一个简短英文段落，并以方括号任务类型开头：</p>
+<pre><code class="language-text">[reference generation] ...
+[video editing + reference generation + audio reuse] ...
+</code></pre>
+<h3 id="_36">六种任务类型</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>使用条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keyframe completion</code></td>
+<td>图片是目标视频首帧、关键帧、尾帧、被编辑帧或其他具体帧锚点</td>
+</tr>
+<tr>
+<td><code>reference generation</code></td>
+<td>图片/视频/音频只提供角色、场景、风格、动作、运镜、storyboard 等生成指导，不是具体帧，也不是被编辑/续写源视频</td>
+</tr>
+<tr>
+<td><code>video editing</code></td>
+<td>直接修改已有源视频；编辑图片或静态关键帧之间生成不属于此类</td>
+</tr>
+<tr>
+<td><code>video continuation</code></td>
+<td>从现有源视频继续、扩展、恢复或过渡</td>
+</tr>
+<tr>
+<td><code>audio reuse</code></td>
+<td>完整或部分复用同一音频信号</td>
+</tr>
+<tr>
+<td><code>audio reference</code></td>
+<td>不直接复制信号，只参考音乐风格、音色、对白/歌词内容、音效质感、节拍或连续性</td>
+</tr>
+</tbody>
+</table>
+<p>多种关系用 <code>+</code> 合并，不能重复：</p>
+<pre><code class="language-text">[video continuation + keyframe completion]
+[video editing + audio reuse]
+</code></pre>
+<p>重要边界：</p>
+<ul>
+<li>有视频/音频输入不等于自动产生对应 task type。</li>
+<li>视频若只提供运镜、切镜或节奏，一般属于 <code>reference generation</code>。</li>
+<li>只有直接修改或续写源视频，才用 <code>video editing</code> / <code>video continuation</code>。</li>
+<li>编辑源视频且原声仍可听见时，同时写 <code>audio reuse</code>。</li>
+<li>续写视频但不直接复制音频信号，仅延续其听觉特征时，用 <code>audio reference</code>。</li>
+<li>Summary 只能使用前面已经定义的标签，不得引入新标签。</li>
+<li>视频编辑任务在前缀后固定以这句开头：</li>
+</ul>
+<pre><code class="language-text">The target video is an edited version of &lt;Video 1&gt;.
+</code></pre>
+<h2 id="255-retention_analysis">25.5 <code>retention_analysis</code></h2>
+<p>每个 reference label 一行，说明它在目标视频中如何被保留、迁移、复制或参考。不得改变 <code>subject_definitions</code> 中已经确立的职责。</p>
+<h3 id="_37">可见内容的固定关系值</h3>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fully_preserved</code></td>
+<td>所定义职责全部保留</td>
+</tr>
+<tr>
+<td><code>partially_preserved</code></td>
+<td>内容仍被使用，但部分特征改变或只保留一部分</td>
+</tr>
+<tr>
+<td><code>attribute_transfer</code></td>
+<td>把参考特征迁移到另一个可识别目标主体</td>
+</tr>
+<tr>
+<td><code>weak_reference</code></td>
+<td>只保留大类风格、类别、构图或氛围相似性</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">&lt;Subject 1&gt; (appears in [Shot 1], [Shot 3]): fully_preserved - ...
+&lt;Picture 2&gt; ([Shot 1] first frame): fully_preserved - ...
+&lt;Video 1&gt; (cut and pacing structure): weak_reference - ...
+</code></pre>
+<h3 id="_38">音频的固定关系值</h3>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fully_copy</code></td>
+<td>完整源音频成为目标视频完整最终音轨</td>
+</tr>
+<tr>
+<td><code>partially_copy</code></td>
+<td>只复制部分时间/层，或复制后增删替换其他声音</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>不复制信号，只参考音色、节奏、音乐风格、对白内容或声音质感</td>
+</tr>
+<tr>
+<td><code>weak_reference</code></td>
+<td>只保留宽泛类别或氛围相似性</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">&lt;Audio 1&gt;: fully_copy - &lt;Audio 1&gt; is reused 1:1 as the target video's complete final audio track.
+&lt;Audio 2&gt;: reference - the target speaker follows &lt;Audio 2&gt;'s voice timbre and measured delivery without copying the original signal.
+</code></pre>
+<p>Marker 只能在该标签已定义的职责内选择。目标视频新增动作、背景或剧情，并不自动意味着参考保真损失。</p>
+<h2 id="256-detailed_description">25.6 <code>detailed_description</code></h2>
+<h3 id="_39">基础格式</h3>
+<ul>
+<li>正文英文，对白/歌词/可见文字保留原语言。</li>
+<li><code>[Shot 1]</code> 无时间戳。</li>
+<li>后续格式为 <code>[Shot N] At MM:SS.mmm, ...</code>。</li>
+<li>相机运动写成自然英文；需要时包含类型、幅度、速度。</li>
+<li>发声源使用稳定 <code>(S1)</code>、<code>(S2)</code>。</li>
+<li>对白/歌词使用 <code>&lt;d&gt;[Language] ...&lt;/d&gt;</code>。</li>
+<li>跨 cut、结尾截断、连续音频使用 <code>&lt;scenetrans&gt;</code>、<code>&lt;cutoff&gt;</code> 及明确连续性描述。</li>
+</ul>
+<h3 id="t2va_2">与 T2VA 的差异</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>T2VA</th>
+<th>Ref2VA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主字段</td>
+<td><code>integrated_multimodal_description</code></td>
+<td><code>detailed_description</code></td>
+</tr>
+<tr>
+<td>风格开头</td>
+<td>写在 <code>[Shot 1]</code> 后</td>
+<td>在 <code>[Shot 1]</code> 前用 1–2 句英文建立</td>
+</tr>
+<tr>
+<td>Reference Label</td>
+<td>不使用全参考标签</td>
+<td>在首次出现及职责生效处插入 Subject/Picture/Video/Audio</td>
+</tr>
+<tr>
+<td>音频关系</td>
+<td>写目标视频自身声音</td>
+<td>在对应 shot 或音频阶段说明 Audio 被复制还是参考</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">The target video is in a cinematic, literary music-video style with soft lighting and a slightly desaturated color palette.
+[Shot 1] The scene opens in a crowded urban street...
+[Shot 2] At 00:09.000, the shot cuts to an extreme close-up...
+</code></pre>
+<p>全参考生成任务的 <code>detailed_description</code> 通常为 <strong>350–500 个英文单词</strong>。对白密集任务优先保证完整口播时间线，不机械追字数；视频编辑描述按源视频复杂度伸缩。单镜头不等于描述可以很短，应按信息负载分配细节。</p>
+<h2 id="257-shot-reference-label">25.7 在 Shot 中使用 Reference Label</h2>
+<p>重要 Subject 第一次清晰出现时，要结合实际可见内容写：参考特征、画面位置和当前动作。后续继续使用同一标签，不重新定义。</p>
+<p>具体关键帧锚点使用自然固定短语：</p>
+<pre><code class="language-text">the shot begins from &lt;Picture 1&gt;
+the shot's keyframe corresponds to &lt;Picture 2&gt;
+the shot ends on &lt;Picture 3&gt;
+</code></pre>
+<p>编辑或续写原视频时，在源状态、结构或续写关系真正生效处自然引用 <code>&lt;Video N&gt;</code>。Audio 在对应 shot 或语义阶段真正起作用时引用。</p>
+<h2 id="258-speakeraudio-source-dialogue">25.8 Speaker、Audio Source 与 Dialogue</h2>
+<p>参考主体物理发声时，必须同时保留 Subject 和 speaker ID：</p>
+<pre><code class="language-text">&lt;Subject 2&gt; (S1) turns toward the woman and says, &lt;d&gt;[English] Last summer, I went to my grandfather's house. He talked about you.&lt;/d&gt;
+</code></pre>
+<ul>
+<li><code>&lt;Subject N&gt;</code> 识别参考主体。</li>
+<li><code>(Sx)</code> 识别实际说话人。</li>
+<li>同一主体画外发声仍保持相同形式，并标记 <code>off-screen</code>。</li>
+<li>没有对应 Subject 的 speaker 使用稳定声音描述 + <code>(Sx)</code>。</li>
+</ul>
+<h3 id="bgm-speaker">BGM 内歌词不一定是新 Speaker</h3>
+<p>若语言内容只是直接复用 BGM 或完整 soundtrack 中的 cue，并没有独立人物/旁白真正发声，则用 <code>&lt;Audio N&gt;</code> 作为声音来源，不虚构 <code>(Sx)</code>：</p>
+<pre><code class="language-text">When &lt;Audio 1&gt; reaches the phrase &lt;d&gt;[English] I'm lonely lonely lonely lonely lonely I'm lonely&lt;/d&gt;, &lt;Subject 1&gt; performs the corresponding hand gesture without becoming a separate speaker source.
+</code></pre>
+<p>若由具体人物、角色、旁白或其他独立声音源产生，则必须分配并复用 <code>(Sx)</code>。</p>
+<h3 id="_40">复用参考音频中的对白、旁白或歌词</h3>
+<ul>
+<li>直接复用，或用户明确要求重新表演时，保留源音频原词和原语言。</li>
+<li>听不清处写 <code>[unclear]</code>，不得猜测。</li>
+<li>标点标准化为表达句意所需的 <code>, . ? !</code>。</li>
+<li>删除重复波浪线、emoji、项目符号和装饰性重复标点。</li>
+<li>完整陈述句、疑问句、感叹句在 <code>&lt;/d&gt;</code> 前分别以 <code>. ? !</code> 结束。</li>
+<li>若只参考音色、节奏、情绪或 delivery，不要把参考音频原台词带入目标视频。</li>
+</ul>
+<h3 id="speaker-id">Speaker ID 分配规则</h3>
+<ul>
+<li>按目标视频中“实际首次发声事件”的先后，只分配一次。</li>
+<li><code>detailed_description</code> 中每次真实发声都复用同一 ID。</li>
+<li><code>subject_definitions</code> 中绑定目标 speaker 的 Audio 复用同一 ID，但不能独立创造新 ID。</li>
+<li><code>retention_analysis</code> 不写 <code>(Sx)</code>。</li>
+<li>仅存在于复用 BGM/完整 soundtrack 中的语言 cue 使用 <code>&lt;Audio N&gt;</code>；由具体独立声音源产生的声音使用 <code>(Sx)</code>。</li>
+</ul>
+<h2 id="259-ref2va">25.9 Ref2VA 的两个声音段</h2>
+<p><code>overall_soundscape</code> 与 <code>non_diegetic_music</code> 定义仍与 Base Guide 相同。</p>
+<ul>
+<li>环境与物理声音写 <code>overall_soundscape</code>。</li>
+<li>对白、歌唱和与具体 shot 同步的声音事件留在 <code>detailed_description</code>。</li>
+<li>观众可听、角色不可听的配乐写 <code>non_diegetic_music</code>。</li>
+<li>引用 Audio 时，只在与听觉层匹配的 section 说明 copy/reference 关系。</li>
+<li>同一 Audio 同时提供环境/音效和画外配乐时，在两个对应 section 分别说明。</li>
+<li>完整对白与歌词只写在 <code>detailed_description</code> 的 <code>&lt;d&gt;</code> 中，不在两个声音段重复。</li>
+</ul>
+<pre><code class="language-text">overall_soundscape: The copied ambience layer from &lt;Audio 1&gt; continues throughout the target video.
+non_diegetic_music: &lt;Audio 2&gt; is directly reused as the complete audience-only score.
+</code></pre>
+<h2 id="2510-ref2va">25.10 官方完整 Ref2VA 案例</h2>
+<p>该案例包含：咖啡店环境、白色萨摩耶、金发女子、灰色连帽衫男子，以及女子音色参考。以下保留官方六段式英文结构。</p>
+<pre><code class="language-text">subject_definitions:
+&lt;Subject 1&gt; is the coffee-shop environment in &lt;Picture 1&gt;, featuring an exposed brick wall, an orange tufted sofa with patterned pillows, a neon sign, and a wooden coffee table.
+&lt;Subject 2&gt; is the fluffy white Samoyed in &lt;Picture 2&gt;, &lt;Picture 3&gt;, and &lt;Picture 4&gt;, with thick white fur, pointed ears, a dark nose, and a curved tail.
+&lt;Subject 3&gt; is the young blonde woman in &lt;Video 1&gt;, with long blonde hair and a light-pink button-down shirt with rolled-up sleeves.
+&lt;Subject 4&gt; is the young man in &lt;Video 2&gt;, with short wavy brown hair and a dark-grey hoodie with drawstrings.
+&lt;Audio 1&gt; is the voice-timbre reference for &lt;Subject 3&gt; (S1), containing a spoken English vocal layer.
+
+summary:
+[reference generation + audio reference] The target video shows &lt;Subject 3&gt; eating a cookie in &lt;Subject 1&gt;. &lt;Subject 4&gt; enters with &lt;Subject 2&gt;, which lunges toward the cookie. The three-shot exchange uses &lt;Audio 1&gt; as the voice-timbre reference for &lt;Subject 3&gt; and ends with a canned audience laugh.
+
+retention_analysis:
+&lt;Subject 1&gt; (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - the exposed brick wall, orange tufted sofa, patterned pillows, neon sign, and wooden coffee table are retained.
+&lt;Subject 2&gt; (appears in [Shot 1], [Shot 2]): fully_preserved - the Samoyed's thick white fur, pointed ears, dark nose, and curved tail are retained.
+&lt;Subject 3&gt; (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - the blonde woman's identity, long hair, and light-pink shirt are retained.
+&lt;Subject 4&gt; (appears in [Shot 1], [Shot 2]): fully_preserved - the young man's short wavy brown hair and dark-grey hoodie are retained.
+&lt;Audio 1&gt;: reference - its vocal timbre guides the dialogue delivery of &lt;Subject 3&gt; without copying the original signal.
+
+detailed_description:
+The target video uses a realistic multi-camera sitcom style with warm indoor lighting.
+[Shot 1] A medium shot establishes &lt;Subject 1&gt;, the coffee shop with its exposed brick wall, orange tufted sofa, patterned pillows, neon sign, and wooden coffee table. &lt;Subject 3&gt; (S1), the young woman with long blonde hair and a light-pink button-down shirt with rolled-up sleeves, sits on the sofa holding a chocolate-chip cookie. From the left, &lt;Subject 4&gt;, the young man with short wavy brown hair and a dark-grey hoodie with drawstrings, enters holding the leash of &lt;Subject 2&gt;, the thick-furred white Samoyed with pointed ears, a dark nose, and a curved tail. The dog lunges toward the cookie and pulls the leash taut. &lt;Subject 3&gt; (S1) jerks her hand back and, using the clear youthful voice timbre referenced from &lt;Audio 1&gt;, exclaims with light annoyance, &lt;d&gt;[English] Hey! Watch your dog!&lt;/d&gt; She closes her lips and guards the cookie while &lt;Subject 4&gt; pulls the dog back.
+[Shot 2] At 00:03.000, the shot cuts to a close-up of &lt;Subject 4&gt; (S2), the young man in the dark-grey hoodie from Shot 1, sitting beside &lt;Subject 3&gt; on the sofa and holding &lt;Subject 2&gt; securely in his arms. &lt;Subject 4&gt; (S2) says in a casual young male voice with a playful tone and an easy conversational pace, &lt;d&gt;[English] He just likes cookies more than me.&lt;/d&gt; He closes his mouth into an apologetic smile and strokes the dog's thick white fur.
+[Shot 3] At 00:05.000, the shot cuts to a close-up of &lt;Subject 3&gt; (S1), the blonde woman in the light-pink shirt from Shot 1. Her annoyance softens as she looks toward the Samoyed. &lt;Subject 3&gt; (S1) replies in the same clear youthful voice referenced from &lt;Audio 1&gt; with an amused cadence, &lt;d&gt;[English] Well, he has good taste at least.&lt;/d&gt; She smiles and raises the cookie in a small toast-like gesture. A classic canned audience laugh begins immediately after the line and continues through the final frame.
+
+overall_soundscape:
+Soft indoor coffee-shop room tone continues throughout the scene.
+
+non_diegetic_music:
+N/A
+</code></pre>
+<hr />
+<h2 id="26">26. 官方参考资料与版本快照</h2>
+<ul>
+<li>MiniMax H3 官方仓库：<a href="https://github.com/MiniMax-AI/MiniMax-H3">https://github.com/MiniMax-AI/MiniMax-H3</a></li>
+<li>官方中文 README：<a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/README.zh-CN.md">https://github.com/MiniMax-AI/MiniMax-H3/blob/main/README.zh-CN.md</a></li>
+<li>官方 Base Prompt Guide：<a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md">https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md</a></li>
+<li>官方 H3 Prompt Writing Skill：<a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/SKILL.md">https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/SKILL.md</a></li>
+<li>官方 Base Guide 源文件：<a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt">https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt</a></li>
+<li>官方 Ref2VA Guide：<a href="https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/ref-en.txt">https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/ref-en.txt</a></li>
+<li>官方 Skills 目录：<a href="https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills">https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills</a></li>
+<li>Hugging Face 模型页：<a href="https://huggingface.co/MiniMaxAI/MiniMax-H3">https://huggingface.co/MiniMaxAI/MiniMax-H3</a></li>
+<li>ModelScope MiniMax 组织页：<a href="https://modelscope.cn/organization/minimax">https://modelscope.cn/organization/minimax</a></li>
+</ul>
+<h3 id="261">26.1 维护规则</h3>
+<ol>
+<li>本文官方覆盖快照日期为 <code>2026-08-31</code>。</li>
+<li>官方字段、标签、模式、模型输入限制、API 或部署方式更新时，以最新官方仓库与模型页为准。</li>
+<li>更新时先比较 README、<code>SKILL.md</code>、<code>base-en.txt</code>、<code>ref-en.txt</code> 四份文件，再同步修订第 21–25 章。</li>
+<li>固定语法变更必须同时更新第 1–20 章中的生产模板，避免“官方附录”和“工程模板”不一致。</li>
+</ol></div><p><a href="/files/d468d41adeeec.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

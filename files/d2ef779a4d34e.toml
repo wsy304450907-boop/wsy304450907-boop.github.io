@@ -1,0 +1,44 @@
+[general]
+enable_bucket = true
+bucket_no_upscale = true
+caption_extension = ".txt"
+
+[model]
+pretrained_model_name_or_path = "E:/ComfyUI_windows_portable/ComfyUI/models/checkpoints/animagine-xl-4.0.safetensors"
+
+[output]
+output_dir = "E:/lora-out"
+output_name = "detailed_feet_v2"
+save_every_n_epochs = 4
+save_model_as = "safetensors"
+save_precision = "bf16"
+
+[dataset]
+train_data_dir = "E:/lora-train/feet2"
+resolution = "1024,1024"
+train_batch_size = 2
+
+[network]
+network_module = "networks.lora"
+network_dim = 24
+network_alpha = 12
+network_train_unet_only = true
+
+[optimizer]
+optimizer_type = "AdamW"
+learning_rate = 1e-4
+unet_lr = 1e-4
+lr_scheduler = "cosine_with_restarts"
+lr_scheduler_num_cycles = 3
+lr_warmup_ratio = 0.05
+max_grad_norm = 1.0
+
+[training]
+max_train_epochs = 8
+mixed_precision = "bf16"
+gradient_checkpointing = true
+seed = 42
+noise_offset = 0.05
+min_snr_gamma = 5
+sdpa = true
+max_data_loader_n_workers = 2

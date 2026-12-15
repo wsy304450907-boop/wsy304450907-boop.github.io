@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手绘感提升方案 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 工坊 / 技法档案：手绘感（Painterly / Hand-drawn）提升方案 2026-10-18 研究整理。触发点：主人指出成图「AI 感太重、太光滑」，要手绘笔触。 一、问题的本质 AI 图「太光滑」的来源有三个 ： 来源 表现 修法 --- --- --- 提示词没要笔触 模型默认走「干净数字绘」 加传统媒">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/dc501d5b8e644/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="手绘感提升方案 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 工坊 / 技法档案：手绘感（Painterly / Hand-drawn）提升方案 2026-10-18 研究整理。触发点：主人指出成图「AI 感太重、太光滑」，要手绘笔触。 一、问题的本质 AI 图「太光滑」的来源有三个 ： 来源 表现 修法 --- --- --- 提示词没要笔触 模型默认走「干净数字绘」 加传统媒">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/dc501d5b8e644/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "手绘感提升方案", "description": "手绘感（Painterly / Hand-drawn）提升方案 2026-10-18 研究整理。触发点：主人指出成图「AI 感太重、太光滑」，要手绘笔触。 一、问题的本质 AI 图「太光滑」的来源有三个 ： 来源 表现 修法 --- --- --- 提示词没要笔触 模型默认走「干净数字绘」 加传统媒材词 Hires 修复磨平 二次采样把笔触抹匀 降 denoise、换 upscaler 素材本身没笔触 训出来的 LoRA 也不会有 素材", "inLanguage": "zh-CN", "dateModified": "2026-10-17", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/dc501d5b8e644/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 返回</a> · 工坊 / 技法档案</p><h1>手绘感提升方案</h1><p class="ssr-note">工坊 / 技法档案 · 更新 2026.10.17 · 原文 1825 字符 · MD</p><p class="ssr-lead">手绘感（Painterly / Hand-drawn）提升方案 2026-10-18 研究整理。触发点：主人指出成图「AI 感太重、太光滑」，要手绘笔触。 一、问题的本质 AI 图「太光滑」的来源有三个 ： 来源 表现 修法 --- --- --- 提示词没要笔触 模型默认走「干净数字绘」 加传统媒材词 Hires 修复磨平 二次采样把笔触抹匀 降 denoise、换 upscaler 素材本身没笔触 训出来的 LoRA 也不会有 素材</p><div class="ssr-doc-body"><blockquote>
+<p>2026-10-18 研究整理。触发点：主人指出成图「AI 感太重、太光滑」，要手绘笔触。</p>
+</blockquote>
+<h2 id="_1">一、问题的本质</h2>
+<p><strong>AI 图「太光滑」的来源有三个</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>表现</th>
+<th>修法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>提示词没要笔触</strong></td>
+<td>模型默认走「干净数字绘」</td>
+<td>加传统媒材词</td>
+</tr>
+<tr>
+<td><strong>Hires 修复磨平</strong></td>
+<td>二次采样把笔触抹匀</td>
+<td><strong>降 denoise、换 upscaler</strong></td>
+</tr>
+<tr>
+<td><strong>素材本身没笔触</strong></td>
+<td>训出来的 LoRA 也不会有</td>
+<td>素材要选<strong>看得见笔触</strong>的</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">二、提示词层</h2>
+<p><strong>正面</strong>：</p>
+<pre><code>(traditional media:1.3), (painterly:1.35), (visible brushstrokes:1.4),
+(canvas texture:1.3), (impasto:1.25), (thick paint:1.25), (layered pigments:1.25),
+(imperfect lineart:1.2), (sketchy lines:1.25), (rough edges:1.2),
+(color bleeding:1.2), (paper texture:1.2), (subtle grain:1.15),
+(varied line weight:1.2), (hand-drawn:1.25)
+</code></pre>
+<p><strong>负面（关键，要压掉「数字光滑感」）</strong>：</p>
+<pre><code>(3d render:1.35), (smooth digital:1.3), (plastic:1.3), (overpolished:1.3),
+(airbrushed:1.25), (digital painting:1.2), (clean gradients:1.2)
+</code></pre>
+<h2 id="_3">三、采样层（<strong>最容易忽略、效果最直接</strong>）</h2>
+<pre><code>Hires denoising  : 0.4  →  0.25~0.30    ← 降！高 denoise 会把笔触磨平
+Hires upscaler   : R-ESRGAN 4x+ Anime6B  ✗
+                   换成 R-ESRGAN 4x+  或 latent   ✓  (Anime6B 会平滑)
+CFG              : 6.5  →  5.5~6       ← 略降，减少「过度渲染」
+steps            : 40   →  42~46
+</code></pre>
+<h2 id="lora">四、训练层（LoRA 素材的选择）</h2>
+<p><strong>核心原则：素材必须「看得见笔触」。</strong><br />
+参考社区同类 LoRA（<code>Textured Painterly Style</code> / <code>layered_pigments</code> / <code>Jagged_BrushWorks</code>）的做法：<br />
+- 它们<strong>基于有明显肌理的插画</strong>（油画、厚涂、水彩），<strong>不是干净的平涂</strong>；<br />
+- 学到的主要是<strong>画布纹理 + 笔触可见度</strong>这两件事；<br />
+- 对「本来就支持 painterly 的底模」起调节作用，对「不支持」的底模<strong>加上这个特性</strong>。</p>
+<p><strong>落到我们的数据集</strong>：<br />
+现有素材（暗调写实厚涂那 23 张 + 各角色集的二次元图）<strong>本来就带笔触</strong>，<br />
+<strong>所以不需要换素材，只要在标注里把「笔触」写出来</strong>——<br />
+<strong>标注写什么，触发词就学什么。</strong></p>
+<p><strong>标注模板</strong>：</p>
+<pre><code>feiyu_toon, 1girl, solo, (painterly:1.3), (visible brushstrokes:1.3),
+(traditional media:1.25), (canvas texture:1.2), (varied line weight:1.2),
+&lt;原有的角色特征词&gt;
+</code></pre>
+<h2 id="_4">五、其它可试的手段</h2>
+<ol>
+<li><strong>挂现成的笔触 LoRA</strong>（<code>Textured Painterly Style</code> / <code>layered_pigments</code>）—— 不用自己训；</li>
+<li><strong>后期加纸纹 / 噪点</strong>（局部重绘或外部处理）；</li>
+<li><strong>降低 hires 倍率</strong>（1.5 → 1.25）—— 少一次重采样就少一次磨平。</li>
+</ol></div><p><a href="/files/dc501d5b8e644.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

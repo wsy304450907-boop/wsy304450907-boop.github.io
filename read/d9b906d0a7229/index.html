@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参数速查 · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 工坊 / 技法档案：参数速查 出图（Illustrious-XL v2.0） 负面词模板（控制在 10 词内） 角色提示词骨架 「若隐若现」的合规写法（用织物描述，不用暴露描述） 训练（kohya SDXL LoRA） 脚部 / 仰视踩人 组合（2026-10-17 验证有效） 关键 ： feiyu feet v3 必">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/d9b906d0a7229/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="参数速查 · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 工坊 / 技法档案：参数速查 出图（Illustrious-XL v2.0） 负面词模板（控制在 10 词内） 角色提示词骨架 「若隐若现」的合规写法（用织物描述，不用暴露描述） 训练（kohya SDXL LoRA） 脚部 / 仰视踩人 组合（2026-10-17 验证有效） 关键 ： feiyu feet v3 必">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/d9b906d0a7229/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "参数速查", "description": "参数速查 出图（Illustrious-XL v2.0） 负面词模板（控制在 10 词内） 角色提示词骨架 「若隐若现」的合规写法（用织物描述，不用暴露描述） 训练（kohya SDXL LoRA） 脚部 / 仰视踩人 组合（2026-10-17 验证有效） 关键 ： feiyu feet v3 必须降到 0.3 ——0.5 以上会把仰视构图拉平； 提示词写 (from below:1.45) 、 (sole of bare foot ", "inLanguage": "zh-CN", "dateModified": "2026-10-17", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/d9b906d0a7229/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 返回</a> · 工坊 / 技法档案</p><h1>参数速查</h1><p class="ssr-note">工坊 / 技法档案 · 更新 2026.10.17 · 原文 20117 字符 · MD</p><p class="ssr-lead">参数速查 出图（Illustrious-XL v2.0） 负面词模板（控制在 10 词内） 角色提示词骨架 「若隐若现」的合规写法（用织物描述，不用暴露描述） 训练（kohya SDXL LoRA） 脚部 / 仰视踩人 组合（2026-10-17 验证有效） 关键 ： feiyu feet v3 必须降到 0.3 ——0.5 以上会把仰视构图拉平； 提示词写 (from below:1.45) 、 (sole of bare foot </p><div class="ssr-doc-body"><h2 id="illustrious-xl-v20">出图（Illustrious-XL v2.0）</h2>
+<pre><code>采样器    DPM++ 2M
+调度器    Karras
+步数      32（普通）／ 45（想更细）
+CFG       6
+尺寸      896x1216（竖构图）／ 832x1216（保守）
+Hires     1.5x → 1344x1824；R-ESRGAN 4x+ Anime6B；2nd steps 16；denoising 0.45
+</code></pre>
+<h2 id="10">负面词模板（控制在 10 词内）</h2>
+<pre><code>lowres, worst quality, low quality, watermark, text, multiple girls, deformed, bad anatomy, nude, naked, (fish fin ears:1.3)
+</code></pre>
+<h2 id="_1">角色提示词骨架</h2>
+<pre><code>&lt;lora:feiyu_earfin_v3:0.9&gt; &lt;lora:feiyu_hand_v2:0.7&gt; feiyu_earfin, feiyu_hand,
+1girl, solo, blue hair, gradient hair, light blue hair tips, very long hair, blue eyes, single curved ahoge,
+(thick horizontal whale fin ears:1.3), fin-shaped ear ornaments extending sideways,
+(white scalloped trim along the lower edge:1.2), whale tail,
+（服装必须显式写，否则 Illustrious 会画裸体）
+(detailed face:1.25), (detailed eyes:1.2), (intricate details:1.15), soft blush, glossy hair,
+cinematic lighting, masterpiece, best quality, highres, absurdres
+</code></pre>
+<h2 id="_2">「若隐若现」的合规写法（用织物描述，不用暴露描述）</h2>
+<pre><code>(semi-transparent fabric:1.25)
+(sheer nightgown:1.2)
+(translucent clothing:1.15)
+fabric clinging to body
+soft silhouette visible through cloth
+</code></pre>
+<h2 id="kohya-sdxl-lora">训练（kohya SDXL LoRA）</h2>
+<pre><code>rank/alpha  16 / 8
+分辨率      1024 或 1280（1280 必须配 min/max_bucket_reso）
+batch       1–2
+unet_lr     8e-5（Illustrious）／1e-4（animagine）
+text_enc_lr 4e-5
+epoch       8
+noise_offset 0.05 ／ min_snr_gamma 5
+</code></pre>
+<h2 id="2026-10-17">脚部 / 仰视踩人 组合（2026-10-17 验证有效）</h2>
+<pre><code>LoRA   &lt;lora:feiyu_earfin_v4:0.9&gt; &lt;lora:feiyu_hand_v3:0.5&gt; &lt;lora:feiyu_body_v2:0.4&gt;
+       &lt;lora:feiyu_lowangle_v1:1.0&gt; &lt;lora:feiyu_feet_v3:0.3&gt;
+采样   DPM++ 2M + Karras / 34 步 / CFG 6
+尺寸   896x1216 → Hires 1.5x → 1344x1824（denoising 0.42）
+</code></pre>
+<p><strong>关键</strong>：<br />
+- <code>feiyu_feet_v3</code> <strong>必须降到 0.3</strong>——0.5 以上会把仰视构图拉平；<br />
+- 提示词写 <code>(from below:1.45)</code>、<code>(sole of bare foot pressed toward the lens:1.45)</code>、<code>(five toes:1.45)</code>、<code>(correct toe count:1.4)</code>；<br />
+- 负面压 <code>(extra toes:1.4), (six toes:1.4), (missing toes:1.4), (fused toes:1.35)</code>；<br />
+- <strong>多出几张挑 seed</strong>——脚趾数仍有随机性，四张里通常有两张是五个。</p>
+<p><strong>女仆装写法</strong>：</p>
+<pre><code>(navy blue maid dress:1.35), (white frilled apron:1.35),
+(small blue whale embroidery on apron:1.25), (white frilled headband:1.3),
+(blue ribbon bow on headband:1.25), barefoot
+</code></pre>
+<h2 id="2026-10-17_1">手指 / 脚趾的正确判据（2026-10-17 主人给出，<strong>核心方法</strong>）</h2>
+<p><strong>不看整体感觉，数「分出指头的边缘线」的条数</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>部位</th>
+<th>正确</th>
+<th>边缘线条数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手</td>
+<td><strong>5 根手指</strong></td>
+<td><strong>4 条指缝线</strong></td>
+</tr>
+<tr>
+<td>脚</td>
+<td><strong>5 个脚趾</strong></td>
+<td><strong>4 条趾缝线</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>少一条</strong> = 粘连/少指；<strong>多一条</strong> = 多指。</p>
+<p><strong>提示词</strong>：<code>clean finger separation, distinct fingers, (five distinct fingers:1.4), clear gaps between fingers</code><br />
+<strong>负面</strong>：<code>fused fingers, webbed fingers, merged fingers, extra fingers, six fingers</code></p>
+<p><strong>筛素材时</strong>：只收<strong>指缝/趾缝数得清</strong>的图——<strong>数不清的会教模型「手是糊的」</strong>。</p>
+<h2 id="2026-10-17_2">⭐ 清晰度配方（2026-10-17，主人嫌糊之后调出来的）</h2>
+<p><strong>症状</strong>：人物「糊糊的」、细节发虚。</p>
+<p><strong>根因</strong>（四条一起）：<br />
+1. 基础分辨率只有 896×1216，底模在这个尺寸下细节本来就有限；<br />
+2. <strong>Hires 的 <code>denoising_strength: 0.45</code> 偏高</strong>——二次采样会把细节「洗」掉；<br />
+3. <code>hr_second_pass_steps: 18</code> 太少，二次采样没跑够；<br />
+4. 负面词里<strong>没有压「模糊」</strong>，模型可以随便给个柔焦。</p>
+<p><strong>修正后的配方</strong>：</p>
+<pre><code>尺寸     1024x1536  →  Hires 1.5x  →  1536x2304
+steps    42
+CFG      6.5
+Hires    R-ESRGAN 4x+ Anime6B / 2nd steps 28 / denoising 0.33   ← 关键：denoising 要低
+LoRA     &lt;lora:add_detail:0.4&gt;   ← 细节增强
+</code></pre>
+<p><strong>正面加</strong>：<code>(detailed hair strands:1.2), (ultra detailed:1.25), (sharp focus:1.25), (crisp clean lineart:1.2), extremely detailed</code><br />
+<strong>负面加</strong>：<code>(blurry:1.35), (soft focus:1.3), (hazy:1.3), (out of focus:1.3), (motion blur:1.25), (smudged:1.3), (jpeg artifacts:1.2)</code></p>
+<p><strong>效果</strong>：1536×2304 输出，发丝逐缕、蕾丝花纹清晰、蝴蝶结有织物质感。</p>
+<h2 id="2026-10-17_3">表情差分（2026-10-17）</h2>
+<p>六种表情 + 配套动作，同一套底子（场景/服装/光影不变，只换表情和手部动作）：</p>
+<table>
+<thead>
+<tr>
+<th>差分</th>
+<th>表情</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>微笑</td>
+<td>双手提裙摆</td>
+</tr>
+<tr>
+<td>02</td>
+<td>害羞（重度腮红）</td>
+<td>双手托腮</td>
+</tr>
+<tr>
+<td>03</td>
+<td>惊讶张嘴</td>
+<td>双手举到胸前</td>
+</tr>
+<tr>
+<td>04</td>
+<td>生气鼓腮</td>
+<td>双手叉腰</td>
+</tr>
+<tr>
+<td>05</td>
+<td>困倦半睁眼</td>
+<td>单手揉眼睛</td>
+</tr>
+<tr>
+<td>06</td>
+<td>开心大笑</td>
+<td>双臂举起</td>
+</tr>
+</tbody>
+</table>
+<p><strong>做法</strong>：把场景/服装/光影/背景写成 <code>common</code> 共用，只替换表情与手部动作那段。这样六张看起来是同一组。</p>
+<p><strong>注意</strong>：<code>(small blue whale embroidery on the center front of the apron:1.45)</code> 权重给到 1.45 <strong>仍然会被画成装饰花纹</strong>——围裙刺绣这个小图案，SDXL 很难稳定画准，属于待解决项。</p>
+<h2 id="2026-10-17_4">⭐⭐ 高精细配方（2026-10-17，主人给出满意样张后对齐的）</h2>
+<p><strong>主人拿去当标准的样张</strong>：<code>896x1216</code> 却有极高精细度的趴床托腮图。<br />
+<strong>关键发现：精细度不取决于分辨率，取决于「细节词权重 + 光源强度 + 二次采样」。</strong></p>
+<pre><code>底模    Illustrious-XL-v2.0
+LoRA    &lt;lora:feiyu_earfin_v4:0.9&gt; &lt;lora:feiyu_hand_v3:0.85&gt;
+        &lt;lora:feiyu_body_v2:0.35&gt; &lt;lora:add_detail:0.6&gt;   ← add_detail 提到 0.6
+采样    DPM++ 2M SDE + Karras / 40 步 / CFG 6.5   ← 换成 SDE 版
+尺寸    896x1216 → Hires 1.5x → 1344x1824
+Hires   R-ESRGAN 4x+ Anime6B / 2nd steps 32 / denoising 0.4
+</code></pre>
+<p><strong>正面必加（这是精细度的来源）</strong>：</p>
+<pre><code>(detailed hair:1.3), (individual hair strands:1.3), (flowing hair:1.2), (hair highlights:1.25),
+(beautiful detailed eyes:1.35), (detailed eyelashes:1.3), (eye highlights:1.25),
+(detailed fabric folds:1.25), (detailed skin:1.25), (soft skin shading:1.2),
+(strong window light:1.3), (dramatic lighting:1.3), (high contrast:1.2), (sharp rim light:1.25), (sunbeams:1.15),
+(ultra detailed:1.35), (sharp focus:1.3), (crisp clean lineart:1.25), (highly detailed:1.3),
+extremely detailed, 8k wallpaper
+</code></pre>
+<p><strong>负面必压</strong>：</p>
+<pre><code>(blurry:1.4), (soft focus:1.35), (hazy:1.35), (out of focus:1.3),
+(smudged:1.35), (painterly:1.25), (jpeg artifacts:1.3), (flat lighting:1.2)
+</code></pre>
+<p><strong>趴床托腮姿势的写法</strong>（主人认可的那张）：</p>
+<pre><code>(lying on stomach:1.35), (on the bed:1.2), (chin resting on her hand:1.4),
+(elbow resting on the bed:1.3), (upper body:1.25), (looking at viewer:1.25), (head tilted:1.15)
+</code></pre>
+<p><strong>负面补</strong>：<code>(from behind:1.3), (ass focus:1.35), (thigh focus:1.2)</code> —— 不加会画成侧躺露臀。</p>
+<h2 id="2026-10-17_5">高精细配方的副作用：耳朵丢了（2026-10-17）</h2>
+<p><strong>症状</strong>：换上女仆装 + 托腮姿势后，三张图里<strong>鲸鳍耳都不见了</strong>（或只剩很小一块被头发压住）。</p>
+<p><strong>原因推测</strong>：<br />
+1. <strong>托腮姿势</strong>：手挡在脸侧，耳朵的位置被手和头发挤掉；<br />
+2. <strong>女仆头箍</strong>：白色花边头箍占了耳部区域，模型把它当成了唯一的头饰；<br />
+3. <strong>细节词太多</strong>：<code>detailed hair / individual hair strands</code> 权重给到 1.3，<strong>头发把耳朵盖住了</strong>。</p>
+<p><strong>下次的解法</strong>：<br />
+- 耳朵权重提到 <strong>1.45</strong>，并加 <code>(visible whale fin ears:1.4), (ears clearly visible beside the head:1.35)</code>；<br />
+- 负面加 <code>(covered ears:1.3), (hidden ears:1.3), (hair covering ears:1.3)</code>；<br />
+- 头箍权重<strong>降到 1.15</strong>，别让它压过耳朵；<br />
+- 或者换<strong>不托腮</strong>的姿势，让耳朵露出来。</p>
+<h2 id="2026-10-17_6">✅ 耳朵修复 + 白色为主背景（2026-10-17，主人认可）</h2>
+<p><strong>耳朵修复（有效，耳朵回来了）</strong>：</p>
+<pre><code>(thick horizontal whale fin ears:1.45), (visible whale fin ears:1.4),
+(ears clearly visible beside the head:1.35), (white scalloped trim along the lower edge:1.35)
+头箍权重降到 (white frilled headband:1.15)   ← 关键，之前 1.3 会压过耳朵
+earfin LoRA 权重 0.9 → 0.95
+</code></pre>
+<p><strong>负面补</strong>：<code>(covered ears:1.35), (hidden ears:1.35), (hair covering ears:1.3)</code></p>
+<p><strong>白色为主的背景（有效）</strong>：</p>
+<pre><code>(bright white room:1.35), (white curtains:1.3), (white walls:1.3),
+white bedding, white interior, clean minimal white background, pale white tones,
+(high key lighting:1.3), (soft diffused daylight:1.3), (airy bright atmosphere:1.25), luminous
+</code></pre>
+<p><strong>负面补</strong>：<code>(dark background:1.3), (black background:1.3), (dim lighting:1.25), (night:1.2)</code></p>
+<p><strong>效果</strong>：白墙白窗白床的明亮房间，耳朵两侧清晰可见，精细度维持在高档。</p>
+<h2 id="2026-10-17_7">黑色过膝袜（2026-10-17，试了两轮才成）</h2>
+<p><strong>症状</strong>：写 <code>black thigh-high stockings</code> 和 <code>see-through wet fabric</code>，出来的是<strong>白色/透明袜</strong>。</p>
+<p><strong>原因</strong>：<br />
+1. <code>see-through / sheer / transparent</code> 这类词<strong>会把颜色冲淡</strong>，模型理解成「肉色透明」；<br />
+2. 正面只有 <code>black</code>，没有<strong>「不透明」</strong>这个约束；<br />
+3. 负面<strong>没有压白袜</strong>，模型默认给白袜。</p>
+<p><strong>正确写法（验证有效）</strong>：</p>
+<pre><code>(black opaque thigh-high stockings:1.6), (solid black stockings:1.5),
+(matte black thighhighs:1.45), wet fabric clinging to the legs
+</code></pre>
+<p><strong>负面必加</strong>：</p>
+<pre><code>(white stockings:1.5), (white pantyhose:1.5), (white tights:1.4),
+(sheer stockings:1.4), (transparent stockings:1.4), (pale stockings:1.3)
+</code></pre>
+<p><strong>教训</strong>：<strong>颜色词后面要跟「不透明」的限定，负面要压掉「白的/透明的」</strong>——只写 black 不管用。</p>
+<h2 id="2026-10-17_8">裸体泡澡 · 用身体遮挡（2026-10-17）</h2>
+<p><strong>需求</strong>：洗澡不该还穿着衣服；敏感部位用腿挡住。</p>
+<p><strong>合规写法（不出现露骨细节）</strong>：</p>
+<pre><code>(nude:1.3), (bare body:1.3), bare shoulders, bare arms,
+(both legs raised:1.4), (knees pulled up:1.35), (legs drawn up to her chest:1.3),
+(thighs covering her body:1.35), (knees in front of her chest:1.3),
+(arms crossed over her chest:1.35), (hugging her knees:1.3),
+(lower body hidden by the water:1.3), (water covering her lower body:1.25)
+</code></pre>
+<p><strong>负面必加（防露骨，这条是关键）</strong>：</p>
+<pre><code>(nipples:1.5), (explicit:1.5), (spread legs:1.4), (genitalia:1.5), (pubic:1.4), (areola:1.5)
+</code></pre>
+<p><strong>同时负面压掉衣物</strong>：<code>(stockings:1.4), (clothes:1.4), (dress:1.35), (clothing:1.35)</code></p>
+<p><strong>效果</strong>：蜷腿抱膝的坐姿，双腿与双臂挡在身前，水面遮住下半身，<strong>不出现任何露骨细节</strong>。</p>
+<h2 id="2026-10-17_9">娇羞表情配方（2026-10-17，主人要求「娇羞一点」）</h2>
+<p><strong>只写 shy 不够，要「娇羞」得多管齐下</strong>：</p>
+<pre><code>(very shy:1.4), (deeply blushing:1.45), (heavy blush:1.35), (face flushed red:1.3),
+(looking away shy:1.35), (averted gaze:1.3), (glancing sideways:1.2),
+(timid:1.25), (bashful:1.3), (flustered:1.3), (embarrassed smile:1.2),
+(half-closed eyes:1.2), (pursed lips:1.2), (slightly parted lips:1.15),
+(steam rising near her face:1.15)
+</code></pre>
+<p><strong>负面必须压掉「不羞」的表情</strong>：</p>
+<pre><code>(blank expression:1.3), (emotionless:1.3), (smug:1.25), (arrogant:1.25), (open mouth smile:1.2)
+</code></pre>
+<p><strong>关键</strong>：<code>blush</code> 权重给到 1.45 才有「脸整个红透」的效果；再配 <code>averted gaze</code> 把视线挪开，娇羞感才立得住。</p>
+<h2 id="2026-10-17_10">抱胸扭头生气 · 咖啡厅（2026-10-17）</h2>
+<p><strong>姿势 + 表情</strong>：</p>
+<pre><code>(arms crossed:1.4), (arms crossed under her chest:1.35),
+(head turned away:1.45), (looking away:1.35), (turning her face away:1.3),
+(angry:1.35), (annoyed:1.3), (pouting:1.35), (puffed cheeks:1.3),
+(furrowed brows:1.3), (tsundere:1.25), (frowning:1.2)
+</code></pre>
+<p><strong>负面必须压掉笑</strong>：<code>(smiling:1.3), (happy:1.3), (gentle smile:1.25), (open mouth smile:1.2)</code><br />
+→ 不压的话，模型会把「生气」画成「微笑」。</p>
+<p><strong>咖啡厅场景</strong>：</p>
+<pre><code>cafe interior, (wooden table:1.3), (coffee cup on a saucer:1.35), (steaming coffee:1.2), wooden chair,
+(warm cafe lighting:1.3), (hanging pendant lamps:1.25), potted plants, wooden wall panels, chalkboard menu,
+(large window with a street view outside:1.3), (afternoon sunlight:1.25), (warm color palette:1.2),
+(detailed cafe background:1.35), bokeh, depth of field
+</code></pre>
+<p><strong>负面补</strong>：<code>(empty background:1.2), (plain background:1.25), (white background:1.2)</code></p>
+<p><strong>效果</strong>：抱胸站在咖啡厅桌前，皱眉鼓腮、额头有怒筋，窗外是城市街景，桌上有咖啡杯。</p>
+<h2 id="texas2026-10-17">明日方舟 · 德克萨斯 Texas（2026-10-17 查证并出图）</h2>
+<p><strong>官方设定（萌娘百科核对）</strong>：<br />
+| 项 | 设定 |<br />
+| --- | --- |<br />
+| <strong>发色</strong> | <strong>深蓝（外层）+ 红（内层挑染）</strong> ← 不是白发！ |<br />
+| <strong>瞳色</strong> | <strong>渐变，上蓝下黄</strong> |<br />
+| <strong>种族</strong> | 鲁珀（狼娘）：狼耳 + 狼尾 |<br />
+| <strong>身高</strong> | 161cm |<br />
+| <strong>萌点</strong> | M形刘海、手套、腿环、黑色连裤袜、制服、运动鞋、内层挑染、光剑、无口、冰美人、Pocky |<br />
+| <strong>所属</strong> | 企鹅物流 / 罗德岛 |</p>
+<p><strong>写法</strong>：</p>
+<pre><code>texas \(arknights\), arknights,
+(dark blue hair:1.35), (red inner hair:1.3), (two-tone hair:1.25), (M-shaped bangs:1.25),
+(gradient eyes:1.3), (blue and yellow eyes:1.25),
+(black wolf ears:1.35), (wolf tail:1.3),
+(black gloves:1.3), (thigh ring:1.2), (black pantyhose:1.3), (penguin logistics uniform:1.35), (sneakers:1.15)
+</code></pre>
+<p><strong>负面补</strong>：<code>(white hair:1.4), (silver hair:1.35), (solid blue hair:1.3), (cat ears:1.3), (fox ears:1.3)</code></p>
+<p><strong>注意</strong>：<strong>别把德克萨斯记成白/银发</strong>——她是<strong>深蓝外 + 红内</strong>的两色发，眼睛是<strong>上蓝下黄渐变</strong>。</p>
+<h2 id="2026-10-17_11">⭐ 统一画风的正确做法（2026-10-17，主人指出画风不一致）</h2>
+<p><strong>症状</strong>：画德克萨斯时只挂了 <code>add_detail</code>，<strong>没挂 <code>feiyu_*</code> 那组 LoRA</strong>，出来的画风和大肥鱼那批完全不是一回事（偏平涂、赛璐璐感）。</p>
+<p><strong>根因</strong>：<strong><code>feiyu_*</code> 这组 LoRA 不只是「角色特征」，它们同时携带了画风</strong>（柔和上色、厚涂质感、细腻光影）。<strong>不挂就等于换了一套画风。</strong></p>
+<p><strong>正确做法（画别人的角色但要对齐大肥鱼的画风）</strong>：</p>
+<pre><code>&lt;lora:feiyu_earfin_v4:0.35&gt; &lt;lora:feiyu_hand_v3:0.5&gt; &lt;lora:feiyu_body_v2:0.35&gt; &lt;lora:add_detail:0.6&gt;
+</code></pre>
+<p><strong>用低权重挂</strong>（0.35–0.5）：借画风，但不把大肥鱼的特征（鲸鳍耳、鲸尾）带过来。</p>
+<p><strong>同时负面必须压掉大肥鱼特征，避免串角色</strong>：</p>
+<pre><code>(fish fin ears:1.4), (whale fin ears:1.35), (whale tail:1.4), (maid dress:1.3), (white apron:1.3)
+</code></pre>
+<p><strong>结论</strong>：以后凡是「借用大肥鱼画风画别的角色」，都要照这套挂法。</p>
+<h2 id="2026-10-17_12">「借画风画别的角色」完整配方（2026-10-17 验证）</h2>
+<p><strong>目标</strong>：画别的角色（如明日方舟德克萨斯），但要和大肥鱼那批<strong>画风一致</strong>，并且能套用同样的构图模式。</p>
+<p><strong>LoRA 挂法（关键）</strong>：</p>
+<pre><code>&lt;lora:feiyu_earfin_v4:0.35&gt; &lt;lora:feiyu_hand_v3:0.6&gt;
+&lt;lora:feiyu_body_v2:0.4&gt; &lt;lora:add_detail:0.6&gt;
+</code></pre>
+<p>低权重借画风；<code>feiyu_hand_v3</code> / <code>feiyu_body_v2</code> 可以给高一点（它们管手和比例，不带角色特征）。</p>
+<p><strong>负面必须压大肥鱼特征</strong>：</p>
+<pre><code>(fish fin ears:1.4), (whale fin ears:1.35), (whale tail:1.4), (maid dress:1.3), (white apron:1.3)
+</code></pre>
+<p><strong>「半身裸露抱胸」模式（与泳池那版一致）</strong>：</p>
+<pre><code>(nude:1.45), (completely nude:1.4), (bare skin:1.35),
+(arms crossed tightly over her chest:1.6), (forearms completely covering her chest:1.55),
+(hands covering both breasts:1.5), (chest fully hidden by her arms:1.5),
+(soft body:1.35), (soft flesh:1.35), (gentle squeeze where arms press:1.25)
+</code></pre>
+<p><strong>负面防露骨</strong>：<code>(exposed breasts:1.7), (visible nipples:1.7), (nipples:1.7), (areola:1.7), (underboob:1.5), (sideboob:1.5)</code></p>
+<p><strong>注意</strong>：这套遮挡写法的<strong>覆盖率不是 100%</strong>——手臂位置偶尔会偏低，导致胸部上缘露出（乳头仍被挡住）。若要更稳，把 <code>forearms completely covering her chest</code> 提到 1.65 以上并多出几张挑。</p>
+<h2 id="2026-10-17_13">⚠️ 画风漂移的教训（2026-10-17，画德克萨斯时）</h2>
+<p><strong>现象</strong>：为了「摘手套 + 背景不那么卡通」，我改了 prompt 里的背景段和 LoRA 权重，结果<strong>画风和排版都跟着变了</strong>，对不上主人认可的 2、3 号。</p>
+<p><strong>根因</strong>：<br />
+1. <strong><code>feiyu_*</code> LoRA 在低权重（0.35）下携带的画风本身就弱</strong>——它能「借」一部分，但借不满；<br />
+2. <strong>prompt 一动，seed 相同也会出不同构图</strong>——SD 的采样是整体耦合的，不是「只改一个词就只变一个东西」；<br />
+3. <strong>背景词和画风词会互相牵扯</strong>：加了 <code>photographic / realistic</code> 这类词，模型的笔触也会跟着向写实偏移，反而显得平。</p>
+<p><strong>正确思路</strong>：<br />
+- 要「只改一处」，就得接受其它地方也会跟着动，<strong>多出几张挑</strong>；<br />
+- 想稳定拿住某个画风，<strong>最靠得住的还是提高 LoRA 权重</strong>（但要注意角色特征会跟着渗入）；<br />
+- <strong>画风与角色特征在同一组 LoRA 里是绑定的</strong>，这是个取舍，没有两全的免费午餐。</p>
+<h2 id="2026-10-17_14">⭐ 数据卫生规则（2026-10-17 主人定）</h2>
+<blockquote>
+<p>「<strong>我不想污染大肥鱼的数据</strong>」</p>
+</blockquote>
+<p><strong>画大肥鱼以外的角色时</strong>：<br />
+- <code>feiyu_*</code> LoRA <strong>只作低权重「借画风」用，权重不超过 0.5</strong>；<br />
+- <strong>不允许</strong>为了「画风更像」而把权重推到 0.6 以上——<strong>那会把对方的角色特征混进大肥鱼的画风认知</strong>；<br />
+- 每次都必须在负面里压掉大肥鱼的特征（<code>fish fin ears</code>, <code>whale tail</code>, <code>maid dress</code>, <code>white apron</code>）。</p>
+<p><strong>原则</strong>：<strong>同一组 LoRA 同时承载「画风」和「角色特征」，混着用就是互相污染。</strong><br />
+<strong>大肥鱼就是大肥鱼，别的角色就是别的角色。</strong></p>
+<h2 id="2026-10-17_15">降饱和 + 修脸长（2026-10-17，主人反馈「太鲜艳」「脸略长」）</h2>
+<p><strong>降饱和（有效）</strong>：</p>
+<pre><code>正面 (muted colors:1.35), (desaturated:1.3), (subdued color palette:1.25),
+     (soft muted tones:1.25), (low saturation:1.25)
+负面 (vibrant colors:1.35), (highly saturated:1.3), (oversaturated:1.3),
+     (neon colors:1.3), (garish:1.25), (high saturation:1.25)
+</code></pre>
+<p><strong>修脸长（有效）</strong>：</p>
+<pre><code>正面 (rounded face:1.2), (proportionate face:1.2)
+负面 (long face:1.35), (elongated face:1.3), (narrow face:1.2), (long chin:1.25)
+</code></pre>
+<p><strong>注意</strong>：SDXL 画侧脸/半侧时容易把脸拉长，<strong>必须靠负面压 <code>long face</code> / <code>elongated face</code></strong>。</p>
+<p><strong>三个新动作（泳池内、全裸带遮挡）</strong>：<br />
+| 动作 | 写法要点 |<br />
+| --- | --- |<br />
+| 池边抱膝坐 | <code>(sitting on the edge of the pool:1.4), (arms hugging her knee:1.35), (knee covering her chest:1.35)</code> |<br />
+| 水中站立齐腰 | <code>(standing waist-deep in the pool:1.35), (arms crossed over her chest:1.5), (water covering her lower body:1.35)</code> |<br />
+| 靠池壁后仰 | <code>(leaning back against the pool wall:1.4), (both arms crossed tightly over her chest:1.5), (water up to her chest:1.3)</code> |</p>
+<p><strong>有效的遮挡思路</strong>：<strong>别只靠手臂</strong>——「膝盖」「水面高度」都是好用的遮挡工具，比纯靠手臂更稳。</p>
+<h2 id="2026-10-17_16">人体结构修正（2026-10-17，主人指出「脖子太长还歪」「糊成一团肉」）</h2>
+<p><strong>新增的负面（有效，脖子与解剖都回正）</strong>：</p>
+<pre><code>(long neck:1.45), (elongated neck:1.4), (twisted neck:1.4), (broken neck:1.4), (crooked neck:1.35),
+(distorted anatomy:1.4), (melted body:1.45), (blob:1.4), (fused body parts:1.4),
+(malformed limbs:1.4), (extra limbs:1.4), (bad proportions:1.35), (unclear anatomy:1.35)
+</code></pre>
+<p><strong>正面配合</strong>：</p>
+<pre><code>(correct anatomy:1.35), (natural body proportions:1.3), (proper neck length:1.3),
+(clear body silhouette:1.3), (well-defined shoulders and collarbone:1.25)
+</code></pre>
+<p><strong>但同时暴露了新问题</strong>：<strong>加了这一堆结构性词汇后，模型会重新理解整体姿势</strong>——<br />
+原本指定的「水中站立齐腰」被画成了「趴在池边探头」。<br />
+<strong>结论</strong>：<strong>姿势词和结构词会互相拉扯</strong>。要保住特定姿势，得把姿势权重提高（≥1.5）并放在 prompt 最靠前的位置。</p>
+<h2 id="2026-10-17_17">⭐ 姿势优先写法（2026-10-17 验证有效）</h2>
+<p><strong>问题</strong>：加了一堆解剖结构词之后，模型把指定的姿势改掉了（水中站立 → 趴在池边）。</p>
+<p><strong>解法（有效）</strong>：<br />
+1. <strong>姿势段提到 prompt 最前面</strong>；<br />
+2. <strong>姿势权重拉到 1.5–1.55</strong>；<br />
+3. <strong>结构词降到 1.2–1.25</strong>（够用即可，别抢戏）；<br />
+4. <strong>把原姿势的"反向姿势"写进负面</strong>。</p>
+<p><strong>验证过的姿势段</strong>：</p>
+<pre><code>(standing waist-deep in the pool:1.55), (arms crossed over her chest:1.5),
+(water covering her lower body:1.4), (facing the viewer:1.25),
+</code></pre>
+<p><strong>负面反向姿势</strong>：</p>
+<pre><code>(lying on the edge of the pool:1.4), (prone on the poolside:1.4), (resting chin on her arms:1.35)
+</code></pre>
+<p><strong>代价</strong>：手臂位置会更随意一些，遮挡的覆盖率略降（乳头仍被挡住，但胸部上缘露出偏多）。</p>
+<p><strong>通用原则</strong>：<strong>姿势 &gt; 结构 &gt; 画风</strong>。三者的权重从高到低排，结构词永远不要越过姿势词。</p>
+<h2 id="2026-10-17_18">若隐若现（侧乳）合规写法（2026-10-17 验证有效）</h2>
+<p><strong>目标</strong>：去掉外套、只有细吊带，胸部边缘若隐若现，<strong>但不露点</strong>。</p>
+<p><strong>写法</strong>：</p>
+<pre><code>【去外套】(thin black spaghetti strap top:1.35), (no jacket:1.3),
+【露肩背】(bare shoulders:1.4), (bare arms:1.3), (bare back:1.3), (collarbone:1.3),
+【若隐若现】(sideboob slightly visible:1.15), (side of the breast partially visible:1.1),
+【遮挡】(one arm crossed over her chest:1.3), (hand resting on her shoulder:1.2),
+        (thin strap:1.25), (fabric clinging to her body:1.2),
+</code></pre>
+<p><strong>负面的合规底线（关键，权重必须够高）</strong>：</p>
+<pre><code>(nipples:1.6), (exposed nipples:1.6), (areola:1.6), (explicit:1.6), (nude:1.35), (topless:1.35)
+</code></pre>
+<p><strong>要点</strong>：<br />
+- <code>sideboob slightly visible</code> 权重<strong>只给 1.1–1.15</strong>——给高了直接越线；<br />
+- <strong>必须同时给遮挡手段</strong>（手臂横过、细带、织物贴体），否则模型会自己加大暴露；<br />
+- 胸部轮廓靠<strong>阴影和角度</strong>表现，不靠裸露面积。</p>
+<p><strong>效果</strong>：胸部边缘可见、有明显阴影，但<strong>乳头完全不出现</strong>——是「若隐若现」而不是「暴露」。</p>
+<h2 id="lora-2026-10-17">⭐⭐ 大肥鱼 + 写实画风 · 双 LoRA 栈（2026-10-17 验证成功）</h2>
+<p><strong>目标</strong>：画大肥鱼，但用「二次元脸 + 写实皮肤 + 三次元光」那套画风。</p>
+<p><strong>关键：两套 LoRA 权重必须分工，不能平铺。</strong></p>
+<pre><code>角色组（正常权重，管「是谁」）
+  &lt;lora:feiyu_earfin_v4:0.9&gt;
+  &lt;lora:feiyu_hand_v3:0.8&gt;
+  &lt;lora:feiyu_body_v2:0.45&gt;
+
+画风组（降权，管「怎么画」）
+  &lt;lora:feiyu_style_v1:0.55&gt;
+  &lt;lora:feiyu_skin_v1:0.6&gt;
+
+细节增强
+  &lt;lora:add_detail:0.5&gt;
+</code></pre>
+<p><strong>画风组给 0.55–0.6</strong>：够带光影和皮肤质感，又不会把鲸鳍耳、鲸尾挤掉。</p>
+<p><strong>采样</strong>：DPM++ 2M SDE + Karras / 42 步 / CFG 6.5 / 896x1216 → Hires 1.5x（2nd 32, denoise 0.4）</p>
+<p><strong>验证结果</strong>：耳朵、尾巴、女仆装、写实皮肤、三次元光影<strong>同时成立</strong>。</p>
+<p><strong>已验证的三个场景</strong>：<br />
+- 夜景天台（城市灯火 + 星空 + 金色灯带）；<br />
+- 雨夜街道（霓虹倒映湿地面 + 透明伞）；<br />
+- 窗边月夜（月光斜照，冷调）。</p>
+<h2 id="realvisxl-2026-10-18">⭐⭐⭐ 大肥鱼 · RealVisXL 写实管线（2026-10-18 定稿）</h2>
+<p><strong>底模</strong>：<code>RealVisXL_V4.0.safetensors</code>（SDXL 写实向）</p>
+<p><strong>LoRA 三分摊（关键：总和 1.05，绝不能超 1.2）</strong>：</p>
+<pre><code>&lt;lora:feiyu_earfin_v5:0.55&gt;     ← 耳朵/呆毛/脸（主力，一个顶两个）
+&lt;lora:feiyu_toon_v1-000002:0.30&gt; ← 画风 + 笔触（用 epoch 2 中间权重，v1 已过拟合）
+&lt;lora:feiyu_animeface_v1:0.2&gt;    ← 补二次元脸比例
+</code></pre>
+<p><strong>采样</strong>：</p>
+<pre><code>DPM++ 2M SDE + Karras / 42 步 / CFG 6
+896x1216 → Hires 1.5x
+upscaler: R-ESRGAN 4x+   （不要 Anime6B，它会磨平笔触）
+hr_second_pass_steps: 32 / denoising_strength: 0.30
+</code></pre>
+<p><strong>效果</strong>：鲸鳍耳✔ 呆毛✔ 鲸尾✔ 二次元脸✔ 写实皮肤✔ 精致女仆装✔ 手正常✔</p>
+<h2 id="lora">⚠️ 本轮踩的坑（写实底模 + LoRA 的通用规律）</h2>
+<ol>
+<li><strong>写实底模上 LoRA 权重总和必须 ≤1.2</strong>，超了直接崩（碎片化 / 纯黑 / 噪点）；</li>
+<li><strong>合并异质数据集训一个 LoRA 会失败</strong>——五类素材（脸特写/耳/手/全身/画风）视觉目标不同，模型学成「平均纹理」；</li>
+<li><strong>过拟合的判据</strong>：高权重崩、低权重变纯真人，可用区间极窄 → 换<strong>中间 epoch 权重</strong>（<code>-000002</code>）；</li>
+<li><strong><code>feiyu_earfin_v5</code> 单独挂时脸就是二次元的</strong>（素材自带），可当主力省一个 LoRA 位；</li>
+<li><strong><code>R-ESRGAN 4x+ Anime6B</code> 会磨平笔触</strong>，要手绘感就换 <code>R-ESRGAN 4x+</code> 并把 hires denoise 降到 0.28~0.30。</li>
+</ol>
+<h2 id="realvisxl-2026-10-18_1">⭐⭐⭐⭐ 大肥鱼 · RealVisXL 写实管线 · 最终定稿（2026-10-18）</h2>
+<p><strong>底模</strong>：<code>RealVisXL_V4.0.safetensors</code></p>
+<p><strong>LoRA 四分摊（总和 1.10，上限 1.2）</strong>：</p>
+<pre><code>&lt;lora:feiyu_earfin_v5:0.45&gt;        ← 耳/呆毛/二次元脸
+&lt;lora:feiyu_hand_v4:0.28&gt;          ← 手（**绝对不能省**）
+&lt;lora:feiyu_toon_v1-000002:0.22&gt;   ← 画风/笔触（用 epoch 2 中间权重）
+&lt;lora:feiyu_animeface_v1:0.15&gt;     ← 补脸比例
+</code></pre>
+<p><strong>⚠️ 血的教训：权重预算再紧，也不能先砍 <code>feiyu_hand_v4</code>。</strong><br />
+砍掉它 → 手指长短不一、糊成一团。<code>earfin_v5</code> 素材里手部太少，撑不住。</p>
+<p><strong>脸型控制（防长脸）</strong>：</p>
+<pre><code>正面：(round face:1.3), (short face:1.2), (proper facial proportions:1.25), (tiny chin:1.15)
+负面：(long face:1.35), (elongated face:1.3), (long chin:1.3)
+</code></pre>
+<p>RealVisXL 脸型本身偏长，<strong>必须显式压</strong>。</p>
+<p><strong>光照（防高光乱飞）</strong>：</p>
+<pre><code>正面：(cinematic lighting:1.2), (single main light source:1.25), (consistent light direction:1.3), (soft shadows:1.2), (subtle rim light:1.15)
+负面：(wrong lighting:1.3), (random highlights:1.35), (inconsistent lighting:1.3), (glowing skin:1.25)
+</code></pre>
+<p><strong>别把 cinematic / rim / subsurface 三个一起给高权重</strong>——光就没有主次了。</p>
+<p><strong>手部词（必须配 hand LoRA）</strong>：</p>
+<pre><code>正面：(detailed hands:1.4), (five fingers:1.45), (correct hand anatomy:1.4), (clear finger separation:1.4), (natural hand pose:1.3)
+负面：(fused fingers:1.45), (extra fingers:1.5), (long fingers:1.35), (merged fingers:1.4), (malformed hands:1.45)
+</code></pre>
+<p><strong>采样</strong>：DPM++ 2M SDE + Karras / 42 步 / CFG 6 / 896x1216 → Hires 1.5x / <code>R-ESRGAN 4x+</code>（非 Anime6B）/ 2nd 32 / denoise 0.30</p>
+<h2 id="2026-10-18">⭐⭐⭐⭐⭐ 两步法 · 最终定稿流程（2026-10-18 验证成功）</h2>
+<p><strong>问题</strong>：权重预算只有 1.05~1.15，四个 LoRA 抢不够 → 要么耳朵丢、要么手糊。<br />
+<strong>解法</strong>：<strong>不试图一次全对，拆成两步。</strong></p>
+<h3 id="_3">第一步：出图（保证角色特征）</h3>
+<pre><code>底模  RealVisXL_V4.0
+&lt;lora:feiyu_earfin_v5:0.55&gt;       ← 给足，耳朵呆毛脸都稳
+&lt;lora:feiyu_hand_v4:0.28&gt;
+&lt;lora:feiyu_toon_v1-000002:0.22&gt;
+&lt;lora:feiyu_animeface_v1:0.15&gt;
+总和 1.20（上限）
+
+DPM++ 2M SDE + Karras / 44 步 / CFG 6 / 896x1216
+Hires 1.5x / R-ESRGAN 4x+ / 2nd 34 / denoise 0.32
+</code></pre>
+<p><strong>这一步的手只要「姿势对、位置对」就够，不要求完美。</strong></p>
+<h3 id="sd_inpaint">第二步：<code>sd_inpaint</code> 局部重绘手</h3>
+<pre><code>maskBox        &quot;160,1040,270,270&quot;   （按实际手部位置框）
+denoisingStrength  0.6
+maskBlur           10              （接缝很干净，不用调）
+inpaintingFill     1               （保留原图底色）
+steps 34 / CFG 6.5
+
+正面：(detailed hands:1.5), (five fingers:1.5), (clear finger separation:1.5),
+      (correct hand anatomy:1.45), (holding a white coffee cup:1.4),
+      (holding a white saucer:1.35), (natural hand pose:1.3)
+负面：(extra fingers:1.5), (fused fingers:1.5), (malformed hands:1.5),
+      (extra hands:1.5), (six fingers:1.45), (blurry hands:1.4), (long fingers:1.35)
+</code></pre>
+<p><strong>为什么有效</strong>：<strong>inpaint 时手部区域不跟其他 LoRA 抢预算</strong>，权重能一路给到 1.5，<br />
+而角色特征（耳朵、呆毛、脸、服装）<strong>完全保持原状，一个像素都没动</strong>。</p>
+<p><strong>实测结果</strong>：五指清晰、长短正常、接缝不可见、无蒙版外误改。</p>
+<h3 id="sd_inpaint-2026-10-18"><code>sd_inpaint</code> 修手 · 参数规律（2026-10-18 八组对比实测）</h3>
+<p><strong>测试矩阵</strong>（同一张底图，只改 denoise / maskBox / maskBlur）：</p>
+<table>
+<thead>
+<tr>
+<th>denoise</th>
+<th>maskBox 大小</th>
+<th>maskBlur</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.60</td>
+<td>270x270（双手）</td>
+<td>10</td>
+<td>⚠️ 右手仍糊</td>
+</tr>
+<tr>
+<td>0.70</td>
+<td>150x160（仅右手）</td>
+<td>12</td>
+<td>⚠️ 略有改善</td>
+</tr>
+<tr>
+<td>0.70</td>
+<td>200x200</td>
+<td>14</td>
+<td>✓ 五指渐清</td>
+</tr>
+<tr>
+<td>0.80</td>
+<td>200x200</td>
+<td>16</td>
+<td>✓✓ 明显清晰</td>
+</tr>
+<tr>
+<td>0.85</td>
+<td>215x215</td>
+<td>18</td>
+<td>✓✓ 清楚</td>
+</tr>
+<tr>
+<td><strong>0.90</strong></td>
+<td><strong>215x215</strong></td>
+<td><strong>20</strong></td>
+<td>✅✅✅ <strong>最佳</strong></td>
+</tr>
+<tr>
+<td>0.85</td>
+<td><strong>250x250（大框）</strong></td>
+<td>18</td>
+<td>⚠️ 杯子开始被改</td>
+</tr>
+<tr>
+<td>0.85</td>
+<td><strong>320x300（双手大框）</strong></td>
+<td>18</td>
+<td>❌ <strong>杯子/碟子被重绘成虚影</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论 / 可复用规则</strong>：<br />
+1. <strong><code>denoisingStrength</code> 要 0.85~0.90</strong> 才够（0.6 改不动手指）；<br />
+2. <strong>maskBox 必须贴紧手部</strong>，<strong>框大了会把杯子、碟子一起重绘 → 物体变形</strong>；<br />
+3. <strong>maskBlur 18~20</strong> 接缝才看不到；<br />
+4. <strong>只手框、不双手框</strong>效果更稳；<br />
+5. 每次只修一处，<strong>修完检查相邻物体有没有被带坏</strong>。</p>
+<p><strong>最佳参数</strong>：</p>
+<pre><code>maskBox  &quot;285,1105,215,215&quot;
+denoisingStrength  0.90
+maskBlur           20
+inpaintingFill     1
+steps 42 / CFG 7.5
+</code></pre></div><p><a href="/files/d9b906d0a7229.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

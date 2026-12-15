@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04-光辉Anima-厚涂模块 · ComfyUI 工作流 · 深蓝档案</title>
+<meta name="description" content="深蓝档案工坊里的 ComfyUI 工作流：04-光辉Anima-厚涂模块，10 节点，涉及模型 anima-aesthetic-v1.1.safetensors、qwen_3_06b_base.safetensors、qwen_image_vae.safetensors、feiyu_anima_style_v1.safetensors。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/flow/f9b7dd4cb0d60/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="04-光辉Anima-厚涂模块 · ComfyUI 工作流 · 深蓝档案">
+<meta property="og:description" content="深蓝档案工坊里的 ComfyUI 工作流：04-光辉Anima-厚涂模块，10 节点，涉及模型 anima-aesthetic-v1.1.safetensors、qwen_3_06b_base.safetensors、qwen_image_vae.safetensors、feiyu_anima_style_v1.safetensors。">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/flow/f9b7dd4cb0d60/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "04-光辉Anima-厚涂模块", "url": "https://wsy304450907-boop.github.io/flow/f9b7dd4cb0d60/", "encodingFormat": "application/json", "creator": {"@id": "https://wsy304450907-boop.github.io/#person"}, "isPartOf": "https://wsy304450907-boop.github.io/studio/"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/studio/">← 工坊</a></p><h1>04-光辉Anima-厚涂模块</h1><p class="ssr-lead">ComfyUI 工作流 · 04-光辉Anima-厚涂模块.json · 10 节点 · 模型文件 4 个 · 落盘 2026.10.17</p><p>节点类型：UNETLoader、CLIPLoader、VAELoader、CLIPTextEncode、EmptySD3LatentImage、KSampler、VAEDecode、SaveImage、LoraLoaderModelOnly</p><p>模型：anima-aesthetic-v1.1.safetensors、qwen_3_06b_base.safetensors、qwen_image_vae.safetensors、feiyu_anima_style_v1.safetensors</p><h2>节点</h2><ul><li>#1 <b>UNETLoader</b></li><li>#2 <b>CLIPLoader</b></li><li>#3 <b>VAELoader</b></li><li>#4 <b>CLIPTextEncode</b></li><li>#5 <b>CLIPTextEncode</b></li><li>#6 <b>EmptySD3LatentImage</b></li><li>#7 <b>KSampler</b></li><li>#8 <b>VAEDecode</b></li><li>#9 <b>SaveImage</b></li><li>#10 <b>LoraLoaderModelOnly</b></li></ul><p class="ssr-note"><a href="/files/f9b7dd4cb0d60.json">下载工作流 JSON</a></p><pre>{
+ &quot;last_node_id&quot;: 10,
+ &quot;last_link_id&quot;: 10,
+ &quot;nodes&quot;: [
+  {
+   &quot;id&quot;: 1,
+   &quot;type&quot;: &quot;UNETLoader&quot;,
+   &quot;pos&quot;: [
+    60,
+    120
+   ],
+   &quot;size&quot;: [
+    340,
+    82
+   ],
+   &quot;flags&quot;: {},
+   &quot;order&quot;: 0,
+   &quot;mode&quot;: 0,
+   &quot;inputs&quot;: [],
+   &quot;outputs&quot;: [
+    {
+     &quot;name&quot;: &quot;MODEL&quot;,
+     &quot;type&quot;: &quot;MODEL&quot;,
+     &quot;links&quot;: [],
+     &quot;slot_index&quot;: 0
+    }
+   ],
+   &quot;properties&quot;: {
+    &quot;Node name for S&amp;R&quot;: &quot;UNETLoader&quot;
+   },
+   &quot;widgets_values&quot;: [
+    &quot;anima-aesthetic-v1.1.safetensors&quot;,
+    &quot;default&quot;
+   ]
+  },
+  {
+   &quot;id&quot;: 2,
+   &quot;type&quot;: &quot;CLIPLoader&quot;,
+   &quot;pos&quot;: [
+    60,
+    240
+   ],
+   &quot;size&quot;: [
+    340,
+    106
+   ],
+   &quot;flags&quot;: {},
+   &quot;order&quot;: 1,
+   &quot;mode&quot;: 0,
+   &quot;inputs&quot;: [],
+   &quot;outputs&quot;: [
+    {
+     &quot;name&quot;: &quot;CLIP&quot;,
+     &quot;type&quot;: &quot;CLIP&quot;,
+     &quot;links&quot;: [],
+     &quot;slot_index&quot;: 0
+    }
+   ],
+   &quot;properties&quot;: {
+    &quot;Node name for S&amp;R&quot;: &quot;CLIPLoader&quot;
+   },
+   &quot;widgets_values&quot;: [
+    &quot;qwen_3_06b_base.safetensors&quot;,
+    &quot;qwen_image&quot;
+   ]
+  },
+  {
+   &quot;id&quot;: 3,
+   &quot;type&quot;: &quot;VAELoader&quot;,
+   &quot;pos&quot;: [
+    60,
+    380
+   ],
+   &quot;size&quot;: [
+    340,
+    58
+   ],
+   &quot;flags&quot;: {},
+   &quot;order&quot;: 2,
+   &quot;mode&quot;: 0,
+   &quot;inputs&quot;: [],
+   &quot;outputs&quot;: [
+    {
+     &quot;name&quot;: &quot;VAE&quot;,
+     &quot;type&quot;: &quot;VAE&quot;,
+     &quot;links&quot;: [],
+     &quot;slot_index&quot;: 0
+    }
+   ],
+   &quot;properties&quot;: {
+    &quot;Node name for S&amp;R&quot;: &quot;VAELoader&quot;
+   },
+   &quot;widgets_values&quot;: [
+    &quot;qwen_image_vae.safetensors&quot;
+   ]
+  },
+  {
+   &quot;id&quot;: 4,
+   &quot;type&quot;: &quot;CLIPTextEncode&quot;,
+   &quot;pos&quot;: [
+    440,
+    100
+   ],
+   &quot;size&quot;: [
+    540,
+    200
+   ],
+   &quot;flags&quot;: {},
+   &quot;order&quot;: 3,
+   &quot;mode&quot;: 0,
+   &quot;inputs&quot;: [
+    {
+     &quot;name&quot;: &quot;clip&quot;,
+     &quot;type&quot;: &quot;CLIP&quot;,
+     &quot;link&quot;: 1
+    }
+   ],
+   &quot;outputs&quot;: [
+    {
+     &quot;name&quot;: &quot;CONDITIONING&quot;,
+     &quot;type&quot;: &quot;CONDITIONING&quot;,
+     &quot;links&quot;: [],
+     &quot;slot_index&quot;: 0
+    }
+   ],
+   &quot;properties&quot;: {
+    &quot;Node name for S&amp;R&quot;: &quot;CLIPTextEncode&quot;
+   },
+   &quot;widgets_values&quot;: [
+    &quot;masterpiece, best quality, 1girl, solo, blue hair, very long hair, blue eyes, (whale fin ear:1.2), (whale tail:1.1), navy maid dress, white frilled apron, single ahoge, upper body, simple background, painterly, thick paint, visible brush strokes, textured brushwork&quot;
+   ]
+  },
+  {
+   &quot;id&quot;: 5,
+   &quot;type&quot;: &quot;CLIPTextEncode&quot;,
+   &quot;pos&quot;: [
+    440,
+    340
+   ],
+   &quot;size&quot;: [
+    540,
+    140
+   ],
+   &quot;flags&quot;: {},
+   &quot;order&quot;: 4,
+   &quot;mode&quot;: 0,
+   &quot;inputs&quot;: [
+    {
+     &quot;name&quot;: &quot;clip&quot;,
+     &quot;type&quot;: &quot;CLIP&quot;,
+     &quot;link&quot;: 2
+    }
+   ],
+   &quot;outputs&quot;: [
+    {
+     &quot;name&quot;: &quot;CONDITIONING&quot;,
+     &quot;type&quot;: &quot;CONDITIONING&quot;,
+     &quot;links&quot;: [],
+     &quot;slot_index&quot;: 0
+    }
+   ],
+   &quot;properties&quot;: {
+    &quot;Node name for S&amp;R&quot;: &quot;CLIPTextEncode&quot;
+   },
+   &quot;widgets_values&quot;: [
+    &quot;worst quality, low quality, blurry, deformed hands, extra fingers, fused fingers, ugly, 3d render, cat ears, smooth shading, airbrushed, flat coloring, plastic texture, nudity, nipples, exposed genitalia, see-through clothing, extremely revealing, underwear&quot;
+   ]
+  },
+  {
+   &quot;id&quot;: 6,
+   &quot;type&quot;: &quot;EmptySD3LatentImage&quot;,
+   &quot;pos&quot;: [
+    440,
+    520
+   ],
+   &quot;size&quot;: [
+    300,
+    106
+   ],
+   &quot;flags&quot;: {},
+   &quot;order&quot;: 5,
+   &quot;mode&quot;: 0,
+   &quot;inputs&quot;: [],
+   &quot;outputs&quot;: [
+    {
+     &quot;name&quot;: &quot;LATENT&quot;,
+     &quot;type&quot;: &quot;LATENT&quot;,
+     &quot;links&quot;: [],
+     &quot;slot_index&quot;: 0
+    }
+   ],
+   &quot;properties&quot;: {
+    &quot;Node name for S&amp;R&quot;: &quot;EmptySD3LatentImage&quot;
+   },
+   &quot;widgets_values&quot;: [
+    1024,
+    1365,
+    1
+   ]
+  },
+  {
+   &quot;id&quot;: 7,
+   &quot;type&quot;: &quot;KSampler&quot;,
+   &quot;pos&quot;: [
+    1020,
+    100
+   ],
+   &quot;size&quot;: [
+    300,
+    262
+   ],
+   &quot;flags&quot;: {},
+   &quot;order&quot;: 6,
+   &quot;mode&quot;: 0,
+   &quot;inputs&quot;: [
+    {
+     &quot;name&quot;: &quot;model&quot;,
+     &quot;type&quot;: &quot;MODEL&quot;,
+     &quot;link&quot;: 4
+    },
+    {
+     &quot;name&quot;: &quot;positive&quot;,
+     &quot;type&quot;: &quot;CONDITIONING&quot;,
+     &quot;link&quot;: 5
+    },
+    {
+     &quot;name&quot;: &quot;negative&quot;,
+     &quot;type&quot;: &quot;CONDITIONING&quot;,
+     &quot;link&quot;: 6
+    },
+    {
+     &quot;name&quot;: &quot;latent_image&quot;,
+     &quot;type&quot;: &quot;LATENT&quot;,
+     &quot;link&quot;: 7
+    }
+   ],
+   &quot;outputs&quot;: [
+    {
+     &quot;name&quot;: &quot;LATENT&quot;,
+     &quot;type&quot;: &quot;LATENT&quot;,
+     &quot;links&quot;: [],
+     &quot;slot_index&quot;: 0
+    }
+   ],
+   &quot;properties&quot;: {
+    &quot;Node name for S&amp;R&quot;: &quot;KSampler&quot;
+   },
+   &quot;widgets_values&quot;: [
+    42001,
+    &quot;randomize&quot;,
+    28,
+    4.5,
+    &quot;euler&quot;,
+    &quot;simple&quot;,
+    1
+   ]
+  },
+  {
+   &quot;id&quot;: 8,
+   &quot;type&quot;: &quot;VAEDecode&quot;,
+   &quot;pos&quot;: [
+    1360,
+    100
+   ],
+   &quot;size&quot;: [
+    210,
+    46
+   ],
+   &quot;flags&quot;: {},
+   &quot;order&quot;: 7,
+   &quot;mode&quot;: 0,
+   &quot;inputs&quot;: [
+    {
+     &quot;name&quot;: &quot;samples&quot;,
+     &quot;type&quot;: &quot;LATENT&quot;,
+     &quot;link&quot;: 8
+    },
+    {
+     &quot;name&quot;: &quot;vae&quot;,
+     &quot;type&quot;: &quot;VAE&quot;,
+     &quot;link&quot;: 9
+    }
+   ],
+   &quot;outputs&quot;: [
+    {
+     &quot;name&quot;: &quot;IMAGE&quot;,
+     &quot;type&quot;: &quot;IMAGE&quot;,
+     &quot;links&quot;: [],
+     &quot;slot_index&quot;: 0
+    }
+   ],
+   &quot;properties&quot;: {
+    &quot;Node name for S&amp;R&quot;: &quot;VAEDecode&quot;
+   }
+  },
+  {
+   &quot;id&quot;: 9,
+   &quot;type&quot;: &quot;SaveImage&quot;,
+   &quot;pos&quot;: [
+    1360,
+    200
+   ],
+   &quot;size&quot;: [
+    400,
+    400
+   ],
+   &quot;flags&quot;: {},
+   &quot;order&quot;: 8,
+   &quot;mode&quot;: 0,
+   &quot;inputs&quot;: [
+    {
+     &quot;name&quot;: &quot;images&quot;,
+     &quot;type&quot;: &quot;IMAGE&quot;,
+     &quot;link&quot;: 10
+    }
+   ],
+   &quot;outputs&quot;: [],
+   &quot;properties&quot;: {
+    &quot;Node name for S&amp;R&quot;: &quot;SaveImage&quot;
+   },
+   &quot;widgets_values&quot;: [
+    &quot;anima_painterly&quot;
+   ]
+  },
+  {
+   &quot;id&quot;: 10,
+   &quot;type&quot;: &quot;LoraLoaderModelOnly&quot;,
+   &quot;pos&quot;: [
+    440,
+    700
+   ],
+   &quot;size&quot;: [
+    360,
+    82
+   ],
+   &quot;flags&quot;: {},
+   &quot;order&quot;: 9,
+   &quot;mode&quot;: 0,
+   &quot;inputs&quot;: [
+    {
+     &quot;name&quot;: &quot;model&quot;,
+     &quot;type&quot;: &quot;MODEL&quot;,
+     &quot;link&quot;: 3
+    }
+   ],
+   &quot;outputs&quot;: [
+    {
+     &quot;name&quot;: &quot;MODEL&quot;,
+     &quot;type&quot;: &quot;MODEL&quot;,
+     &quot;links&quot;: [],
+     &quot;slot_index&quot;: 0
+    }
+   ],
+   &quot;properties&quot;: {
+    &quot;Node name for S&amp;R&quot;: &quot;LoraLoaderModelOnly&quot;
+   },
+   &quot;widgets_values&quot;: [
+    &quot;feiyu_anima_style_v1.safetensors&quot;,
+    0.75
+   ]
+  }
+ ],
+ &quot;links&quot;: [
+  [
+   1,
+   2,
+   0,
+   4,
+   0,
+   &quot;CLIP&quot;
+  ],
+  [
+   2,
+   2,
+   0,
+   5,
+   0,
+   &quot;CLIP&quot;
+  ],
+  [
+   3,
+   1,
+   0,
+   10,
+   0,
+   &quot;MODEL&quot;
+  ],
+  [
+   4,
+   10,
+   0,
+   7,
+   0,
+   &quot;MODEL&quot;
+  ],
+  [
+   5,
+   4,
+   0,
+   7,
+   1,
+   &quot;CONDITIONING&quot;
+  ],
+  [
+   6,
+   5,
+   0,
+   7,
+   2,
+   &quot;CONDITIONING&quot;
+  ],
+  [
+   7,
+   6,
+   0,
+   7,
+   3,
+   &quot;LATENT&quot;
+  ],
+  [
+   8,
+   7,
+   0,
+   8,
+   0,
+   &quot;LATENT&quot;
+  ],
+  [
+   9,
+   3,
+   0,
+   8,
+   1,
+   &quot;VAE&quot;
+  ],
+  [
+   10,
+   8,
+   0,
+   9,
+   0,
+   &quot;IMAGE&quot;</pre></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

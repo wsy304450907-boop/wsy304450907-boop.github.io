@@ -1,0 +1,50 @@
+[general]
+enable_bucket = true
+bucket_no_upscale = true
+caption_extension = ".txt"
+
+[model]
+pretrained_model_name_or_path = "E:/ComfyUI-app/models/diffusion_models/anima-aesthetic-v1.1.safetensors"
+qwen3 = "E:/ComfyUI-app/models/text_encoders/qwen_3_06b_base.safetensors"
+vae = "E:/ComfyUI-app/models/vae/qwen_image_vae.safetensors"
+qwen3_max_token_length = 512
+
+[output]
+output_dir = "E:/lora-out"
+output_name = "feiyu_anima_body_v1"
+save_every_n_epochs = 4
+save_model_as = "safetensors"
+save_precision = "bf16"
+
+[dataset]
+train_data_dir = "E:/lora-train/bodylora"
+resolution = "1024,1024"
+min_bucket_reso = 640
+max_bucket_reso = 1536
+bucket_reso_steps = 64
+train_batch_size = 1
+
+[network]
+network_module = "networks.lora_anima"
+network_dim = 24
+network_alpha = 12
+network_train_unet_only = false
+
+[optimizer]
+optimizer_type = "AdamW8bit"
+learning_rate = 0.00005
+unet_lr = 0.00005
+text_encoder_lr = 0
+lr_scheduler = "cosine_with_restarts"
+lr_scheduler_num_cycles = 2
+lr_warmup_ratio = 0.05
+max_grad_norm = 1.0
+
+[training]
+max_train_epochs = 8
+mixed_precision = "bf16"
+gradient_checkpointing = true
+seed = 42
+noise_offset = 0.03
+sdpa = true
+max_data_loader_n_workers = 2

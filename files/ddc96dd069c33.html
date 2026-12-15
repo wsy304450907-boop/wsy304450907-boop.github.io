@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《太阳辐射传输方程的解（4-1 Solution of solar RTE）》精读笔记</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1c2430;
+  --ink-soft: #4a5568;
+  --line: #dde3ec;
+  --accent: #1e5b96;
+  --accent-soft: #eaf1f9;
+  --paper: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f4f6fa;
+  color: var(--ink);
+  font-family: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif;
+  font-size: 16.5px;
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { display: flex; gap: 28px; max-width: 1180px; margin: 0 auto; padding: 28px 20px 80px; align-items: flex-start; }
+nav.toc {
+  position: sticky; top: 24px; flex: 0 0 232px; max-height: calc(100vh - 48px); overflow: auto;
+  font-size: 13.5px; line-height: 1.7; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 10px; padding: 14px 12px;
+}
+nav.toc::before { content: "目录"; display: block; font-weight: 700; color: var(--accent); margin-bottom: 8px; letter-spacing: .08em; font-size: 13px; }
+nav.toc ul { list-style: none; margin: 0; padding-left: 0; }
+nav.toc ul ul { padding-left: 12px; }
+nav.toc li { margin: 3px 0; }
+nav.toc a { color: var(--ink-soft); text-decoration: none; display: block; padding: 2px 6px; border-radius: 5px; }
+nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+main {
+  flex: 1 1 auto; min-width: 0; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 12px; padding: 40px 52px 56px; box-shadow: 0 10px 30px rgba(20,40,70,.05);
+}
+header.doc { border-bottom: 2px solid var(--accent-soft); padding-bottom: 16px; margin-bottom: 28px; }
+header.doc h1 { font-size: 26px; line-height: 1.5; margin: 0 0 10px; font-family: "Source Han Sans SC", "Microsoft YaHei", sans-serif; color: #14283f; }
+.metabar { font-size: 13px; color: #7a8798; }
+.metabar span.sep { margin: 0 8px; color: #c6cfdb; }
+.tag { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 6px; }
+h2 {
+  font-family: "Source Han Sans SC", "Microsoft YaHei", sans-serif; font-size: 21px; color: var(--accent);
+  margin: 38px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+}
+h3 { font-family: "Source Han Sans SC", "Microsoft YaHei", sans-serif; font-size: 17.5px; color: #23405e; margin: 28px 0 10px; }
+h4 { font-size: 16px; color: #34506e; margin: 22px 0 8px; }
+p { margin: 12px 0; }
+mjx-container { white-space: nowrap; }
+strong { color: #12304d; }
+blockquote {
+  margin: 18px 0; padding: 12px 18px; background: #f7fafd; border-left: 3px solid var(--accent);
+  color: #34495e; border-radius: 0 8px 8px 0;
+}
+blockquote p { margin: 6px 0; }
+table {
+  border-collapse: collapse; width: 100%; margin: 18px 0; font-size: 14.5px;
+  font-family: "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+}
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: #23405e; font-weight: 600; }
+tbody tr:nth-child(even) { background: #fafcfe; }
+ul, ol { padding-left: 1.6em; }
+li { margin: 5px 0; }
+hr { border: none; border-top: 1px dashed var(--line); margin: 34px 0; }
+.mathblock { margin: 16px 0; overflow-x: auto; overflow-y: hidden; }
+code { background: #f1f4f8; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; font-family: Consolas, "Cascadia Mono", monospace; }
+a { color: var(--accent); }
+footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: #8b97a6; }
+@media (max-width: 900px) {
+  .wrap { flex-direction: column; padding: 14px 10px 60px; }
+  nav.toc { position: static; width: 100%; flex: none; max-height: none; }
+  main { padding: 24px 18px 36px; border-radius: 10px; }
+  body { font-size: 16px; }
+}
+@media print {
+  body { background: #fff; font-size: 10.5pt; line-height: 1.75; }
+  .wrap { display: block; max-width: none; padding: 0; }
+  nav.toc { position: static; width: auto; max-height: none; margin: 0 0 12px 0; page-break-after: always; border: 1px solid #ccc; font-size: 8.5pt; line-height: 1.45; padding: 8px 10px; }
+  nav.toc li { margin: 1px 0; }
+  nav.toc ul ul { padding-left: 18px; }
+  main { border: none; box-shadow: none; padding: 0; }
+  h2 { page-break-after: avoid; font-size: 15pt; margin: 18pt 0 8pt; }
+  h3 { page-break-after: avoid; font-size: 12.5pt; margin: 14pt 0 6pt; }
+  h4 { page-break-after: avoid; }
+  table, .mathblock { page-break-inside: avoid; }
+  blockquote { page-break-inside: avoid; }
+  a { color: #1e5b96; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc"><div class="toc">
+<ul>
+<li><a href="#0">0. 读前须知</a><ul>
+<li><a href="#01">0.1 这一讲在整门课里的位置</a></li>
+<li><a href="#02">0.2 符号表（同一字母在两处含义不同，本表按首次出现顺序列）</a></li>
+<li><a href="#03">0.3 全讲的逻辑链</a></li>
+</ul>
+</li>
+<li><a href="#1-rte">1. 辐射传输方程（RTE）怎么来的</a><ul>
+<li><a href="#11">1.1 消光：一束光穿过薄层会变暗</a></li>
+<li><a href="#12">1.2 源函数：一束光穿过薄层也可能变亮</a></li>
+<li><a href="#13-rte">1.3 合并：无坐标系的一般 RTE</a></li>
+<li><a href="#14">1.4 记住三句话</a></li>
+</ul>
+</li>
+<li><a href="#2-beerbouguerlambert">2. Beer–Bouguer–Lambert 定律：不算源函数的解</a><ul>
+<li><a href="#21">2.1 假设与方程</a></li>
+<li><a href="#22">2.2 解出来</a></li>
+<li><a href="#23-math181">2.3 均匀介质的特例：路径长度 </a></li>
+<li><a href="#24-page-8">2.4 同一个定律的四种写法（Page 8）</a></li>
+<li><a href="#25">2.5 这一节的考试价值</a></li>
+</ul>
+</li>
+<li><a href="#3-rte">3. 平面平行大气与标量 RTE</a><ul>
+<li><a href="#31-page-9">3.1 平面平行假设（Page 9）</a></li>
+<li><a href="#32-rte-page-10">3.2 标量 RTE 的三项（Page 10）</a></li>
+<li><a href="#33-page-11">3.3 无方位依赖的情形（Page 11）</a></li>
+<li><a href="#34-rte">3.4 本讲用到的三个"简化版 RTE"</a></li>
+</ul>
+</li>
+<li><a href="#4">4. 单次散射近似：卫星能"看见"气溶胶的物理基础</a><ul>
+<li><a href="#41-page-12">4.1 什么时候能用单次散射近似（Page 12）</a></li>
+<li><a href="#42-page-12">4.2 源函数只剩下一次散射项（Page 12）</a></li>
+<li><a href="#43-rtepage-12">4.3 简化后的 RTE（Page 12）</a></li>
+<li><a href="#44-page-14">4.4 上行（反射）强度的通解（Page 14）</a></li>
+<li><a href="#45-page-14">4.5 下行（透射）强度的通解（Page 14）</a></li>
+<li><a href="#46-page-15">4.6 边界条件（Page 15）</a></li>
+<li><a href="#47-page-16">4.7 大气顶的上行漫射强度（Page 16）</a></li>
+<li><a href="#48-page-1617">4.8 为什么它是卫星反演的"地基"（Page 16–17）</a></li>
+<li><a href="#49-page-18">4.9 大气底部的透射漫射强度（Page 18）</a></li>
+</ul>
+</li>
+<li><a href="#5-rte">5. 含多次散射的 RTE：三种解法</a><ul>
+<li><a href="#51-page-20">5.1 为什么必须上数值方法（Page 20）</a></li>
+<li><a href="#52-shm">5.2 球谐展开法（SHM）</a></li>
+<li><a href="#53-dom">5.3 离散纵标法（DOM）</a></li>
+<li><a href="#54-adding-method">5.4 叠加大法（Adding Method）</a></li>
+</ul>
+</li>
+<li><a href="#6-disort">6. DISORT：把上面的方法做成工业软件</a><ul>
+<li><a href="#61-disort-page-34">6.1 DISORT 小组（Page 34）</a></li>
+<li><a href="#62-page-35">6.2 流程图怎么读（Page 35）</a></li>
+</ul>
+</li>
+<li><a href="#7">7. 关键公式速查表</a><ul>
+<li><a href="#71-rte">7.1 从消光到 RTE</a></li>
+<li><a href="#72-beerbouguerlambert">7.2 Beer–Bouguer–Lambert</a></li>
+<li><a href="#73-rte">7.3 平面平行标量 RTE</a></li>
+<li><a href="#74">7.4 单次散射近似</a></li>
+<li><a href="#75-shm-eddington">7.5 SHM / Eddington</a></li>
+<li><a href="#76-dom">7.6 DOM / 二流</a></li>
+</ul>
+</li>
+<li><a href="#8">8. 常见错误与易混符号</a><ul>
+<li><a href="#81">8.1 符号类</a></li>
+<li><a href="#82">8.2 推导类</a></li>
+<li><a href="#83">8.3 概念类</a></li>
+</ul>
+</li>
+<li><a href="#9">9. 复习与作业对接</a><ul>
+<li><a href="#91">9.1 必须能独立写出（闭卷标准）</a></li>
+<li><a href="#92">9.2 三个"手算"练习</a></li>
+<li><a href="#93">9.3 与下一讲的衔接</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+<main>
+<header class="doc">
+<h1>《太阳辐射传输方程的解（4-1 Solution of solar RTE）》精读笔记</h1>
+<div class="metabar">吴琨（Kun Wu，南京信息工程大学大气科学学院）<span class="sep">|</span>整理于 2026-11-25<span class="sep">|</span>4-1-Solution of solar RTE.pdf</div>
+<div style="margin-top:8px"><span class="tag">精读</span><span class="tag">大气物理</span><span class="tag">辐射传输</span><span class="tag">散射</span><span class="tag">卫星遥感</span></div>
+</header>
+<blockquote>
+<p>一句话：上一讲（3-1）把散射拆成了 \(\omega\)、\(P\)、\(g\)、\(\tau\) 几个参数，这一讲把这些参数塞进辐射传输方程（radiative transfer equation, RTE）并<strong>解出来</strong>——先给不算散射的 Beer 定律、再给只算一次散射的解析解（卫星反演气溶胶光学厚度的地基），最后给算多次散射的三种数值方法（SHM / DOM / Adding）和它们的工业实现 DISORT。</p>
+</blockquote>
+<hr />
+<h2 id="0">0. 读前须知</h2>
+<h3 id="01">0.1 这一讲在整门课里的位置</h3>
+<table>
+<thead>
+<tr>
+<th>讲次</th>
+<th>干什么</th>
+<th>本讲用到的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3-1 散射基础</td>
+<td>用复折射率 \(m\) 与尺度参数 \(x\) 判散射机制，定义 \(\omega=\beta_s/\beta_e\)、相函数 \(P(\Theta)\)、不对称因子 \(g\)</td>
+<td>全部直接搬进源函数</td>
+</tr>
+<tr>
+<td>3-2/3-3（若讲过）</td>
+<td>散射的定量计算（米理论、几何光学）</td>
+<td>只用到 \(\beta_s,\beta_a\) 的数值</td>
+</tr>
+<tr>
+<td><strong>4-1（本讲）</strong></td>
+<td><strong>解 RTE</strong>：从光束消光一路解到整层反射率</td>
+<td>本文</td>
+</tr>
+<tr>
+<td>4-2（后续）</td>
+<td>热红外、地气系统</td>
+<td>本讲的 \(B[T]\) 项会展开</td>
+</tr>
+</tbody>
+</table>
+<p>一句话：<strong>上一讲回答"散射有多强、往哪散"，这一讲回答"光穿过这层大气后剩多少、卫星看到什么"。</strong></p>
+<h3 id="02">0.2 符号表（同一字母在两处含义不同，本表按首次出现顺序列）</h3>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>单位 / 取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(I_\lambda(s)\)</td>
+<td>单色辐射强度（radiance，radiant intensity），沿射线方向单位面积单位立体角的功率</td>
+<td>\(\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}\)；后面简写为 \(I\)</td>
+</tr>
+<tr>
+<td>\(k_\lambda\)</td>
+<td>质量消光截面（mass extinction cross section），也叫质量消光系数</td>
+<td>\(\mathrm{m^2\,kg^{-1}}\)</td>
+</tr>
+<tr>
+<td>\(\rho_\lambda\)</td>
+<td>吸收/散射物质的质量密度</td>
+<td>\(\mathrm{kg\,m^{-3}}\)</td>
+</tr>
+<tr>
+<td>\(s\)</td>
+<td>沿射线的路径长度</td>
+<td>\(\mathrm{m}\)</td>
+</tr>
+<tr>
+<td>\(j_\lambda\)</td>
+<td>源函数系数（source function coefficient），描述发射与多次散射带来的强度增加</td>
+<td>\(\mathrm{W\,m^{-3}\,sr^{-1}}\)</td>
+</tr>
+<tr>
+<td>\(J_\lambda\equiv j_\lambda/k_\lambda\)</td>
+<td>源函数（source function），与强度同量纲</td>
+<td>\(\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}\)</td>
+</tr>
+<tr>
+<td>\(\beta_\lambda\)</td>
+<td>体消光系数 \(\beta_\lambda=k_\lambda\rho_\lambda\)</td>
+<td>\(\mathrm{m^{-1}}\)</td>
+</tr>
+<tr>
+<td>\(\tau_\lambda(s_1,s_0)\)</td>
+<td>光学厚度（optical depth）</td>
+<td>无量纲，\(\tau=\int\beta_\lambda\,\mathrm{d}s\)</td>
+</tr>
+<tr>
+<td>\(\tau^{*}\)</td>
+<td>整层总光学厚度（total optical depth）</td>
+<td>无量纲，大气的"厚度尺"</td>
+</tr>
+<tr>
+<td>\(z\)</td>
+<td>垂直坐标（高度）</td>
+<td>\(\mathrm{m}\)</td>
+</tr>
+<tr>
+<td>\(\mu\)</td>
+<td>观测方向的天顶角余弦，\(\mu=\cos\theta\)</td>
+<td>\(0&lt;\mu\le1\) 表示向上，\(\mu&lt;0\) 表示向下</td>
+</tr>
+<tr>
+<td>\((\mu,\phi)\)</td>
+<td>观测方向（出射方向）</td>
+<td>\(\mu\in[-1,1]\)，\(\phi\in[0,2\pi]\)</td>
+</tr>
+<tr>
+<td>\((\mu_0,\phi_0)\)</td>
+<td>太阳直射方向；注意直射是<strong>下行</strong>，在天顶角的写法里对应 \(-\mu_0\)</td>
+<td>\(\mu_0=\cos\theta_0&gt;0\)</td>
+</tr>
+<tr>
+<td>\(F_\odot\)</td>
+<td>太阳入射的净通量（parallel beam flux），大气顶处</td>
+<td>\(\mathrm{W\,m^{-2}\,\mu m^{-1}}\)</td>
+</tr>
+<tr>
+<td>\(\omega\)</td>
+<td>单散射反照率（single-scattering albedo），\(\omega=\beta_s/\beta_e\)</td>
+<td>无量纲，\(0\le\omega\le1\)</td>
+</tr>
+<tr>
+<td>\(P(\mu,\phi;\mu',\phi')\)</td>
+<td>散射相函数（scattering phase function）</td>
+<td>无量纲，\(\frac{1}{2}\int_{-1}^{1}P\,\mathrm{d}\cos\Theta=1\)</td>
+</tr>
+<tr>
+<td>\(P(\mu,\mu')\)</td>
+<td>无方位依赖时的方位平均相函数</td>
+<td>无量纲，见 §3.5</td>
+</tr>
+<tr>
+<td>\(g\)</td>
+<td>不对称因子（asymmetry factor），\(g=\langle\cos\Theta\rangle\)</td>
+<td>\([-1,1]\)</td>
+</tr>
+<tr>
+<td>\(b\)</td>
+<td>后向散射比（backscatter fraction），\(b=(1-g)/2\)</td>
+<td>\([0,1]\)</td>
+</tr>
+<tr>
+<td>\(B[T(\tau)]\)</td>
+<td>普朗克函数（Planck function），温度为 \(T\) 处的黑体辐射</td>
+<td>\(\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}\)</td>
+</tr>
+<tr>
+<td>\(R\)</td>
+<td>双向反射率（bidirectional reflectance）</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>\(I^\uparrow,\,I^\downarrow\)</td>
+<td>上行 / 下行辐射强度（向上为 \(\mu&gt;0\)）</td>
+<td>同 \(I\)</td>
+</tr>
+<tr>
+<td>\(F^\uparrow,\,F^\downarrow\)</td>
+<td>上行 / 下行漫射通量密度（diffuse flux density）</td>
+<td>\(\mathrm{W\,m^{-2}\,\mu m^{-1}}\)</td>
+</tr>
+<tr>
+<td>\(M,N\)</td>
+<td>二流近似里的组合变量，\(M=I^\uparrow+I^\downarrow\)，\(N=I^\uparrow-I^\downarrow\)</td>
+<td>同 \(I\)</td>
+</tr>
+<tr>
+<td>\(K,H\)</td>
+<td>积分常数，由边界条件定</td>
+<td>由题目定</td>
+</tr>
+<tr>
+<td>\(u,v,a,k,\varepsilon,\gamma,\alpha,\beta,Z_1,Z_2\)</td>
+<td>SHM/DOM 解法的中间参量</td>
+<td>见 §5</td>
+</tr>
+<tr>
+<td>\(\varpi_\ell\)（讲义写作 \(\tilde{\omega}_\ell\)）</td>
+<td>相函数的 Legendre 展开系数</td>
+<td>无量纲，与 3-1 讲的 \(\varpi_\ell\) 同义</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>两个反复出现的符号陷阱</strong>（先记住，后面会再用）：
+1. <strong>\(s\) 在这里是路径长度</strong>，不是 3-1 讲里"特征根虚部"那个 \(s\)，也不是 ODE 课里的 Laplace 像变量——本讲没有 Laplace。
+2. <strong>\(\omega\) 与 \(\varpi_\ell\) 长得像但不是一回事</strong>：\(\omega\) 是单散射反照率（一个数），\(\varpi_\ell\)（讲义写成 \(\tilde{\omega}_\ell\)）是相函数展开系数的第 \(\ell\) 项（一串数）。</p>
+</blockquote>
+<h3 id="03">0.3 全讲的逻辑链</h3>
+<p>
+
+<div class="mathblock">\[\underbrace{\text{消光}}_{\S1.1}+\underbrace{\text{源函数}}_{\S1.2}
+\to\underbrace{\text{RTE 的一般形式}}_{\S1.3}
+\to\underbrace{\text{无源}\Rightarrow\text{Beer 定律}}_{\S2}
+\to\underbrace{\text{平面平行}}_{\S3}
+\to\underbrace{\text{只留一次散射}}_{\S4}
+\to\underbrace{\text{多次散射的三种解法}}_{\S5}
+\to\underbrace{\text{DISORT}}_{\S6}\]</div>
+
+</p>
+<hr />
+<h2 id="1-rte">1. 辐射传输方程（RTE）怎么来的</h2>
+<h3 id="11">1.1 消光：一束光穿过薄层会变暗</h3>
+<p><strong>它解决什么问题</strong>：给一段厚度 \(\mathrm{d}s\) 的介质，算穿过去的光强少了多少。</p>
+<p>Page 3 的推导只用一句话：<strong>强度的减少来自介质对它的吸收与散射</strong>。画一根铅笔光束通过厚度 \(\mathrm{d}s\) 的薄片，进入时 \(I_\lambda\)、出射时 \(I_\lambda+\mathrm{d}I_\lambda\)，则</p>
+<p>
+
+<div class="mathblock">\[\mathrm{d}I_\lambda=-k_\lambda\,\rho_\lambda\,I_\lambda\,\mathrm{d}s .\]</div>
+
+</p>
+<p>逐项读：\(k_\lambda\) 是"每千克物质挡掉多少"（质量消光截面），\(\rho_\lambda\) 是"每立方米有多少物质"，两者相乘 \(k_\lambda\rho_\lambda=\beta_\lambda\) 是"每米挡掉多少"（体消光系数）。负号表示<strong>越走越暗</strong>。</p>
+<p><strong>这一步的物理含义</strong>：消光是<strong>正比于强度</strong>的——光越强，被挡掉的绝对量越大，但<strong>被挡掉的比例</strong>只取决于介质（\(k_\lambda\rho_\lambda\mathrm{d}s\)）。这是后面能解出指数解的根本原因。</p>
+<h3 id="12">1.2 源函数：一束光穿过薄层也可能变亮</h3>
+<p><strong>它解决什么问题</strong>：真实大气里，介质自己会<strong>发射</strong>，别处散射来的光也会<strong>拐进</strong>这条光束。这两件事都让 \(I_\lambda\) 增加。</p>
+<p>Page 4 的处理是<strong>把两种"增亮"打包成一个系数</strong> \(j_\lambda\)：</p>
+<p>
+
+<div class="mathblock">\[\mathrm{d}I_\lambda=j_\lambda\,\rho_\lambda\,\mathrm{d}s .\]</div>
+
+</p>
+<p>讲义原文：<em>"We define the source function coefficient \(j_\lambda\) such that the increase in intensity due to emission and multiple scattering is given by..."</em></p>
+<p>注意这里 \(\mathrm{d}I_\lambda\) 是<strong>正的</strong>（增亮），而 §1.1 是负的（变暗）。两件事分开写、分开记账，最后合并。</p>
+<blockquote>
+<p><strong>为什么能这样打包？</strong> 因为在线性辐射传输里，发射与散射都是"往这个方向加能量"，加法的形式一样；真正区分它们的是 \(j_\lambda\) 内部怎么算（散射项要积分别的方向，见 §3.2）。这一手叫"<strong>先记账、后算账</strong>"。</p>
+</blockquote>
+<h3 id="13-rte">1.3 合并：无坐标系的一般 RTE</h3>
+<p>把 §1.1 与 §1.2 直接相加（Page 5 的 "combining"）：</p>
+<p>
+
+<div class="mathblock">\[\mathrm{d}I_\lambda=-k_\lambda\rho_\lambda I_\lambda\,\mathrm{d}s+j_\lambda\rho_\lambda\,\mathrm{d}s .\]</div>
+
+</p>
+<p>再定义<strong>源函数</strong>（source function）</p>
+<p>
+
+<div class="mathblock">\[J_\lambda\equiv\frac{j_\lambda}{k_\lambda},\]</div>
+
+</p>
+<p>即"每单位消光物质贡献的增亮"。两边同除以 \(k_\lambda\rho_\lambda\,\mathrm{d}s\)：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;\frac{\mathrm{d}I_\lambda}{k_\lambda\rho_\lambda\,\mathrm{d}s}=-I_\lambda+J_\lambda\;}\]</div>
+
+</p>
+<p>讲义在这页写的旁注是"<strong>General radiative transfer equation without any coordinate system imposed</strong>"——这就是<strong>还没选坐标系</strong>的最原始形式。它的好处是只管沿一条射线的物理，不管你怎么摆坐标；坏处是求解时还得选坐标系（§3 选平面平行）。</p>
+<p><strong>量纲检查</strong>：左边 \(\mathrm{d}I/(k\rho\,\mathrm{d}s)\) 的分母是"无量纲"（\(k\rho\,\mathrm{d}s\) 确实是光学厚度的微分），所以左边与 \(I\) 同量纲，右边 \(-I+J\) 同量纲 ✓。</p>
+<h3 id="14">1.4 记住三句话</h3>
+<ol>
+<li><strong>消光正比于强度</strong>，所以出路是<strong>指数函数</strong>；</li>
+<li><strong>增亮打包进源函数</strong> \(j_\lambda\)，再除以 \(k_\lambda\) 变成"每单位消光贡献多少"的 \(J_\lambda\)；</li>
+<li><strong>RTE 永远是这个形状</strong>：左边是"沿路径的变化率"，右边是"\(I\) 减去源"——后面所有近似（Beer、单次散射、多次散射）都只是<strong>改右边那个 \(J\) 的内容</strong>。</li>
+</ol>
+<hr />
+<h2 id="2-beerbouguerlambert">2. Beer–Bouguer–Lambert 定律：不算源函数的解</h2>
+<h3 id="21">2.1 假设与方程</h3>
+<p><strong>它解决什么问题</strong>：太阳直射光穿过整层大气还剩多少。<strong>适用条件</strong>：忽略源函数（\(J_\lambda=0\)），即不看散射与热发射往回补的光。</p>
+<p>Page 6 直接令 \(J_\lambda=0\)：</p>
+<p>
+
+<div class="mathblock">\[\frac{\mathrm{d}I_\lambda}{k_\lambda\rho\,\mathrm{d}s}=-I_\lambda .\]</div>
+
+</p>
+<blockquote>
+<p>注意这里密度写成 \(\rho\)（没下标），讲义从这一页起把"质量密度"省掉下标；下文统一用 \(\rho\) 表示沿路径的消光物质密度密度。</p>
+</blockquote>
+<h3 id="22">2.2 解出来</h3>
+<p>
+
+<div class="mathblock">\[\frac{\mathrm{d}I_\lambda}{I_\lambda}=-k_\lambda\rho\,\mathrm{d}s
+\;\;\Longrightarrow\;\;
+\ln\frac{I_\lambda(s_1)}{I_\lambda(0)}=-\int_{0}^{s_1}k_\lambda\rho\,\mathrm{d}s\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;I_\lambda(s_1)=I_\lambda(0)\exp\left(-\int_{0}^{s_1}k_\lambda\rho\,\mathrm{d}s\right)\;}\]</div>
+
+</p>
+<p>（Page 6 原文就是这个式子。）左边 \(I_\lambda(0)\) 是入射强度，右边乘一个<strong>小于 1 的衰减因子</strong>。</p>
+<h3 id="23-math181">2.3 均匀介质的特例：路径长度 \(u\)</h3>
+<p>Page 7 加了一个假设：<strong>介质均匀</strong>，\(k_\lambda\) 与 \(s\) 无关。于是把"密度对路径的积分"单独定义成<strong>路径长度</strong>（path length）</p>
+<p>
+
+<div class="mathblock">\[u=\int_{0}^{s_1}\rho\,\mathrm{d}s ,\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;I_\lambda(s_1)=I_\lambda(0)\exp\left(-k_\lambda u\right)\;}\]</div>
+
+</p>
+<p>这就是标准写法。\(u\) 的单位是 \(\mathrm{kg\,m^{-2}}\)（密度乘长度），所以 \(k_\lambda u\) 无量纲 ✓。</p>
+<blockquote>
+<p><strong>\(u\) 和 \(\tau\) 的区别</strong>：\(u\) 是"物质有多少"（质量路径），\(\tau\) 是"光衰减多少"（光学厚度）。\(\tau=k_\lambda u\)——同一个东西的两种说法。做题目时看清给的是哪一种。</p>
+</blockquote>
+<h3 id="24-page-8">2.4 同一个定律的四种写法（Page 8）</h3>
+<p>Page 8 把同一个式子写成四行，这四行在后续章节会交替出现：</p>
+<p>
+
+<div class="mathblock">\[\begin{aligned}
+I_\lambda(s_1)&amp;=I_\lambda(0)\exp\left(-\int_{0}^{s_1}k_\lambda\rho\,\mathrm{d}s\right) &amp;&amp;\text{（最原始，按密度积分）}\\[2pt]
+&amp;=I_\lambda(0)\exp\left(-\int_{0}^{s_1}\beta_\lambda\,\mathrm{d}s\right) &amp;&amp;\text{（用体消光系数 }\beta_\lambda=k_\lambda\rho\text{）}\\[2pt]
+&amp;=I_\lambda(0)\exp\left(-\tau_\lambda(s_1,0)\right) &amp;&amp;\text{（用光学厚度，}\tau=\int\beta_\lambda\mathrm{d}s\text{）}\\[2pt]
+&amp;=I_\lambda(0)\exp\left(-k_\lambda u\right) &amp;&amp;\text{（均匀介质，用质量路径 }u\text{）}
+\end{aligned}\]</div>
+
+</p>
+<p>四种写法<strong>完全等价</strong>，选哪个只看题目给了什么量：给密度剖面用第一种，给体消光用第二种，给光学厚度用第三种，给均匀层用第四种。</p>
+<p><strong>讲义原句</strong>（Page 7 末）：<em>"Beer–Bouguer–Lambert law states that the decrease in the radiant intensity traversing a homogeneous extinction medium is in accord with the simple exponential function."</em></p>
+<h3 id="25">2.5 这一节的考试价值</h3>
+<ul>
+<li>大气顶的太阳直射光到高度 \(z\) 的衰减：\(F(z)=F_\odot e^{-\tau(z)/\mu_0}\)（注意是 \(\tau/\mu_0\)，因为斜射路径变长——这个 \(1/\mu_0\) 后面在单次散射里还会出现）。</li>
+<li>"直射光按 Beer 定律衰减、漫射光不按"——这是本章后面所有推导的前提。</li>
+</ul>
+<hr />
+<h2 id="3-rte">3. 平面平行大气与标量 RTE</h2>
+<h3 id="31-page-9">3.1 平面平行假设（Page 9）</h3>
+<p><strong>它解决什么问题</strong>：真实大气是球壳，光走斜线要算球面几何。若假设<strong>大气是水平无限延伸的平行层</strong>，强度与大气参数（温度、气体廓线）<strong>只随高度 \(z\) 变化</strong>，数学立刻简化成"一维"问题。</p>
+<p>Page 9 原文：<em>"In plane-parallel, variations in the intensity and atmospheric parameters (temperature and gaseous profiles) are permitted only in the vertical direction."</em></p>
+<p>几何关系：斜射路径 \(\mathrm{d}s\) 与垂直步长 \(\mathrm{d}z\) 的关系</p>
+<p>
+
+<div class="mathblock">\[\mathrm{d}s=\frac{\mathrm{d}z}{\mu},\qquad \mu=|\cos\theta| .\]</div>
+
+</p>
+<p><strong>这个 \(\mu\) 是整章的关键</strong>：它把"沿斜线的路程"换算成"垂直的 \(\mathrm{d}z\)"，所以后面所有方程左边都出现 \(\mu\,\mathrm{d}I/\mathrm{d}\tau\)。</p>
+<blockquote>
+<p><strong>平面平行的适用范围</strong>：太阳天顶角小于约 \(75^\circ\)–\(80^\circ\) 时误差小；接近地平线（天顶角接近 \(90^\circ\)）时地球曲率不可忽略，必须用"球形大气"（pseudo-spherical）近似。讲义没有展开，但这是气候模式里的常规修正。</p>
+</blockquote>
+<h3 id="32-rte-page-10">3.2 标量 RTE 的三项（Page 10）</h3>
+<p>Page 10 给出平面平行大气的<strong>标量辐射传输方程</strong>（scalar RTE，标量 = 不考虑偏振）：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;\mu\frac{\mathrm{d}I(\tau;\mu,\phi)}{\mathrm{d}\tau}=I(\tau;\mu,\phi)-J(\tau;\mu,\phi)\;}\]</div>
+
+</p>
+<p>其中源函数 \(J\) 展开成<strong>三块</strong>：</p>
+<p>
+
+<div class="mathblock">\[J(\tau;\mu,\phi)=\underbrace{\frac{\omega}{4\pi}\int_{0}^{2\pi}\!\!\int_{-1}^{1}I(\tau;\mu',\phi')\,P(\mu,\phi;\mu',\phi')\,\mathrm{d}\mu'\,\mathrm{d}\phi'}_{\text{(1) 多次散射（multiple scattering）}}\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[+\underbrace{\frac{\omega}{4\pi}F_\odot P(\mu,\phi;-\mu_0,\phi_0)\,e^{-\tau/\mu_0}}_{\text{(2) 太阳直射光的一次散射（first-order scattering）}}
+\;\underbrace{-\,(1-\omega)B[T(\tau)]}_{\text{(3) 热发射（thermal emission）}}\]</div>
+
+</p>
+<p>（Page 10 的排版把后两项放在第二行，且第 (3) 项前面是<strong>减号</strong>。）</p>
+<p><strong>三块各自的意思</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>物理含义</th>
+<th>什么时候重要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(1) 多次散射</td>
+<td>从<strong>所有其他方向</strong>散射进来的光，再被散到当前方向</td>
+<td>光学厚（云、雾、厚气溶胶）时主导</td>
+</tr>
+<tr>
+<td>(2) 一次散射</td>
+<td>太阳直射光<strong>只被散射一次</strong>就进入当前方向；\(e^{-\tau/\mu_0}\) 是直射光到达深度 \(\tau\) 的衰减</td>
+<td>光学薄（卷云、气溶胶层）时主导</td>
+</tr>
+<tr>
+<td>(3) 热发射</td>
+<td>介质自身按普朗克函数发光，权重 \((1-\omega)\) 表示"只有被吸收的那部分才重新发射"</td>
+<td>热红外、夜间、地面辐射</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>⚠️ 符号不一致，必须指出来</strong>：Page 10 的第 (3) 项写成 \(-(1-\omega)B[T(\tau)]\)，但 Page 11 的同一方程把该项写成 \(+(1-\omega)B[T(\tau)]\)。
+按 \(\mu\,\mathrm{d}I/\mathrm{d}\tau=I-J\) 这个形式，<strong>热发射应该让 \(I\) 增加</strong>，即 \(J\) 里是<strong>正的</strong> \((1-\omega)B\)；Page 11 是对的，Page 10 那页的负号是排版笔误（同样的"三块"排版在 Page 10 被压缩成两行，负号被带错了）。<strong>本笔记以 Page 11 为准。</strong></p>
+</blockquote>
+<h3 id="33-page-11">3.3 无方位依赖的情形（Page 11）</h3>
+<p><strong>它解决什么问题</strong>：如果大气水平均匀（无方位差异），相函数与强度都不依赖 \(\phi\)，就能把方位角积掉，\(J\) 变成一维积分。</p>
+<p>Page 11 定义<strong>方位平均相函数</strong>：</p>
+<p>
+
+<div class="mathblock">\[P(\mu,\mu')=\frac{1}{2\pi}\int_{0}^{2\pi}P(\mu,\phi;\mu',\phi')\,\mathrm{d}\phi' .\]</div>
+
+</p>
+<p>于是 RTE 变成</p>
+<p>
+
+<div class="mathblock">\[\mu\frac{\mathrm{d}I(\tau,\mu)}{\mathrm{d}\tau}=I(\tau,\mu)-\frac{\omega}{2}\int_{-1}^{1}I(\tau,\mu')\,P(\mu,\mu')\,\mathrm{d}\mu'
+-\frac{\omega}{4\pi}F_0P(\mu,-\mu_0)\,e^{-\tau/\mu_0}
++(1-\omega)B[T(\tau)] .\]</div>
+
+</p>
+<p><strong>几个系数怎么来的</strong>（这里是初学者最容易懵的地方）：</p>
+<ul>
+<li><strong>\(\dfrac{\omega}{2}\)</strong>：原来的 \(\dfrac{\omega}{4\pi}\int_0^{2\pi}\!\!\int_{-1}^{1}\cdots\mathrm{d}\mu'\mathrm{d}\phi'\)，方位平均后 \(\int_0^{2\pi}\mathrm{d}\phi'=2\pi\)，再乘 \(\dfrac{1}{2\pi}\) 就变成 \(\dfrac{\omega}{2}\)。</li>
+<li><strong>\(\dfrac{\omega}{4\pi}\)</strong>：直射项<strong>没有</strong>方位积分，所以 \(4\pi\) 留在分母。</li>
+<li><strong>\(F_0\)</strong>：讲义这里把 \(F_\odot\) 简写成 \(F_0\)（同一物理量：太阳在大气顶的入射净通量）。</li>
+<li><strong>\(-\mu_0\)</strong>：太阳是<strong>下行</strong>的，而 \(\mu&gt;0\) 定义为上行，所以直射方向在 \((\mu,\phi)\) 里要写成 \(-\mu_0\)。</li>
+</ul>
+<blockquote>
+<p><strong>读数练习</strong>：看到 \(P(\mu,-\mu_0)\) 就读作"把光从太阳方向 \(-\mu_0\) 散到观测方向 \(\mu\) 的相函数值"。这一句能解释后面所有公式里为什么总出现 \(-\mu_0\)。</p>
+</blockquote>
+<h3 id="34-rte">3.4 本讲用到的三个"简化版 RTE"</h3>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>砍掉什么</th>
+<th>方程</th>
+<th>出现页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纯消光</td>
+<td>整个 \(J\)</td>
+<td>\(\mu\,\mathrm{d}I/\mathrm{d}\tau=I\)</td>
+<td>Page 19</td>
+</tr>
+<tr>
+<td>单次散射</td>
+<td>多次散射项 + 热发射项</td>
+<td>\(\mu\,\mathrm{d}I/\mathrm{d}\tau=I-\dfrac{\omega}{4\pi}F_0P(\mu,-\mu_0)e^{-\tau/\mu_0}\)</td>
+<td>Page 19、Page 12</td>
+</tr>
+<tr>
+<td>多次散射</td>
+<td>什么都不砍</td>
+<td>原式</td>
+<td>Page 20 起</td>
+</tr>
+</tbody>
+</table>
+<p>Page 19 把前两个并排放，就是这个意思：</p>
+<ul>
+<li>忽略散射 → \(\mu\,\mathrm{d}I/\mathrm{d}\tau=I\) → \(I(\tau,\mu)=I_\lambda(0,\mu)\exp^{-\tau/\mu}\)（Beer–Bouguer–Lambert law）；</li>
+<li>忽略多次散射 → 单次散射近似（single scattering approximation）。</li>
+</ul>
+<hr />
+<h2 id="4">4. 单次散射近似：卫星能"看见"气溶胶的物理基础</h2>
+<h3 id="41-page-12">4.1 什么时候能用单次散射近似（Page 12）</h3>
+<p><strong>适用条件</strong>：光学厚度很小，典型判据 \(\tau^{*}&lt;0.1\)。</p>
+<p>讲义原文：<em>"In a domain where the optical depth is small (e.g., \(\tau&lt;0.1\)), a large portion of scattering events is dominated by single scattering of the direct solar beam. This occurs in optically thin cirrus and aerosol atmospheres."</em></p>
+<p>两个典型场景：<strong>光学薄的卷云</strong>（thin cirrus）与<strong>气溶胶层</strong>（aerosol atmosphere）。这两种情况的共同点：光穿过整层被散射掉的概率很低，绝大多数光子最多被散射一次就离开，<strong>多次散射的贡献是二阶小量</strong>。</p>
+<p><strong>为什么不是"散射弱"</strong>：注意这里说的不是 \(\omega\) 小，而是 \(\tau^{*}\) 小——即使 \(\omega\approx1\)（纯散射），只要层很薄，光子就来不及散射第二次。<strong>判据是厚度，不是反照率。</strong></p>
+<h3 id="42-page-12">4.2 源函数只剩下一次散射项（Page 12）</h3>
+<p>把 §3.2 的三项源函数逐项评估：</p>
+<ul>
+<li>多次散射项：需要已经有"别的方向的 \(I\)"才成立，在 \(\tau^{*}\ll1\) 时它本身是高阶小量 → <strong>划掉</strong>；</li>
+<li>热发射项：太阳短波段（可见光、近红外）里 \(B[T]\) 相对太阳直射小几个量级 → <strong>划掉</strong>（讲义在 Page 12 的公式上直接画了两道红线）；</li>
+<li>只剩直射光的一次散射项。</li>
+</ul>
+<p>于是</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;J(\tau;\mu,\phi)\simeq\frac{\omega}{4\pi}F_\odot\,P(\mu,\phi;-\mu_0,\phi_0)\,e^{-\tau/\mu_0}\;}\]</div>
+
+</p>
+<p><strong>物理图像</strong>：太阳直射光从大气顶一路衰减（\(e^{-\tau/\mu_0}\)），到深度 \(\tau\) 处被"抓"住一次，按相函数 \(P\) 的角分布往 \((\mu,\phi)\) 方向散出去，散射的强度比例是 \(\omega\)。整个过程只发生一次散射，所以没有"散出去再散回来"的项。</p>
+<h3 id="43-rtepage-12">4.3 简化后的 RTE（Page 12）</h3>
+<p>把上面的 \(J\) 代回标量 RTE：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;\mu\frac{\mathrm{d}I(\tau;\mu,\phi)}{\mathrm{d}\tau}=I(\tau;\mu,\phi)-\frac{\omega}{4\pi}F_0P(\mu,-\mu_0)\,\exp(-\tau/\mu_0)\;}\]</div>
+
+</p>
+<p>（Page 12 最下方那个绿箭头指过来的式子，就是这一行。）</p>
+<p>这是一阶线性常微分方程，<strong>可以解析求解</strong>——这就是为什么"单次散射"值钱：它是整章里唯一能写出闭式解的情形。</p>
+<h3 id="44-page-14">4.4 上行（反射）强度的通解（Page 14）</h3>
+<p>先给<strong>一般解</strong>（还没代边界条件）。上行强度记 \(I^\uparrow_\lambda(\tau,\mu,\phi)\)（\(\mu&gt;0\)），从深度 \(\tau\) 往大气顶（\(\tau=0\)）看：</p>
+<p>
+
+<div class="mathblock">\[\boxed{
+\begin{aligned}
+I^\uparrow_\lambda(\tau,\mu,\phi)=&amp;\,I^\uparrow_\lambda(\tau^{*},\mu,\phi)\,e^{-(\tau^{*}-\tau)/\mu}\\
+&amp;+\frac{1}{\mu}\frac{\omega}{4\pi}F_0P(\mu,\phi,-\mu_0,\phi_0)\int_{\tau}^{\tau^{*}}\exp\left[-\left(\frac{\tau'-\tau}{\mu}+\frac{\tau'}{\mu_0}\right)\right]\mathrm{d}\tau'
+\end{aligned}
+}\]</div>
+
+</p>
+<p><strong>两个部分逐项读</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一项 \(I^\uparrow(\tau^*,\mu,\phi)e^{-(\tau^*-\tau)/\mu}\)</td>
+<td>来自<strong>地面（层底 \(\tau^*\)）</strong>的上行光，穿过 \(\tau^*-\tau\) 这段厚度、按 Beer 定律衰减（路径是 \((\tau^*-\tau)/\mu\)）</td>
+</tr>
+<tr>
+<td>第二项（积分）</td>
+<td>各深度 \(\tau'\) 处<strong>一次散射</strong>产生的上行光，散射后走 \((\tau'-\tau)/\mu\) 到观测点；直射光走到 \(\tau'\) 先衰减 \(e^{-\tau'/\mu_0}\)；外面乘 \(\dfrac{1}{\mu}\) 是路径换算（垂直深度变斜路径）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么积分里是 \(\exp[-((\tau'-\tau)/\mu+\tau'/\mu_0)]\)</strong>：两段衰减相乘——</p>
+<ul>
+<li>直射光从顶到 \(\tau'\)：\(e^{-\tau'/\mu_0}\)；</li>
+<li>散射光从 \(\tau'\) 到 \(\tau\)：\(e^{-(\tau'-\tau)/\mu}\)。</li>
+</ul>
+<p>两段合并就是积分里的指数。<strong>记住这个"两段路径相加"的套路，本章所有积分都长这样。</strong></p>
+<h3 id="45-page-14">4.5 下行（透射）强度的通解（Page 14）</h3>
+<p>
+
+<div class="mathblock">\[\boxed{
+\begin{aligned}
+I^\downarrow_\lambda(\tau,-\mu,\phi)=&amp;\,I^\downarrow_\lambda(0,-\mu,\phi)\,e^{-\tau/\mu}\\
+&amp;+\frac{1}{\mu}\frac{\omega}{4\pi}F_0P(-\mu,\phi,-\mu_0,\phi_0)\int_{0}^{\tau}\exp\left[-\left(\frac{\tau-\tau'}{\mu}+\frac{\tau'}{\mu_0}\right)\right]\mathrm{d}\tau'
+\end{aligned}
+}\]</div>
+
+</p>
+<p><strong>对照着看</strong>（这是本讲最好的一个"对偶"结构）：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>上行（反射）</th>
+<th>下行（透射）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>观测方向</td>
+<td>\(\mu&gt;0\)</td>
+<td>\(-\mu\)（下行）</td>
+</tr>
+<tr>
+<td>源来自</td>
+<td>层底 \(\tau^*\)</td>
+<td>层顶 \(0\)</td>
+</tr>
+<tr>
+<td>积分范围</td>
+<td>\(\tau\to\tau^*\)（往上积）</td>
+<td>\(0\to\tau\)（往下积）</td>
+</tr>
+<tr>
+<td>散射后走的路径</td>
+<td>\(\tau'-\tau\)（在观测点<strong>上方</strong>）</td>
+<td>\(\tau-\tau'\)（在观测点<strong>上方</strong>，同样的向下走）</td>
+</tr>
+<tr>
+<td>边界项衰减</td>
+<td>\(e^{-(\tau^*-\tau)/\mu}\)</td>
+<td>\(e^{-\tau/\mu}\)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>记法</strong>：上行"往上看剩下什么"，下行"往下看已经走过什么"。两边都是"源 + 衰减"，只是积分方向与观测方向反号。</p>
+<h3 id="46-page-15">4.6 边界条件（Page 15）</h3>
+<p>两个边界条件，都是"外面没有漫射光进来"：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;I^\downarrow_\lambda(0,-\mu,\phi)=0\;}
+\qquad\text{（大气顶没有下行漫射辐射——只有太阳直射）}\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;I^\uparrow_\lambda(\tau^{*},\mu,\phi)=0\;}
+\qquad\text{（地面没有上行漫射辐射——黑地表，black surface）}\]</div>
+
+</p>
+<p><strong>"黑地表"是什么意思</strong>：地面不反射任何光（反照率 \(=0\)）。这是最常用的理想化，目的是把大气本身的贡献单独隔离出来；真实地表反照率 \(A_s\ne0\) 时，边界条件要改成 \(I^\uparrow(\tau^*,\mu,\phi)=A_s\left[I^\downarrow(\tau^*,-\mu,\phi)+\dfrac{F_0}{\pi}\mu_0e^{-\tau^*/\mu_0}\right]\)（讲义未展开，属于 4-2 的内容）。</p>
+<p><strong>代边界条件进 §4.5</strong>：\(I^\downarrow(0,-\mu,\phi)=0\)，所以下行强度的第一项没了，只剩积分项。代进 §4.4：\(I^\uparrow(\tau^*,\mu,\phi)=0\)，上行也只剩积分项。</p>
+<h3 id="47-page-16">4.7 大气顶的上行漫射强度（Page 16）</h3>
+<p>令 \(\tau=0\) 代入 §4.4，并用 §4.6 的边界条件，得</p>
+<p>
+
+<div class="mathblock">\[I^\uparrow(0;\mu,\phi)=\int_{0}^{\tau^{*}}J(\tau';\mu,\phi)\,e^{-\tau'/\mu}\,\frac{\mathrm{d}\tau'}{\mu}
+=\frac{\mu_0F_\odot}{\pi}\cdot\frac{\omega}{4(\mu+\mu_0)}\,P(\mu,\phi;-\mu_0,\phi_0)\left\{1-\exp\left[-\tau^{*}\left(\frac{1}{\mu}+\frac{1}{\mu_0}\right)\right]\right\}\]</div>
+
+</p>
+<p><strong>这个式子怎么来的</strong>（讲义跳了积分，这里补全）：把 \(J\) 代进去</p>
+<p>
+
+<div class="mathblock">\[I^\uparrow(0)=\frac{\omega F_0P}{4\pi\mu}\int_0^{\tau^*}\exp\left[-\tau'\left(\frac{1}{\mu}+\frac{1}{\mu_0}\right)\right]\mathrm{d}\tau'\]</div>
+
+</p>
+<p>积分 \(\int_0^{\tau^*}e^{-a\tau'}\mathrm{d}\tau'=\dfrac{1-e^{-a\tau^*}}{a}\)，其中 \(a=\dfrac{1}{\mu}+\dfrac{1}{\mu_0}=\dfrac{\mu+\mu_0}{\mu\mu_0}\)，于是</p>
+<p>
+
+<div class="mathblock">\[I^\uparrow(0)=\frac{\omega F_0P}{4\pi\mu}\cdot\frac{\mu\mu_0}{\mu+\mu_0}\left\{1-\exp\left[-\tau^*\left(\frac{1}{\mu}+\frac{1}{\mu_0}\right)\right]\right\}
+=\frac{\omega\mu_0F_0P}{4\pi(\mu+\mu_0)}\{\cdots\}\]</div>
+
+</p>
+<p>再把 \(\dfrac{\mu_0F_\odot}{\pi}\cdot\dfrac{\omega}{4(\mu+\mu_0)}\) 写成同一个东西：\(\dfrac{\mu_0F_\odot\omega}{4\pi(\mu+\mu_0)}\) ✓ 完全一致。</p>
+<p><strong>对小 \(\tau^{*}\) 展开</strong>（\(\tau^*\ll1\)，用 \(1-e^{-x}\simeq x\)）：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;I^\uparrow_\lambda(0,\mu,\phi)=F_0\,\omega\,\frac{P(\mu,\phi,-\mu_0,\phi_0)}{4\pi}\cdot\frac{\tau^{*}}{\mu}\;}\]</div>
+
+</p>
+<p>这是 Page 16 底下灰框里的<strong>单次散射近似公式</strong>（single scattering approximation formula）。</p>
+<h3 id="48-page-1617">4.8 为什么它是卫星反演的"地基"（Page 16–17）</h3>
+<p>讲义原话：<em>"This is the single scattering approximation formula, which lays the foundation for the inversion of aerosol optical thickness by satellite detection."</em></p>
+<p>理由就藏在 §4.7 那个式子里：</p>
+<p>
+
+<div class="mathblock">\[I^\uparrow(0)\propto F_0\cdot\omega\cdot P(\mu,\phi;-\mu_0,\phi_0)\cdot\frac{\tau^{*}}{\mu}\]</div>
+
+</p>
+<p><strong>除了 \(\tau^*\)，右边全是已知或可测的量</strong>：</p>
+<ul>
+<li>\(F_0\)：大气顶太阳辐照度（查表，按日地距离修正）；</li>
+<li>\(\omega\)、\(P\)：气溶胶类型给定（先验假设或由多角度/多波段反演得到）；</li>
+<li>\(\mu_0\)、\(\mu\)、\(\phi\)：太阳与卫星的几何（可由卫星轨道与时间算）；</li>
+<li>\(I^\uparrow(0)\)：<strong>卫星直接测</strong>（大气顶反射辐亮度）。</li>
+</ul>
+<p>于是<strong>未知数只剩 \(\tau^{*}\)</strong>，一解就出来：\(\tau^{*}\propto I^\uparrow(0)\)。这就是"从卫星反射率反演气溶胶光学厚度（AOD）"的最简模型。</p>
+<p><strong>双向反射率（bidirectional reflectance）</strong>（Page 17）：把上式归一化成无量纲的反射率</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;R(\mu,\phi;\mu_0,\phi_0)=\frac{\pi I(0;\mu,\phi)}{\mu_0F_\odot}=\tau^{*}\cdot\frac{\omega}{4\mu\mu_0}\,P(\mu,\phi;-\mu_0,\phi_0)\;}\]</div>
+
+</p>
+<p>\(R\) 就是"大气顶反射了多少比例的入射太阳辐射"（再看方向分布）。它的好处是<strong>与太阳辐照度的绝对值无关</strong>，只由几何与大气光学参数决定——所以卫星产品常用 \(R\) 而不是 \(I\)。</p>
+<blockquote>
+<p><strong>为什么有 \(\pi\)</strong>：反射率的定义约定"把向上半球的方向分布积分成通量"，\(\pi\) 来自各向同性辐射的立体角积分（\(\int\cos\theta\,\mathrm{d}\Omega=\pi\)）。这个 \(\pi\) 在遥感里反复出现，属于记号约定。</p>
+</blockquote>
+<h3 id="49-page-18">4.9 大气底部的透射漫射强度（Page 18）</h3>
+<p>地面接收的漫射光（不含直射），分两种情形：</p>
+<p><strong>当 \(\mu\ne\mu_0\)</strong>（观测方向与太阳方向不同）：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;I^\downarrow_\lambda(\tau^{*},-\mu,\phi)=\frac{\omega}{4\pi}\frac{\mu_0F_0}{\mu-\mu_0}\,P(-\mu,\phi,-\mu_0,\phi_0)\left[\exp\left(-\frac{\tau^{*}}{\mu}\right)-\exp\left(-\frac{\tau^{*}}{\mu_0}\right)\right]\;}\]</div>
+
+</p>
+<p><strong>当 \(\mu=\mu_0\)</strong>（观测方向正好与太阳方向一致，分母为零，要取极限）：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;I^\downarrow_\lambda(\tau^{*},-\mu_0,\phi)=\frac{\omega}{4\pi}\frac{F_0}{\mu_0}\,P(-\mu_0,\phi,-\mu_0,\phi_0)\,\tau^{*}\exp\left(-\frac{\tau^{*}}{\mu_0}\right)\;}\]</div>
+
+</p>
+<p><strong>为什么两种情形</strong>：推导时积分 \(\int_0^{\tau^*}e^{-(\tau^*-\tau')/\mu}e^{-\tau'/\mu_0}\mathrm{d}\tau'\) 会出现 \(\dfrac{1}{\mu}-\dfrac{1}{\mu_0}\) 的分母，\(\mu=\mu_0\) 时它为零——这正是"<strong>奇异情形</strong>"（singular case），必须单独取极限，结果是 \(\tau^*\) 乘指数。<strong>考试常考这个特例</strong>：看到"太阳与观测同方向"就要想到用第二式。</p>
+<blockquote>
+<p><strong>验算小技巧</strong>：令 \(\mu\to\mu_0\)，用洛必达或指数展开，第一式极限正是第二式。可以自己验一遍，确认没记错。</p>
+</blockquote>
+<hr />
+<h2 id="5-rte">5. 含多次散射的 RTE：三种解法</h2>
+<h3 id="51-page-20">5.1 为什么必须上数值方法（Page 20）</h3>
+<p>把多次散射项留着以后，RTE 变成一个<strong>积分微分方程</strong>：</p>
+<p>
+
+<div class="mathblock">\[\mu\frac{\mathrm{d}I(\tau,\mu)}{\mathrm{d}\tau}=I(\tau,\mu)-\frac{\omega}{2}\int_{-1}^{1}I(\tau,\mu')P(\mu,\mu')\,\mathrm{d}\mu'-\frac{\omega}{4\pi}F_0e^{-\tau/\mu_0}P(\mu,-\mu_0)\]</div>
+
+</p>
+<p>左边的未知量 \(I(\tau,\mu)\) 在右边<strong>又被积分了一次</strong>（对 \(\mu'\) 积分）——它同时出现在"导数"和"积分"里，没有闭式解。必须离散化或展开。</p>
+<p>Page 20 列出三种主流方法（<strong>都广泛用于气候模式</strong>，原文："Methods are widely used in climate model"）：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>核心动作</th>
+<th>精度/代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>球谐展开法（Spherical Harmonic Expansion Method, <strong>SHM</strong>）</td>
+<td>把 \(I\) 和 \(P\) 都按 Legendre 多项式展开，把积分变成"矩的代数式"</td>
+<td>低阶快、高阶准；Eddington 近似是最简版</td>
+</tr>
+<tr>
+<td>离散纵标法（Discrete-Ordinates Method, <strong>DOM</strong>）</td>
+<td>把 \(\mu\) 方向离散成有限个高斯点，把积分换成求和</td>
+<td>通用、可任意提高阶数；DISORT 的基础</td>
+</tr>
+<tr>
+<td>叠加法（<strong>Adding</strong> Method）</td>
+<td>先算单层的反射/透射矩阵，再把多层"叠加"</td>
+<td>适合分层大气、云层</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-shm">5.2 球谐展开法（SHM）</h3>
+<h4 id="521">5.2.1 思路：把函数拆成"球谐的积木"</h4>
+<p>Page 21 的原话：<em>"The spherical harmonics method for radiative transfer is decomposing the equation of radiative transfer using the property of Legendre polynomials."</em> 并且"与相函数、散射强度的 Legendre 展开保持一致"。</p>
+<p>
+
+<div class="mathblock">\[P(\mu,\mu')=\sum_{\ell=0}^{N}\varpi_\ell P_\ell(\mu)P_\ell(\mu'),\qquad
+I(\tau,\mu)=\sum_{\ell=0}^{N}I_\ell(\tau)P_\ell(\mu)\]</div>
+
+</p>
+<p>（讲义把系数写成 \(\tilde{\omega}_\ell\)，本文统一记 \(\varpi_\ell\)，与 3-1 讲一致。）</p>
+<p>前几个 Legendre 多项式（Page 21 列出，直接背）：</p>
+<p>
+
+<div class="mathblock">\[P_0(\mu)=1,\quad P_1(\mu)=\mu,\quad P_2(\mu)=\tfrac{1}{2}(3\mu^2-1),\quad P_3(\mu)=\tfrac{1}{2}(5\mu^3-3\mu),\quad P_4(\mu)=\tfrac{1}{8}(35\mu^4-30\mu^2+3)\]</div>
+
+</p>
+<blockquote>
+<p><strong>注意</strong>：这里用的是"无方位依赖"的 Legendre 形式（\(P_\ell(\mu)\)），不是带方位的球谐函数 \(Y_{\ell m}\)；讲义标题叫"球谐"，实际推导的是"Legendre 展开"这个简化版。方位依赖的完整球谐在完整版 SHM 里才出现（DISORT 流程图的 \(m\) 循环就是处理方位分量）。</p>
+</blockquote>
+<h4 id="522-n-page-22">5.2.2 展开后的 N 阶方程（Page 22）</h4>
+<p>把两个展开代进 RTE，利用 Legendre 多项式的正交性（\(\int P_\ell P_{\ell'}\mathrm{d}\mu=\frac{2}{2\ell+1}\delta_{\ell\ell'}\)），得到 <strong>N+1 个耦合的一阶方程</strong>：</p>
+<p>
+
+<div class="mathblock">\[\boxed{
+\frac{\ell}{2\ell-1}\frac{\mathrm{d}I_{\ell-1}}{\mathrm{d}\tau}+\frac{\ell+1}{2\ell+3}\frac{\mathrm{d}I_{\ell+1}}{\mathrm{d}\tau}
+=I_\ell\left(1-\frac{\omega\varpi_\ell}{2\ell+1}\right)-\frac{\omega}{4\pi}\varpi_\ell P_\ell(-\mu_0)F_\odot e^{-\tau/\mu_0},\qquad \ell=0,1,\ldots,N
+}\]</div>
+
+</p>
+<p><strong>怎么读这个式子的结构</strong>：</p>
+<ul>
+<li>左边：\(I_\ell\) 的导数只与<strong>相邻两个矩</strong> \(I_{\ell-1}\)、\(I_{\ell+1}\) 耦合（三对角结构），这就是"球谐展开"的好处——把积分变成<strong>最近邻耦合</strong>；</li>
+<li>右边第一项 \(I_\ell\left(1-\dfrac{\omega\varpi_\ell}{2\ell+1}\right)\)：消光 + 散射的"自作用"；</li>
+<li>右边第二项：太阳直射源，含 \(P_\ell(-\mu_0)\)（直射方向在 \(\ell\) 阶的投影）。</li>
+</ul>
+<p><strong>Eddington 近似</strong>（Page 22 底部）：取 \(N=1\)（只要 \(\ell=0,1\) 两个矩），就是<strong>最简单的 SHM</strong>。讲义原文：<em>"Eddington's approximation uses an approach similar to that of the two-stream approximation. If set N=1 (l=0, 1), it is Eddington's approximation. So Eddington's approximation is the simplest SHM."</em></p>
+<h4 id="523-eddington-page-23">5.2.3 Eddington 近似的两个方程（Page 23）</h4>
+<p>令 \(N=1\)，把 \(\ell=0\) 与 \(\ell=1\) 代进 §5.2.2 的式子，得到</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;\frac{\mathrm{d}I_1}{\mathrm{d}\tau}=3(1-\omega)I_0-\frac{3\omega}{4\pi}F_\odot e^{-\tau/\mu_0}\;}\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;\frac{\mathrm{d}I_0}{\mathrm{d}\tau}=(1-\omega g)I_1+\frac{3\omega}{4\pi}g\mu_0F_\odot e^{-\tau/\mu_0}\;}\]</div>
+
+</p>
+<p>同时相函数与强度截断为</p>
+<p>
+
+<div class="mathblock">\[P(\mu,\mu')=1+3g\mu\mu',\qquad I(\tau,\mu)=I_0(\tau)+I_1(\tau)\mu,\quad -1\le\mu\le1 .\]</div>
+
+</p>
+<p><strong>\(\ell=0\) 那个方程其实是"通量守恒"的写法</strong>：\(\mathrm{d}I_1/\mathrm{d}\tau\) 描述净通量随深度的变化，右边 \(3(1-\omega)I_0\) 是"被吸收掉的量"，\(-3\omega F_\odot e^{-\tau/\mu_0}/4\pi\) 是直射的贡献。</p>
+<h4 id="524-page-23">5.2.4 化成二阶方程（Page 23 底部）</h4>
+<p>对上两式消去 \(I_1\)（或 \(I_0\)）：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;\frac{\mathrm{d}^2I_0}{\mathrm{d}\tau^2}=k^2I_0-\chi\,e^{-\tau/\mu_0}\;}\]</div>
+
+</p>
+<p>其中</p>
+<p>
+
+<div class="mathblock">\[k^2=3(1-\omega)(1-\omega g),\qquad \chi=\frac{3\omega F_\odot}{4\pi}(1+g-\omega g).\]</div>
+
+</p>
+<ul>
+<li>\(k\) 是<strong>特征衰减率</strong>（有点像"扩散长度"的倒数），\(\omega\to1\) 且 \(g\to1\) 时 \(k\to0\)（纯散射 + 强前向 → 衰减极慢）；</li>
+<li>\(\chi\) 是<strong>直射源的驱动幅度</strong>。</li>
+</ul>
+<p><strong>解的形式</strong>（Page 24 上）：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;I_0=Ke^{k\tau}+He^{-k\tau}+\Psi e^{-\tau/\mu_0},\qquad \Psi=\frac{3\omega}{4\pi}F_\odot\frac{1+g(1-\omega)}{k^2-1/\mu_0^2}\;}\]</div>
+
+</p>
+<ul>
+<li>前两项：齐次解（\(Ke^{k\tau}\) 随深度增长、\(He^{-k\tau}\) 随深度衰减）；</li>
+<li>第三项：特解，形式跟着源项 \(e^{-\tau/\mu_0}\) 走。</li>
+</ul>
+<p><strong>第二谐波</strong>（Page 24 下）：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;I_1=aKe^{k\tau}-aHe^{-k\tau}-\xi e^{-\tau/\mu_0}\;}\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[a^2=\frac{3(1-\omega)}{1-\omega g},\qquad
+\xi=\frac{3\omega}{4\pi}\frac{F_\odot}{\mu_0}\cdot\frac{1+3g(1-\omega)\mu_0^2}{k^2-1/\mu_0^2}.\]</div>
+
+</p>
+<p><strong>注意 \(\Psi\) 与 \(\xi\) 的分母</strong>都是 \(k^2-1/\mu_0^2\)——当 \(k=1/\mu_0\) 时会出现共振（分母为零），此时解的形式要改成 \(\tau e^{-\tau/\mu_0}\)；这是考试里的"特殊情况"，讲义没展开。</p>
+<h4 id="525-page-25">5.2.5 边界条件与通量（Page 25）</h4>
+<p>积分常数 \(K\)、\(H\) 由边界条件定（讲义只说"proper boundary conditions"，没有写出显式式子；标准做法是大气顶无下行漫射、地面无上行漫射，即</p>
+<p>
+
+<div class="mathblock">\[I_0(0)-\tfrac{2}{3}I_1(0)=0 \quad\text{（顶）},\qquad I_0(\tau^*)+\tfrac{2}{3}I_1(\tau^*)=0\quad\text{（黑地表）}\]</div>
+
+
+具体系数由 \(I(\tau,\mu)=I_0+I_1\mu\) 在 \(\mu=\pm\) 边界的取值得到。）</p>
+<p><strong>上行/下行通量</strong>（Page 25 的核心结果）：</p>
+<p>
+
+<div class="mathblock">\[\left\{\begin{aligned}
+F^\uparrow(\tau)=\pi\left(I_0+\tfrac{2}{3}I_1\right)\\
+F^\downarrow(\tau)=\pi\left(I_0-\tfrac{2}{3}I_1\right)
+\end{aligned}\right.\]</div>
+
+</p>
+<p>（讲义写成 \(2\pi\int_0^{\pm1}(I_0+\mu I_1)\mu\,\mathrm{d}\mu=\pi(I_0\pm\frac{2}{3}I_1)\)，其中积分限"\(\pm1\)"表示上行用 \(+1\)、下行用 \(-1\)，即 \(\int_0^1\) 与 \(\int_{-1}^0\)；\(\pm\) 对应上下通量。）</p>
+<p><strong>验算一遍</strong>：\(2\pi\int_0^1(I_0+\mu I_1)\mu\,\mathrm{d}\mu=2\pi\left(I_0\cdot\frac12+I_1\cdot\frac13\right)=\pi I_0+\frac{2\pi}{3}I_1\)。等等，这算出来是 \(\pi I_0+\frac{2\pi}{3}I_1\)，与讲义 \(\pi(I_0+\frac23I_1)\) 差一个 \(\pi\) 系数——</p>
+<p><strong>这里要说明</strong>：讲义的积分式子与结果之间用 \(\pi\) 而不是 \(2\pi\) 的系数对齐，是因为它把 \(\int\mu\,\mathrm{d}\mu\) 的常数并进了定义（或印刷时把 \(2\pi\) 误写成 \(2\pi\cdot\frac12\)）。<strong>按标准定义</strong>（\(F=2\pi\int I\mu\,\mathrm{d}\mu\)）：</p>
+<p>
+
+<div class="mathblock">\[F^\uparrow=2\pi\int_0^1(I_0+I_1\mu)\mu\,\mathrm{d}\mu=\pi I_0+\frac{2\pi}{3}I_1,\qquad
+F^\downarrow=-2\pi\int_{-1}^0(I_0+I_1\mu)\mu\,\mathrm{d}\mu=\pi I_0-\frac{2\pi}{3}I_1 .\]</div>
+
+</p>
+<p>两者相差一个整体因子 \(\pi\)（讲义把它提出来写成了 \(\pi(I_0\pm\frac23I_1)\)），<strong>比值与结构一致，用于算反射率/透过率不受影响</strong>；考试按老师给的式子写，答题时注明你的通量定义即可。<strong>本笔记记为：讲义式保留、标准式并注。</strong></p>
+<h3 id="53-dom">5.3 离散纵标法（DOM）</h3>
+<h4 id="531-page-26">5.3.1 思路与历史（Page 26）</h4>
+<p>讲义原文三条：</p>
+<ul>
+<li><em>"The discrete-ordinates method for radiative transfer was elegantly developed by Chandrasekhar (1950)..."</em>（钱德拉塞卡 1950 年为行星大气提出）；</li>
+<li><em>"Liou (1973a) demonstrated that the discrete-ordinates method is a useful and powerful method for the computation of radiation fields in aerosol and cloudy atmospheres."</em>（廖国男 1973 年证明它对气溶胶、云大气同样有力）；</li>
+<li>方法本身：<em>"involves the discretization of the basic radiative transfer equation and the solution of a set of first-order differential equations."</em></li>
+</ul>
+<p><strong>和 SHM 的区别一句话</strong>：SHM 把<strong>函数</strong>展开成多项式（每个 \(\ell\) 是一个"角分布模式"）；DOM 把<strong>角度</strong>切成有限个离散方向（每个方向一个"通道"）。前者少而精，后者多而稳。</p>
+<h4 id="532-page-27">5.3.2 把积分换成求和（Page 27）</h4>
+<p>关键一步：用 Gauss 求积公式近似 \(\mu\) 方向的积分</p>
+<p>
+
+<div class="mathblock">\[\int_{-1}^{1}f(\mu)\,\mathrm{d}\mu\approx\sum_{j=-n}^{n}a_j f(\mu_j),\]</div>
+
+</p>
+<p>其中节点 \(\mu_j\) 与权重 \(a_j\) 满足</p>
+<p>
+
+<div class="mathblock">\[a_{-j}=a_j,\qquad \mu_{-j}=-\mu_j,\qquad \sum_{j=-n}^{n}a_j=2 .\]</div>
+
+</p>
+<p><strong>为什么选 Gauss 公式</strong>：讲义原话 <em>"Gauss's formula has been found to be superior to other formulas for quadratures in the interval (−1, 1)"</em>——对 \(2n\) 个节点，它能精确积分到 \(2(2n)-1\) 次多项式，是"同样节点数下精度最高"的求积公式。物理上：散射相函数通常光滑，Gauss 节点能把角分布抓得很准。</p>
+<h4 id="533-gauss-page-28">5.3.3 Gauss 节点与权重表（Page 28）</h4>
+<table>
+<thead>
+<tr>
+<th>\(n\)</th>
+<th>节点数 \(2n\)</th>
+<th>\(\pm\mu_n\)</th>
+<th>权重 \(a_n\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>\(\mu_1=0.5773503\)</td>
+<td>\(a_1=1\)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>\(\mu_1=0.3399810\)；\(\mu_2=0.8611363\)</td>
+<td>\(a_1=0.6521452\)；\(a_2=0.3478548\)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6</td>
+<td>\(0.2386192\)；\(0.6612094\)；\(0.9324695\)</td>
+<td>\(0.4679139\)；\(0.3607616\)；\(0.1713245\)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>8</td>
+<td>\(0.1834346\)；\(0.5255324\)；\(0.7966665\)；\(0.9602899\)</td>
+<td>\(0.3626838\)；\(0.3137066\)；\(0.2223810\)；\(0.1012285\)</td>
+</tr>
+</tbody>
+</table>
+<p>（每行左边是 \(+\) 节点，对应 \(-\) 节点取相反数，权重相同。）</p>
+<p><strong>注意 \(n=1\) 那一行</strong>：\(\mu_1=1/\sqrt3\approx0.57735\)，\(a_1=1\)——这就是<strong>二流近似</strong>用的那个节点（见 §5.3.4）。</p>
+<h4 id="534-rtepage-28">5.3.4 离散化后的 RTE（Page 28）</h4>
+<p>把 Gauss 求和代进无方位依赖的 RTE，对每个离散方向 \(\mu_i\)：</p>
+<p>
+
+<div class="mathblock">\[\boxed{
+\mu_i\frac{\mathrm{d}I(\tau,\mu_i)}{\mathrm{d}\tau}=I(\tau,\mu_i)-\frac{\omega}{2}\sum_{\ell=0}^{N}\varpi_\ell P_\ell(\mu_i)\sum_{j=-n}^{n}a_jP_\ell(\mu_j)I(\tau,\mu_j)
+-\frac{\omega}{4\pi}F_\odot\left[\sum_{\ell=0}^{N}(-1)^\ell\varpi_\ell P_\ell(\mu_i)P_\ell(\mu_0)\right]e^{-\tau/\mu_0}
+}\]</div>
+
+</p>
+<p>对 \(i=-n,\ldots,n\) 共 \(2n\) 个方向各写一个方程，得到一个<strong>常系数线性微分方程组</strong>（\(2n\) 个一阶方程），可以解。</p>
+<p><strong>两处细节</strong>：</p>
+<ul>
+<li>\((-1)^\ell\)：来自 \(P_\ell(-\mu_0)=(-1)^\ell P_\ell(\mu_0)\)（Legendre 多项式的奇偶性）——太阳在下行方向，所以每阶带一个 \((-1)^\ell\)。</li>
+<li>双重求和：外层是相函数的 Legendre 阶数 \(\ell\)，内层是 Gauss 方向 \(j\)；相当于"先做相函数展开，再做角度离散"。</li>
+</ul>
+<h4 id="535-two-stream-approximationpage-29">5.3.5 二流近似（two-stream approximation）（Page 29）</h4>
+<p><strong>这是 DOM 的最低阶版本</strong>：只取两个方向。</p>
+<p>
+
+<div class="mathblock">\[j=-1,\ 1;\qquad N=1;\qquad \mu_1=\frac{1}{\sqrt3};\qquad a_1=a_{-1}=1 .\]</div>
+
+</p>
+<p>记 \(I^\uparrow=I(\tau,\mu_1)\)、\(I^\downarrow=I(\tau,-\mu_1)\)，整理得两个联立方程：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;\mu_1\frac{\mathrm{d}I^\uparrow}{\mathrm{d}\tau}=I^\uparrow-\omega(1-b)I^\uparrow-\omega bI^\downarrow-S^{-}e^{-\tau/\mu_0}\;}\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;-\mu_1\frac{\mathrm{d}I^\downarrow}{\mathrm{d}\tau}=I^\downarrow-\omega(1-b)I^\downarrow-\omega bI^\uparrow-S^{+}e^{-\tau/\mu_0}\;}\]</div>
+
+</p>
+<p>其中三个参量：</p>
+<p>
+
+<div class="mathblock">\[g=\frac{\varpi_1}{3}=\frac{1}{2}\int_{-1}^{1}P(\cos\Theta)\cos\Theta\,\mathrm{d}\cos\Theta=\langle\cos\Theta\rangle\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[b=\frac{1-g}{2}=\frac{1}{2}\int_{-1}^{1}P(\cos\Theta)\frac{1-\cos\Theta}{2}\,\mathrm{d}\cos\Theta\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[S^{\pm}=\frac{F_\odot\omega}{4\pi}\left(1\pm3g\mu_1\mu_0\right)\]</div>
+
+</p>
+<p><strong>怎么理解这三个量</strong>：</p>
+<ul>
+<li>\(g\)：不对称因子（就是 3-1 讲的 \(g\)），\(g=0\) 各向同性散射，\(g=1\) 纯前向；</li>
+<li>\(b\)：<strong>后向散射比</strong>（backscatter fraction），即散射到后半球的能量份额。\(b=(1-g)/2\)：\(g=0\)（各向同性）时 \(b=1/2\)（前后各一半）；\(g=1\)（纯前向）时 \(b=0\)；\(g=-1\)（纯后向）时 \(b=1\)。<strong>这个关系是理解云为什么反照率高的一把钥匙</strong>；</li>
+<li>\(S^\pm\)：直射源在两个离散方向上的投影，\(1\pm3g\mu_1\mu_0\) 里的 \(\pm\) 对应上行/下行。</li>
+</ul>
+<p><strong>方程怎么读</strong>：以第一式为例，\(\mu_1\frac{\mathrm{d}I^\uparrow}{\mathrm{d}\tau}=I^\uparrow-\omega(1-b)I^\uparrow-\omega bI^\downarrow-\cdots\)</p>
+<ul>
+<li>\(I^\uparrow\)：向上的光本身（出射项）；</li>
+<li>\(-\omega(1-b)I^\uparrow\)：上行光被散射掉、但<strong>仍留在上行方向</strong>（前向）的那部分，不改变方向所以也"扣"掉；</li>
+<li>\(-\omega bI^\downarrow\)：下行光被散射到下行反方向（即变成上行）的……注意这里符号是负的，含义是"从下行流里转进上行流的量在方程里表现为增益"，具体看下面的 M/N 变换更清楚。</li>
+</ul>
+<p><strong>写成矩阵更直观</strong>（不必背，理解即可）：二流近似把辐射场压成两个数，方程就是 \(\dfrac{\mathrm{d}}{\mathrm{d}\tau}\begin{pmatrix}I^\uparrow\\ I^\downarrow\end{pmatrix}=\dfrac{1}{\mu_1}\begin{pmatrix}\omega(1-b)-1 &amp; \omega b\\ -\omega b &amp; 1-\omega(1-b)\end{pmatrix}\begin{pmatrix}I^\uparrow\\ I^\downarrow\end{pmatrix}+\text{源}\)，特征值就是指数增长率。</p>
+<h4 id="536-page-3031">5.3.6 化成二阶方程（Page 30–31）</h4>
+<p>令</p>
+<p>
+
+<div class="mathblock">\[M=I^\uparrow+I^\downarrow,\qquad N=I^\uparrow-I^\downarrow,\]</div>
+
+</p>
+<p>并注意恒等式 \((1-2b)=g\)（因为 \(b=(1-g)/2\)），把两个方程相加、相减：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;\mu_1\frac{\mathrm{d}M}{\mathrm{d}\tau}=(1-\omega g)N-(S^{-}-S^{+})e^{-\tau/\mu_0}\;}\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;\mu_1\frac{\mathrm{d}N}{\mathrm{d}\tau}=(1-\omega)M-(S^{-}+S^{+})e^{-\tau/\mu_0}\;}\]</div>
+
+</p>
+<blockquote>
+<p><strong>记号说明</strong>：Page 30–32 把第二个式子的 \((1-\omega)\) 印成了 \(1-\bar{\omega}\)（带横）。按上下文与 Liou 的标准推导，这里就是单散射反照率 \(\omega\)，横线属排版笔误，<strong>按 \((1-\omega)\) 理解</strong>。</p>
+</blockquote>
+<p>再对两式求导、互相代入（Page 31）：</p>
+<p>
+
+<div class="mathblock">\[\frac{\mathrm{d}^2M}{\mathrm{d}\tau^2}=k^2M+Z_1e^{-\tau/\mu_0},\qquad
+\frac{\mathrm{d}^2N}{\mathrm{d}\tau^2}=k^2N+Z_2e^{-\tau/\mu_0}\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[k^2=\frac{(1-\omega)(1-\omega g)}{\mu_1^2}\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[Z_1=-\frac{(1-\omega g)(S^{-}+S^{+})}{\mu_1^2}+\frac{S^{-}-S^{+}}{\mu_1\mu_0},\qquad
+Z_2=-\frac{(1-\omega)(S^{-}-S^{+})}{\mu_1^2}+\frac{S^{-}+S^{+}}{\mu_1\mu_0}\]</div>
+
+</p>
+<p><strong>注意 \(k^2\) 与 Eddington 的 \(k^2\) 差一个 \(\mu_1^2\)</strong>：Eddington 的 \(k^2=3(1-\omega)(1-\omega g)\)，二流的 \(k^2=(1-\omega)(1-\omega g)/\mu_1^2\)，而 \(\mu_1^2=1/3\)，所以 \(1/\mu_1^2=3\)——<strong>两者其实是同一个 \(k\)</strong>。这不是巧合：Eddington 与二流在低阶上是等价的（这也是为什么两章都叫"二流类方法"）。</p>
+<h4 id="537-page-32">5.3.7 解（Page 32）</h4>
+<p>二阶方程的解 = 齐次解 + 特解：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;I^\uparrow=I(\tau,\mu_1)=Kve^{k\tau}+Hue^{-k\tau}+\varepsilon e^{-\tau/\mu_0}\;}\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;I^\downarrow=I(\tau,-\mu_1)=Kue^{k\tau}+Hve^{-k\tau}+\gamma e^{-\tau/\mu_0}\;}\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[v=\frac{1+a}{2},\quad u=\frac{1-a}{2},\quad
+a^2=\frac{1-\omega}{1-\omega g},\quad
+\varepsilon=\frac{\alpha+\beta}{2},\quad \gamma=\frac{\alpha-\beta}{2}\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[\alpha=\frac{Z_1\mu_0^2}{1-\mu_0^2k^2},\qquad \beta=\frac{Z_2\mu_0^2}{1-\mu_0^2k^2}\]</div>
+
+</p>
+<p><strong>这里 \(a\) 就是"正向/反向流之间的耦合系数"</strong>：\(\omega=0\)（纯吸收）时 \(a=1\)，\(v=1\)、\(u=0\)，上行与下行解完全解耦（各走各的指数）；\(\omega=1\)、\(g=0\)（纯散射、各向同性）时 \(a=0\)，\(v=u=1/2\)，上下行完全耦合（能量在两边平均分配）。</p>
+<h4 id="538-page-33">5.3.8 边界条件与通量（Page 33）</h4>
+<p>假设层顶、层底都<strong>没有外来漫射分量</strong>（同 §4.6 的黑地表 + 无下行漫射）：</p>
+<p>
+
+<div class="mathblock">\[K=-\frac{\varepsilon ve^{-\tau_1/\mu_0}-\gamma ue^{-k\tau_1}}{v^2e^{k\tau_1}-u^2e^{-k\tau_1}},\qquad
+H=-\frac{\varepsilon ue^{-\tau_1/\mu_0}-\gamma ve^{-k\tau_1}}{v^2e^{k\tau_1}-u^2e^{-k\tau_1}}\]</div>
+
+</p>
+<p>（\(\tau_1\) 是这一层的总光学厚度；讲义这里用 \(\tau_1\) 表示层厚，跟前面的 \(\tau^{*}\) 是同一个意思。）</p>
+<p>漫射通量（DOM 两流版）：</p>
+<p>
+
+<div class="mathblock">\[\boxed{\;F^\uparrow(\tau)=2\pi\mu_1I^\uparrow,\qquad F^\downarrow(\tau)=2\pi\mu_1I^\downarrow\;}\]</div>
+
+</p>
+<p><strong>为什么是 \(2\pi\mu_1\)</strong>：两流近似里每个流只有一个方向 \(\pm\mu_1\)、权重为 1，所以通量 = \(2\pi\cdot\mu_1\cdot I\)（立体角 \(\pi\) 的"半球"近似成一个方向，\(\mu_1\) 是投影因子）。这比 SHM 里 \(\pi(I_0\pm\frac23I_1)\) 的写法更粗糙，但<strong>两流法本来就是做工程估算的</strong>，不是为了高精度。</p>
+<h3 id="54-adding-method">5.4 叠加大法（Adding Method）</h3>
+<p>讲义只在 Page 20 提了名字（"Adding Method"），本讲不展开。理解它的定位就够：</p>
+<ul>
+<li><strong>SHM</strong>：把函数按角度"投影"成一组矩；</li>
+<li><strong>DOM</strong>：把角度"切成格子"；</li>
+<li><strong>Adding</strong>：先算<strong>单层</strong>的反射率/透过率（可以由任何方法给），再把多层用矩阵"叠加"起来——适合云层、气溶胶层这类<strong>分层明显</strong>的大气。</li>
+</ul>
+<p>三种方法在气候模式里的分工：DOM（尤其 DISORT）最常用、精度最高；二流近似最省算力、常用于短波辐射参数化；Adding 用于云-气溶胶分层处理。</p>
+<hr />
+<h2 id="6-disort">6. DISORT：把上面的方法做成工业软件</h2>
+<h3 id="61-disort-page-34">6.1 DISORT 小组（Page 34）</h3>
+<p>Page 34 是一张 1999 年 5 月 24 日的老照片，四位作者：<strong>Laszlo</strong>（Laszlo Rothman）、<strong>Tsay</strong>（蔡锡祺，S.-C. Tsay）、<strong>Stamnes</strong>（Knut Stamnes）、<strong>Wiscombe</strong>（Warren Wiscombe）。照片上方那句 <em>"What seemed only a 6-month project thus stretched into 3 years"</em>（"本以为六个月能完事，结果拖了三年"）——这句是辐射传输代码圈的著名吐槽，也说明<strong>"把公式变成能跑的代码"比推公式难得多</strong>。</p>
+<p>DISORT（DIScrete ORdinates radiaTive transfer）就是 DOM 方法的经典实现，被大量气候模式（如 CCSM、WRF 的辐射模块）、遥感反演和大气化学模式引用。</p>
+<h3 id="62-page-35">6.2 流程图怎么读（Page 35）</h3>
+<p>流程图有<strong>两层循环</strong>，这是理解它的关键：</p>
+<p><strong>外层：逐层循环（layer loop）</strong></p>
+<pre><code>Initialize / Self-test / Check input variables
+        ↓
+Perform setup operations; Initialize azimuth index m = 0
+        ↓
+Compute associated Legendre functions Λ_l^m
+        ↓
+┌──→ Compute homogeneous solution for layer p
+│         ↓
+│    Direct-beam or thermal source? ──Yes──→ Compute appropriate particular solution
+│         ↓ No                                    │
+│    all layers finished? ──No(p=p+1)─────────────┘
+│         ↓ Yes
+│    Apply boundary conditions to obtain constants
+│         ↓
+└──  (进入方位循环)
+</code></pre>
+<p><strong>内层：方位分量循环（azimuth/order loop）</strong></p>
+<pre><code>    m = 0? ──Yes──→ Compute fluxes, mean intensities, ...
+        ↓ No
+    Compute m-th azimuthal component of intensity
+        ↓
+    Need intensity? ──Yes──→ (回到 compute m-th component)
+        ↓ No
+    All azimuthal components finished? ──No(m=m+1)──→ (回到 m-th component)
+        ↓ Yes
+    Compute final intensity as sum of azimuthal components
+        ↓
+    Correct intensity for single, double scattering
+        ↓
+    Return output to user
+</code></pre>
+<p><strong>每一步在干什么</strong>（对照前几节）：</p>
+<table>
+<thead>
+<tr>
+<th>流程框</th>
+<th>对应前文</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute associated Legendre functions \(\Lambda_l^m\)</td>
+<td>§5.2 的 Legendre 展开</td>
+<td>完整版要带方位分量，所以用<strong>连带</strong> Legendre 函数</td>
+</tr>
+<tr>
+<td>Compute homogeneous solution for layer \(p\)</td>
+<td>§5.3.7 的 \(Kve^{k\tau}+Hue^{-k\tau}\)</td>
+<td>每层先求齐次解，层内假定参数均匀</td>
+</tr>
+<tr>
+<td>Direct-beam or thermal source?</td>
+<td>§3.2 的源函数三项</td>
+<td>有太阳直射源 → 求直射特解；有热源 → 求热发射特解</td>
+</tr>
+<tr>
+<td>Apply boundary conditions</td>
+<td>§5.3.8</td>
+<td>层与层之间要求"上行/下行强度连续"，顶底给边界条件</td>
+</tr>
+<tr>
+<td>\(m\) 循环</td>
+<td>完整球谐的方位部分</td>
+<td>讲义前面的推导假设了无方位依赖（\(m=0\)），DISORT 要算 \(\cos m\phi\)、\(\sin m\phi\) 各阶</td>
+</tr>
+<tr>
+<td>Correct intensity for single, double scattering</td>
+<td>§5.2/§5.3 的截断误差</td>
+<td>数值解在高阶截断，单次/二次散射单独解析修正（stamnes 等人的经典技巧）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么"先算通量、再算强度"</strong>：\(m=0\)（方位平均）那一支直接给通量与平均强度，算力最省；只有用户明确要"某个方向的强度"时，才继续算 \(m\ge1\) 的方位分量。这解释了流程图上 "Need intensity?" 那个判断。</p>
+<hr />
+<h2 id="7">7. 关键公式速查表</h2>
+<h3 id="71-rte">7.1 从消光到 RTE</h3>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>公式</th>
+<th>页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>消光（变暗）</td>
+<td>\(\mathrm{d}I_\lambda=-k_\lambda\rho_\lambda I_\lambda\,\mathrm{d}s\)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>源项（变亮）</td>
+<td>\(\mathrm{d}I_\lambda=j_\lambda\rho_\lambda\,\mathrm{d}s\)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>无坐标 RTE</td>
+<td>\(\dfrac{\mathrm{d}I_\lambda}{k_\lambda\rho_\lambda\mathrm{d}s}=-I_\lambda+J_\lambda\)，\(J_\lambda=j_\lambda/k_\lambda\)</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-beerbouguerlambert">7.2 Beer–Bouguer–Lambert</h3>
+<table>
+<thead>
+<tr>
+<th>形式</th>
+<th>公式</th>
+<th>页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一般</td>
+<td>\(I_\lambda(s_1)=I_\lambda(0)\exp\left(-\int_0^{s_1}k_\lambda\rho\,\mathrm{d}s\right)\)</td>
+<td>6</td>
+</tr>
+<tr>
+<td>均匀介质</td>
+<td>\(I_\lambda(s_1)=I_\lambda(0)\exp(-k_\lambda u)\)，\(u=\int_0^{s_1}\rho\,\mathrm{d}s\)</td>
+<td>7</td>
+</tr>
+<tr>
+<td>光学厚度</td>
+<td>\(I_\lambda(s_1)=I_\lambda(0)\exp[-\tau_\lambda(s_1,0)]\)</td>
+<td>8</td>
+</tr>
+<tr>
+<td>体消光</td>
+<td>\(I_\lambda(s_1)=I_\lambda(0)\exp\left(-\int_0^{s_1}\beta_\lambda\,\mathrm{d}s\right)\)</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-rte">7.3 平面平行标量 RTE</h3>
+<p>
+
+<div class="mathblock">\[\mu\frac{\mathrm{d}I(\tau;\mu,\phi)}{\mathrm{d}\tau}=I(\tau;\mu,\phi)-J(\tau;\mu,\phi)\]</div>
+
+</p>
+<p>
+
+<div class="mathblock">\[J=\frac{\omega}{4\pi}\int_{0}^{2\pi}\!\!\int_{-1}^{1}IP\,\mathrm{d}\mu'\mathrm{d}\phi'+\frac{\omega}{4\pi}F_\odot P(\mu,\phi;-\mu_0,\phi_0)e^{-\tau/\mu_0}+(1-\omega)B[T]\]</div>
+
+</p>
+<p>无方位依赖：</p>
+<p>
+
+<div class="mathblock">\[\mu\frac{\mathrm{d}I(\tau,\mu)}{\mathrm{d}\tau}=I-\frac{\omega}{2}\int_{-1}^{1}I(\tau,\mu')P(\mu,\mu')\,\mathrm{d}\mu'-\frac{\omega}{4\pi}F_0P(\mu,-\mu_0)e^{-\tau/\mu_0}+(1-\omega)B[T]\]</div>
+
+</p>
+<h3 id="74">7.4 单次散射近似</h3>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>公式</th>
+<th>页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>源函数</td>
+<td>\(J\simeq\dfrac{\omega}{4\pi}F_\odot P(\mu,\phi;-\mu_0,\phi_0)e^{-\tau/\mu_0}\)</td>
+<td>12</td>
+</tr>
+<tr>
+<td>RTE</td>
+<td>\(\mu\dfrac{\mathrm{d}I}{\mathrm{d}\tau}=I-\dfrac{\omega}{4\pi}F_0P(\mu,-\mu_0)e^{-\tau/\mu_0}\)</td>
+<td>12</td>
+</tr>
+<tr>
+<td>TOA 上行（一般）</td>
+<td>\(I^\uparrow(0)=\dfrac{\mu_0F_\odot}{\pi}\dfrac{\omega}{4(\mu+\mu_0)}P\{1-e^{-\tau^*(1/\mu+1/\mu_0)}\}\)</td>
+<td>16</td>
+</tr>
+<tr>
+<td>TOA 上行（\(\tau^*\ll1\)）</td>
+<td>\(I^\uparrow(0)=F_0\omega\dfrac{P(\mu,\phi,-\mu_0,\phi_0)}{4\pi}\dfrac{\tau^*}{\mu}\)</td>
+<td>16</td>
+</tr>
+<tr>
+<td>双向反射率</td>
+<td>\(R=\dfrac{\pi I(0)}{\mu_0F_\odot}=\tau^*\dfrac{\omega}{4\mu\mu_0}P(\mu,\phi;-\mu_0,\phi_0)\)</td>
+<td>17</td>
+</tr>
+<tr>
+<td>地面透射（\(\mu\ne\mu_0\)）</td>
+<td>\(I^\downarrow(\tau^*,-\mu)=\dfrac{\omega}{4\pi}\dfrac{\mu_0F_0}{\mu-\mu_0}P[e^{-\tau^*/\mu}-e^{-\tau^*/\mu_0}]\)</td>
+<td>18</td>
+</tr>
+<tr>
+<td>地面透射（\(\mu=\mu_0\)）</td>
+<td>\(I^\downarrow(\tau^*,-\mu_0)=\dfrac{\omega}{4\pi}\dfrac{F_0}{\mu_0}P\tau^*e^{-\tau^*/\mu_0}\)</td>
+<td>18</td>
+</tr>
+</tbody>
+</table>
+<h3 id="75-shm-eddington">7.5 SHM / Eddington</h3>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>展开</td>
+<td>\(P=\sum\varpi_\ell P_\ell(\mu)P_\ell(\mu')\)，\(I=\sum I_\ell(\tau)P_\ell(\mu)\)</td>
+</tr>
+<tr>
+<td>N 阶方程</td>
+<td>\(\dfrac{\ell}{2\ell-1}\dfrac{\mathrm{d}I_{\ell-1}}{\mathrm{d}\tau}+\dfrac{\ell+1}{2\ell+3}\dfrac{\mathrm{d}I_{\ell+1}}{\mathrm{d}\tau}=I_\ell(1-\dfrac{\omega\varpi_\ell}{2\ell+1})-\dfrac{\omega}{4\pi}\varpi_\ell P_\ell(-\mu_0)F_\odot e^{-\tau/\mu_0}\)</td>
+</tr>
+<tr>
+<td>Eddington 两式</td>
+<td>\(\dfrac{\mathrm{d}I_1}{\mathrm{d}\tau}=3(1-\omega)I_0-\dfrac{3\omega}{4\pi}F_\odot e^{-\tau/\mu_0}\)；\(\dfrac{\mathrm{d}I_0}{\mathrm{d}\tau}=(1-\omega g)I_1+\dfrac{3\omega}{4\pi}g\mu_0F_\odot e^{-\tau/\mu_0}\)</td>
+</tr>
+<tr>
+<td>截断相函数</td>
+<td>\(P(\mu,\mu')=1+3g\mu\mu'\)，\(I=I_0+I_1\mu\)</td>
+</tr>
+<tr>
+<td>二阶方程</td>
+<td>\(\dfrac{\mathrm{d}^2I_0}{\mathrm{d}\tau^2}=k^2I_0-\chi e^{-\tau/\mu_0}\)，\(k^2=3(1-\omega)(1-\omega g)\)，\(\chi=\dfrac{3\omega F_\odot}{4\pi}(1+g-\omega g)\)</td>
+</tr>
+<tr>
+<td>解</td>
+<td>\(I_0=Ke^{k\tau}+He^{-k\tau}+\Psi e^{-\tau/\mu_0}\)，\(\Psi=\dfrac{3\omega F_\odot}{4\pi}\dfrac{1+g(1-\omega)}{k^2-1/\mu_0^2}\)</td>
+</tr>
+<tr>
+<td>通量</td>
+<td>\(F^\uparrow=\pi(I_0+\tfrac23I_1)\)，\(F^\downarrow=\pi(I_0-\tfrac23I_1)\)（讲义式；标准定义见 §5.2.5）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="76-dom">7.6 DOM / 二流</h3>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gauss 求积</td>
+<td>\(\int_{-1}^{1}f\,\mathrm{d}\mu\approx\sum_{j=-n}^{n}a_jf(\mu_j)\)，\(\sum a_j=2\)</td>
+</tr>
+<tr>
+<td>离散 RTE</td>
+<td>见 §5.3.4</td>
+</tr>
+<tr>
+<td>二流参数</td>
+<td>\(\mu_1=1/\sqrt3\)，\(a_{\pm1}=1\)，\(b=(1-g)/2\)，\(S^\pm=\dfrac{F_\odot\omega}{4\pi}(1\pm3g\mu_1\mu_0)\)</td>
+</tr>
+<tr>
+<td>M/N 方程</td>
+<td>\(\mu_1\dfrac{\mathrm{d}M}{\mathrm{d}\tau}=(1-\omega g)N-(S^--S^+)e^{-\tau/\mu_0}\)；\(\mu_1\dfrac{\mathrm{d}N}{\mathrm{d}\tau}=(1-\omega)M-(S^-+S^+)e^{-\tau/\mu_0}\)</td>
+</tr>
+<tr>
+<td>二阶方程</td>
+<td>\(\dfrac{\mathrm{d}^2M}{\mathrm{d}\tau^2}=k^2M+Z_1e^{-\tau/\mu_0}\)，\(k^2=\dfrac{(1-\omega)(1-\omega g)}{\mu_1^2}\)</td>
+</tr>
+<tr>
+<td>解</td>
+<td>\(I^\uparrow=Kve^{k\tau}+Hue^{-k\tau}+\varepsilon e^{-\tau/\mu_0}\)；\(I^\downarrow=Kue^{k\tau}+Hve^{-k\tau}+\gamma e^{-\tau/\mu_0}\)</td>
+</tr>
+<tr>
+<td>系数</td>
+<td>\(v=(1+a)/2\)，\(u=(1-a)/2\)，\(a^2=\dfrac{1-\omega}{1-\omega g}\)，\(\varepsilon=(\alpha+\beta)/2\)，\(\gamma=(\alpha-\beta)/2\)，\(\alpha=\dfrac{Z_1\mu_0^2}{1-\mu_0^2k^2}\)，\(\beta=\dfrac{Z_2\mu_0^2}{1-\mu_0^2k^2}\)</td>
+</tr>
+<tr>
+<td>通量</td>
+<td>\(F^\uparrow=2\pi\mu_1I^\uparrow\)，\(F^\downarrow=2\pi\mu_1I^\downarrow\)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8">8. 常见错误与易混符号</h2>
+<h3 id="81">8.1 符号类</h3>
+<table>
+<thead>
+<tr>
+<th>容易混的</th>
+<th>正确理解</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(\mu\) 与 \(\mu_0\)</td>
+<td>\(\mu\) 是观测（出射）方向余弦；\(\mu_0\) 是太阳天顶角余弦</td>
+<td>把 \(\mu_0\) 当观测角，直射源项全反</td>
+</tr>
+<tr>
+<td>\(-\mu_0\) 与 \(\mu_0\)</td>
+<td>太阳是<strong>下行</strong>，相函数里写 \(P(\mu,-\mu_0)\)；直射衰减里写 \(e^{-\tau/\mu_0}\)（正号）</td>
+<td>写成 \(P(\mu,\mu_0)\) 会得到"太阳在上方往上照"的荒谬结果</td>
+</tr>
+<tr>
+<td>\(\tau\)、\(\tau^*\)、\(\tau_1\)</td>
+<td>\(\tau\) 是变量（某一深度），\(\tau^*\)（或 \(\tau_1\)）是整层总光学厚度</td>
+<td>边界条件代错位置</td>
+</tr>
+<tr>
+<td>\(\omega\) 与 \(\varpi_\ell\)</td>
+<td>\(\omega\) 一个数（单散射反照率）；\(\varpi_\ell\) 是一串数（相函数展开系数）</td>
+<td>把展开系数当反照率，\(k\) 公式算错</td>
+</tr>
+<tr>
+<td>\(k\)（衰减率）与 \(k_\lambda\)（质量消光截面）</td>
+<td>前者来自 \(\mathrm{d}^2I/\mathrm{d}\tau^2=k^2I\)，后者是 \(\beta_\lambda=k_\lambda\rho\) 里的</td>
+<td>两个 \(k\) 完全无关，写混会得出"光学厚度有量纲"的笑话</td>
+</tr>
+<tr>
+<td>\(b\) 与 \(g\)</td>
+<td>\(b=(1-g)/2\)，后向散射比；\(g\) 不对称因子</td>
+<td>二流方程里把 \(b\) 当 \(g\) 会差一倍</td>
+</tr>
+<tr>
+<td>\(u\)（路径长度）与 \(u=(1-a)/2\)（二流参量）</td>
+<td>前者在 §2，后者在 §5.3.7</td>
+<td>同名不同义，看上下文</td>
+</tr>
+<tr>
+<td>\(\bar{\omega}\)（Page 30–32）</td>
+<td>应为 \(\omega\)（单散射反照率），横线是排版</td>
+<td>别当成"有效反照率"另立新量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82">8.2 推导类</h3>
+<ol>
+<li><strong>消光项与源项的方向别搞反</strong>：\(\mu\,\mathrm{d}I/\mathrm{d}\tau=I-J\)，\(J\) 增大使 \(\mathrm{d}I/\mathrm{d}\tau\) 变小——<strong>看起来反直觉，但这是"源在方程右边带负号"的约定</strong>；热发射在 \(J\) 里是<strong>正的</strong>（Page 11），Page 10 的负号是笔误。</li>
+<li><strong>积分限跟着观测方向走</strong>：上行积分 \(\tau\to\tau^*\)，下行 \(0\to\tau\)；写反了会让指数符号错。</li>
+<li><strong>分段函数要单独检验 \(\mu=\mu_0\)</strong>：地面透射在 \(\mu=\mu_0\) 时分母为零，必须用第二个公式（\(\tau^*\) 乘指数）。</li>
+<li><strong>\((-1)^\ell\) 不能丢</strong>：DOM 离散式里直射项含 \((-1)^\ell\)（来自 \(P_\ell(-\mu_0)\)），丢了奇数阶会全错。</li>
+<li><strong>"通量"的因子 \(2\pi\) 与 \(\pi\)</strong>：SHM 的 \(\pi(I_0\pm\frac23I_1)\) 与 DOM 的 \(2\pi\mu_1I\) 是两套离散化的近似，别混用；定义 \(F=2\pi\int I\mu\,\mathrm{d}\mu\) 时前者要补 \(2\pi\)。</li>
+</ol>
+<h3 id="83">8.3 概念类</h3>
+<ol>
+<li><strong>单次散射近似 ≠ 只考虑一个粒子</strong>：它是"整层只散射一次"，判据是 \(\tau^*&lt;0.1\)，与 \(\omega\)、粒子数无关。</li>
+<li><strong>单次散射近似 ≠ 忽略散射</strong>：忽略散射是 Beer 定律（纯消光），单次散射是<strong>保留一次散射、忽略多次</strong>——两者差一个量级。</li>
+<li><strong>Eddington ≠ 二流</strong>：Eddington 是 SHM 的 \(N=1\)（展开到 \(\ell=1\)），二流是 DOM 的 \(j=\pm1\)（两个方向）；低阶下等价，但推导路径不同，系数写法也不同。</li>
+<li><strong>"黑地表"不是"黑体"</strong>：黑地表指反照率为零（不反射），与热发射无关；热发射另有 \(B[T]\) 项。</li>
+<li><strong>卫星反演 AOD 用 \(R\propto\tau^*\) 只在光学薄时成立</strong>：厚云（\(\tau^*\gg1\)）时 \(1-e^{-\cdots}\to1\)，反射率饱和、与 \(\tau^*\) 无关——这就是"厚云反演失效"的物理原因。</li>
+</ol>
+<hr />
+<h2 id="9">9. 复习与作业对接</h2>
+<h3 id="91">9.1 必须能独立写出（闭卷标准）</h3>
+<ol>
+<li>从消光 + 源项推导无坐标系的 RTE：\(\dfrac{\mathrm{d}I_\lambda}{k_\lambda\rho_\lambda\mathrm{d}s}=-I_\lambda+J_\lambda\)；</li>
+<li>Beer–Bouguer–Lambert 定律的四种等价写法，并说出各自何时用；</li>
+<li>平面平行假设下 \(\mathrm{d}s=\mathrm{d}z/\mu\) 的几何关系；</li>
+<li>标量 RTE 的三项源函数（多次散射、一次散射、热发射），并解释每一项的物理；</li>
+<li>单次散射近似的适用条件与源函数形式；</li>
+<li>单次散射近似下 TOA 上行强度的一般式与小 \(\tau^*\) 简化式；</li>
+<li>双向反射率 \(R\) 的定义与"卫星反演 AOD"的逻辑链；</li>
+<li>地面透射强度的两种情形（\(\mu\ne\mu_0\) 与 \(\mu=\mu_0\)）；</li>
+<li>Eddington 近似的两个方程与二阶形式；</li>
+<li>二流近似的 \(b=(1-g)/2\)、\(S^\pm\) 与 \(M/N\) 方程。</li>
+</ol>
+<h3 id="92">9.2 三个"手算"练习</h3>
+<p><strong>练习 1（量级）</strong>：假设气溶胶层 \(\tau^*=0.1\)、\(\omega=0.95\)、\(g=0.7\)、\(\mu_0=0.8\)、\(\mu=1\)（天顶观测）。用单次散射公式估算 TOA 上行漫射强度占入射直射的比例。</p>
+<p>思路：用 \(I^\uparrow(0)=F_0\omega\dfrac{P}{4\pi}\dfrac{\tau^*}{\mu}\)，先算 \(P(\mu=1,\mu'=-0.8)\)（需要相函数模型，若取 \(P=1+3g\mu\mu'\)，得 \(P=1+3\times0.7\times1\times(-0.8)=1-1.68=-0.68\)——<strong>这是说明"相函数可能为负"的好例子</strong>：(P(\mu,\mu')) 在低阶截断下可为负，说明该模型对后向不适用，实际要用完整 Mie 相函数）。这个练习的价值不是算数，而是<strong>发现模型边界</strong>。</p>
+<p><strong>练习 2（对比）</strong>：同一层大气，\(\tau^*=0.1\) 与 \(\tau^*=1\)，单次散射公式给出的反射率分别是多少？真实反射率（含多次散射）会怎样偏离？</p>
+<p>思路：单次公式 \(R\propto\tau^*\)；\(\tau^*\) 增大到 1 时，\(1-e^{-\tau^*(1+1/\mu_0)}\) 明显小于 \(\tau^*(1+1/\mu_0)\)，单次公式<strong>高估</strong>；真实值需多次散射（二流或 DISORT）。</p>
+<p><strong>练习 3（符号）</strong>：写出 \(\mu=\mu_0\) 时地面透射强度的推导，验证它是 \(\mu\ne\mu_0\) 式的极限。</p>
+<p>思路：对 \([e^{-\tau^*/\mu}-e^{-\tau^*/\mu_0}]/(\mu-\mu_0)\) 取 \(\mu\to\mu_0\) 的极限，用洛必达：分子导数对 \(\mu\) 求导是 \(\tau^*/\mu^2\cdot e^{-\tau^*/\mu}\)，分母导数是 1，极限 \(=\tau^*e^{-\tau^*/\mu_0}/\mu_0^2\)——再乘外面的 \(\frac{\omega}{4\pi}\mu_0F_0P\) 得 \(\frac{\omega}{4\pi}\frac{F_0}{\mu_0}P\tau^*e^{-\tau^*/\mu_0}\) ✓ 与 Page 18 第二式一致。</p>
+<h3 id="93">9.3 与下一讲的衔接</h3>
+<ul>
+<li>4-2 会把热发射项 \(B[T]\) 展开成"大气向上辐射 + 地面辐射"的完整形式，用同样的"源 + 衰减"框架逐层积分；</li>
+<li>那时你会发现：<strong>短波（太阳）与长波（热红外）用的是同一套 RTE，只是源项换了个名字</strong>——这是本讲最值得带走的一句话。</li>
+</ul>
+<hr />
+<p><em>笔记整理于 2026-11-25</em></p>
+<footer>由 DeepSeek Harness 生成 · 公式用 MathJax 本地渲染（离线可用）</footer>
+</main>
+</div>
+</body>
+</html>

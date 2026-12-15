@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 学习 / 统计实践：Session 02 · Forecast Verification（预报检验） Met Office 手机 App 对 2012 年每天 15 时气温的预报，对比 RUAO 同日观测。 两种提前时间： 24 小时 和 72 小时 。 文件夹结构 数据说明 列 含义 --- --- day 年积日 ">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wsy304450907-boop.github.io/read/de23a1b8048dd/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="README · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 学习 / 统计实践：Session 02 · Forecast Verification（预报检验） Met Office 手机 App 对 2012 年每天 15 时气温的预报，对比 RUAO 同日观测。 两种提前时间： 24 小时 和 72 小时 。 文件夹结构 数据说明 列 含义 --- --- day 年积日 ">
+<meta property="og:url" content="https://wsy304450907-boop.github.io/read/de23a1b8048dd/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "README", "description": "Session 02 · Forecast Verification（预报检验） Met Office 手机 App 对 2012 年每天 15 时气温的预报，对比 RUAO 同日观测。 两种提前时间： 24 小时 和 72 小时 。 文件夹结构 数据说明 列 含义 --- --- day 年积日 1–366（2012 是闰年） fcst 15 时预报气温（°C， 整数 ） obs 15 时观测气温（°C， 1 位小数 ） 缺测用 na", "inLanguage": "zh-CN", "dateModified": "2026-11-18", "author": {"@id": "https://wsy304450907-boop.github.io/#person"}, "publisher": {"@id": "https://wsy304450907-boop.github.io/#website"}, "mainEntityOfPage": "https://wsy304450907-boop.github.io/read/de23a1b8048dd/", "isPartOf": "https://wsy304450907-boop.github.io/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="works">画稿</a>
+    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/reading/">← 返回</a> · 学习 / 统计实践</p><h1>README</h1><p class="ssr-note">学习 / 统计实践 · 更新 2026.11.18 · 原文 2490 字符 · MD</p><p class="ssr-lead">Session 02 · Forecast Verification（预报检验） Met Office 手机 App 对 2012 年每天 15 时气温的预报，对比 RUAO 同日观测。 两种提前时间： 24 小时 和 72 小时 。 文件夹结构 数据说明 列 含义 --- --- day 年积日 1–366（2012 是闰年） fcst 15 时预报气温（°C， 整数 ） obs 15 时观测气温（°C， 1 位小数 ） 缺测用 na</p><div class="ssr-doc-body"><p>Met Office 手机 App 对 2012 年每天 15 时气温的预报，对比 RUAO 同日观测。<br />
+两种提前时间：<strong>24 小时</strong> 和 <strong>72 小时</strong>。</p>
+<h2 id="_1">文件夹结构</h2>
+<pre><code>Session_02_ForecastVerification/
+├── temps2012_24hr.txt                    24hr 提前量（day, fcst, obs）
+├── temps2012_72hr.txt                    72hr 提前量（obs 与上面完全相同）
+├── 01_exercise1_load_and_clean.py        加载 + 缺测处理 + 精度检查
+├── 02_exercise2_forecast_attributes.py   bias / corr / RMSE
+├── 03_exercise3_contingency.py           2x2 列联表 + POD/FAR/CSI/HSS
+├── Exercise1_运行结果.txt
+├── Exercise2_运行结果.txt
+├── Exercise3_运行结果.txt
+├── plots/
+│   ├── fig1_forecast_vs_observation.png  时间序列对比
+│   └── fig2_forecast_attributes.png      散点 + 误差分布
+└── README.md
+</code></pre>
+<h2 id="_2">数据说明</h2>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>day</code></td>
+<td>年积日 1–366（2012 是闰年）</td>
+</tr>
+<tr>
+<td><code>fcst</code></td>
+<td>15 时预报气温（°C，<strong>整数</strong>）</td>
+</tr>
+<tr>
+<td><code>obs</code></td>
+<td>15 时观测气温（°C，<strong>1 位小数</strong>）</td>
+</tr>
+</tbody>
+</table>
+<p>缺测用 <code>nan</code> 表示。</p>
+<hr />
+<h2 id="exercise-1">Exercise 1 · 加载与缺测</h2>
+<ul>
+<li>两个文件各 366 行 × 3 列</li>
+<li>缺测分布：<code>fcst</code> 列 5 个、<code>obs</code> 列 14 个（两个文件相同）</li>
+<li>含缺测的行：data24 有 19 行、data72 有 19 行，<strong>合并后 23 行</strong>（有重叠，不是 19+19）</li>
+<li><strong>丢失 23 天，剩 343 天</strong> ← 题目问的答案</li>
+</ul>
+<p><strong>精度差异</strong>（第 5 步要看出来的）：预报全是整数（1 °C 精度），观测 88% 带一位小数（0.1 °C 精度）。图上预报是台阶状、观测是连续曲线。这也是 Exercise 3 把阈值设成 <strong>19.5</strong> 而不是 20 的原因。</p>
+<hr />
+<h2 id="exercise-2">Exercise 2 · 预报属性</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>24hr</th>
+<th>72hr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean bias (°C)</td>
+<td><strong>−0.1073</strong></td>
+<td><strong>−0.4688</strong></td>
+</tr>
+<tr>
+<td>Correlation</td>
+<td><strong>0.9791</strong></td>
+<td><strong>0.9581</strong></td>
+</tr>
+<tr>
+<td>RMSE (°C)</td>
+<td><strong>1.2077</strong></td>
+<td><strong>1.7612</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>72hr 的 bias 更大</strong>（−0.469 vs −0.107），两个都是负的，说明预报系统性<strong>偏冷</strong>，提前时间越长越冷。</li>
+<li><strong>24hr 在三项指标上全面占优</strong>：bias 小、相关高、RMSE 从 1.76 降到 1.21（降 31%）。</li>
+</ul>
+<hr />
+<h2 id="exercise-3-195-c-47">Exercise 3 · 列联表（暖日阈值 19.5 °C，实际暖日 47 天）</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>24hr</th>
+<th>72hr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A（命中）</td>
+<td>42</td>
+<td>37</td>
+</tr>
+<tr>
+<td>B（空报）</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr>
+<td>C（漏报）</td>
+<td>5</td>
+<td>10</td>
+</tr>
+<tr>
+<td>D（正确否定）</td>
+<td>289</td>
+<td>289</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>24hr</th>
+<th>72hr</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACC</td>
+<td>0.9650</td>
+<td>0.9504</td>
+<td>总体准确率</td>
+</tr>
+<tr>
+<td>POD</td>
+<td><strong>0.8936</strong></td>
+<td>0.7872</td>
+<td>命中率</td>
+</tr>
+<tr>
+<td>POFD</td>
+<td>0.0236</td>
+<td>0.0236</td>
+<td>虚警率</td>
+</tr>
+<tr>
+<td>FAR</td>
+<td>0.1429</td>
+<td>0.1591</td>
+<td>空报率</td>
+</tr>
+<tr>
+<td>CSI</td>
+<td><strong>0.7778</strong></td>
+<td>0.6852</td>
+<td>临界成功指数</td>
+</tr>
+<tr>
+<td>Bias</td>
+<td>1.0426</td>
+<td>0.9362</td>
+<td>频率偏差</td>
+</tr>
+<tr>
+<td>HSS</td>
+<td><strong>0.8547</strong></td>
+<td>0.7847</td>
+<td>Heidke 技巧评分</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：</p>
+<ul>
+<li>ACC 看着都很高（0.97 / 0.95），但<strong>这是假象</strong> —— 343 天里只有 47 天暖，一直说不暖也能拿高分。</li>
+<li>真正的问题是<strong>漏报</strong>：72hr 漏了 10 个暖日，24hr 只漏 5 个；空报两边都是 7 天，说明很少瞎报。</li>
+<li><strong>频率 Bias ≠ Exercise 2 的 mean bias</strong>：前者数"次数"（报了几个暖日 vs 实际几个），后者量"数值"（平均差多少度）。24hr 虽然整体略偏冷，但在 20 °C 门槛附近反而多报了两天，所以 Bias 是 1.043；72hr 冷偏差更重，于是少报暖日，Bias 0.936。</li>
+<li>HSS 是最公平的单一指标（扣掉了碰巧猜对的贡献），24hr 0.855 明显高于 72hr 0.785。</li>
+</ul>
+<p><strong>结论</strong>：所有指标一致 —— 24hr 预报优于 72hr，误差的主要形式是<strong>漏报暖日</strong>而非错报。</p>
+<h2 id="_3">数据来源</h2>
+<ul>
+<li>课程 Blackboard 提供的 <code>temps2012_24hr.txt</code> / <code>temps2012_72hr.txt</code></li>
+<li>观测来自 Reading University Atmospheric Observatory (RUAO)</li>
+</ul></div><p><a href="/files/de23a1b8048dd.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
