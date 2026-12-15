@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wsy304450907-boop.github.io/sitemap.xml
+Sitemap: https://z1ro2.work/sitemap.xml
