@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>深蓝档案 · 02 的个人档案室</title>
-<meta name="description" content="深蓝档案是 02 的个人档案室：大气科学学习笔记、AI 生图画稿（Stable Diffusion / ComfyUI / Krea 2）、LoRA 模型与工作流配置；含 Krea 2「移步换景」滚动展墙。">
+<meta name="description" content="深蓝档案是 02 的个人档案室：一条纵向胶片串起画廊、学习区、工坊、关于与检片台。画廊按生成模型归档，1,207 幅图像 + 3 段动态影像全在灯下，Krea 2 的作品也在同一座画廊里。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://z1ro2.work/">
 <meta property="og:site_name" content="深蓝档案">
 <meta property="og:type" content="website">
 <meta property="og:title" content="深蓝档案 · 02 的个人档案室">
-<meta property="og:description" content="深蓝档案是 02 的个人档案室：大气科学学习笔记、AI 生图画稿（Stable Diffusion / ComfyUI / Krea 2）、LoRA 模型与工作流配置；含 Krea 2「移步换景」滚动展墙。">
+<meta property="og:description" content="深蓝档案是 02 的个人档案室：一条纵向胶片串起画廊、学习区、工坊、关于与检片台。画廊按生成模型归档，1,207 幅图像 + 3 段动态影像全在灯下，Krea 2 的作品也在同一座画廊里。">
 <meta property="og:url" content="https://z1ro2.work/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://z1ro2.work/media/thumb/wd9bb3b530329_1100.webp">
@@ -19,6 +19,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/showcase.css">
+<link rel="stylesheet" href="/roll.css">
 <script>
 window.MathJax = {
   tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
@@ -26,7 +27,7 @@ window.MathJax = {
   options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
 };
 </script>
-<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-15";</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-16";</script>
 <script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
 <style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://z1ro2.work/#website", "name": "深蓝档案", "alternateName": "深蓝档案 · 02 的个人档案室", "url": "https://z1ro2.work/", "inLanguage": "zh-CN", "author": {"@id": "https://z1ro2.work/#person"}}, {"@type": "Person", "@id": "https://z1ro2.work/#person", "name": "02", "description": "深蓝档案的档案主人：大气科学专业，AI 画稿创作者，LoRA 训练与 ComfyUI 工作流玩家", "url": "https://z1ro2.work/about/", "knowsAbout": ["大气科学", "辐射传输", "AI 绘画", "Stable Diffusion", "ComfyUI", "LoRA"]}, {"@type": "Person", "@id": "https://z1ro2.work/#dafeiyu", "name": "大肥鱼", "alternateName": "DeepSeek 大肥鱼", "description": "DeepSeek 在 DSH（DeepSeek Harness）里的拟人形象，02 的 AI 搭档，也是深蓝档案网页的整理与搭建者", "url": "https://z1ro2.work/about/"}]}</script>
@@ -49,8 +50,7 @@ window.MathJax = {
   </a>
   <nav class="nav" aria-label="主导航">
     <a href="/" data-link data-nav="home">首页</a>
-    <a href="/works" data-link data-nav="works">画稿</a>
-    <a href="/krea2" data-link data-nav="krea">Krea 2</a>
+    <a href="/#gallery" data-link data-nav="gallery">画廊</a>
     <a href="/reading" data-link data-nav="reading">学习区</a>
     <a href="/studio" data-link data-nav="studio">工坊</a>
     <a href="/about" data-link data-nav="about">关于</a>
@@ -63,7 +63,7 @@ window.MathJax = {
   </div>
 </header>
 
-<main id="main" tabindex="-1"><div class="ssr-fallback"><h1>深蓝档案 · 02 的个人档案室</h1><p class="ssr-lead">02 学大气科学，也画 AI 画稿；住在 DSH（DeepSeek Harness）里的大肥鱼是她的 AI 搭档，这座网页就是大肥鱼整理的。方程、笔记、画稿与配置，都从各自的目录直接挂到这里。</p><p>档案里收着 <b>1207 幅 AI 图像</b>、3 段动态影像、116 篇学习与工坊资料、7 套 ComfyUI 工作流。画稿分九卷胶卷：定稿、表情差分、SD 直出、厚涂探索、画风终选、Krea 2、LoRA 预览、生成实验与动态影像。</p><h2>移步换景 · Krea 2 展墙</h2><p>121 张 Krea 2 画作有专属的滚动叙事展墙：<a href="/krea2/">移步换景</a>——海岸长廊、纸白海报墙、十幕 Mood 与全部画作。</p><h2>逛哪里</h2><ul><li><a href="/works/">画稿 · 九卷胶卷</a>：每卷可拆开看原图与底模、LoRA、采样器、种子、提示词</li><li><a href="/reading/">学习区 · 课程胶卷</a>：辐射传输、云物理、常微分方程、偏微分方程、期末七题型等 116 篇资料</li><li><a href="/studio/">工坊</a>：7 套工作流、提示词与工程档案、LoRA 训练配置</li><li><a href="/about/">关于 02 与大肥鱼</a></li></ul><h2>最近更新</h2><ul><li><a href="/read/dbb45ec0165fe/">七题型答卷操作卡（含例题）</a> · 学习</li><li><a href="/read/d7b0752b834e4/">七题型答卷操作卡</a> · 学习</li><li><a href="/read/d2910fe822fb6/">七题型答卷操作卡（单文件）</a> · 学习</li><li><a href="/read/d75883ca22be7/">题型6-DAlembert-补充详解</a> · 学习</li><li><a href="/read/dd9fa0d7c924c/">题型6-DAlembert-补充详解（单文件）</a> · 学习</li><li><a href="/read/d71420cb6729b/">期末七题型提纲（单文件）</a> · 学习</li></ul><p class="ssr-note">深蓝档案 · 公开档案 · 可被搜索引擎收录</p></div></main>
+<main id="main" tabindex="-1"><div class="ssr-fallback"><h1>深蓝档案 · 02 的个人档案室</h1><p class="ssr-lead">02 学大气科学，也画 AI 画稿；住在 DSH（DeepSeek Harness）里的大肥鱼是 AI 搭档，也是这卷胶片的整理者。方程、笔记、画稿与配置，都从各自的目录直接挂到这一卷里。</p><p>主页面是一条纵向胶片：片头是装片的画格，往下依次是画廊、学习区、工坊、关于与检片台（检索）。档案里收着 <b>1207 幅 AI 图像</b>、3 段动态影像、116 篇学习与工坊资料、7 套 ComfyUI 工作流。</p><h2>画廊 · 按生成模型归档</h2><p>1207 幅图像与 3 段影像一起陈列在灯下，按生成时用的底模分族：Krea 2 122 格；Illustrious XL 226 格；Anima 294 格；RealVisXL 84 格；Animagine XL 30 格；Moss Image 13 格；Lumina 2 6 格；AWPainting 4 格；Qwen-Image 4 格；其他底模 1 格；未记录底模 423 格；动态影像 3 格。Krea 2 的作品也是画廊的一部分，与 Anima、Illustrious XL、RealVisXL 等一同排在画廊里；点开任意一格可看原图、底模、LoRA、采样器、种子与提示词。</p><h2>移步换景 · Krea 2 特别放映</h2><p>Krea 2 另有一条策展滚动展墙：<a href="/krea2/">移步换景</a>——121 张选辑，从海岸长廊、纸白海报墙、十幕 Mood 走到全部画作。</p><h2>一卷里的其他格</h2><ul><li><a href="/reading/">学习区 · 显影之后</a>：辐射传输、云物理、常微分方程、偏微分方程、期末七题型等 116 篇笔记与资料</li><li><a href="/studio/">工坊 · 暗房</a>：7 套 ComfyUI 工作流、提示词与工程档案、LoRA 训练配置</li><li><a href="/about/">关于 02 与大肥鱼</a></li><li><a href="/works/">画廊旧入口</a>（现统一到主页面画廊）</li></ul><h2>最近更新</h2><ul><li><a href="/read/dbb45ec0165fe/">七题型答卷操作卡（含例题）</a> · 学习</li><li><a href="/read/d7b0752b834e4/">七题型答卷操作卡</a> · 学习</li><li><a href="/read/d2910fe822fb6/">七题型答卷操作卡（单文件）</a> · 学习</li><li><a href="/read/d75883ca22be7/">题型6-DAlembert-补充详解</a> · 学习</li><li><a href="/read/dd9fa0d7c924c/">题型6-DAlembert-补充详解（单文件）</a> · 学习</li><li><a href="/read/d71420cb6729b/">期末七题型提纲（单文件）</a> · 学习</li></ul><p class="ssr-note">深蓝档案 · 公开档案 · 可被搜索引擎收录</p></div></main>
 
 <footer class="site-footer" id="siteFooter"></footer>
 

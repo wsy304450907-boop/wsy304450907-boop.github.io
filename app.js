@@ -88,12 +88,16 @@ async function staticApi(path) {
   if (p === "/api/works") {
     const all = await loadStatic("works-all.json");
     const coll = qs.get("coll") || "all";
+    const model = qs.get("model") || "all";
+    const variant = qs.get("variant") || "all";
     const q = (qs.get("q") || "").trim().toLowerCase();
     const sort = qs.get("sort") || "curated";
     const offset = parseInt(qs.get("offset") || "0", 10) || 0;
     const limit = parseInt(qs.get("limit") || "48", 10) || 48;
     let items = coll === "all" ? all.slice() : all.filter((x) => x.coll === coll);
-    if (q) items = items.filter((x) => [x.title, x.file, x.collName, x.series].some((v) => (v || "").toLowerCase().includes(q)));
+    if (model !== "all") items = items.filter((x) => x.modelKey === model);
+    if (variant !== "all") items = items.filter((x) => x.modelVariant === variant);
+    if (q) items = items.filter((x) => [x.title, x.file, x.collName, x.series, x.model, x.modelRaw].some((v) => (v || "").toLowerCase().includes(q)));
     if (sort === "new") items.sort((a, b) => b.mtime - a.mtime);
     else if (sort === "old") items.sort((a, b) => a.mtime - b.mtime);
     else if (sort === "name") items.sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "zh-CN"));
@@ -103,7 +107,7 @@ async function staticApi(path) {
     const q = (qs.get("q") || "").trim().toLowerCase();
     if (!q) return { works: [], docs: [] };
     const idx = await loadStatic("search-index.json");
-    const works = idx.works.filter((w) => [w.title, w.file, w.collName].some((v) => (v || "").toLowerCase().includes(q))).slice(0, 24);
+    const works = idx.works.filter((w) => [w.title, w.file, w.collName, w.model, w.modelKey, w.modelRaw].some((v) => (v || "").toLowerCase().includes(q))).slice(0, 24);
     const titleHits = [], bodyHits = [];
     for (const d of idx.docs) {
       if ((d.title || "").toLowerCase().includes(q)) {
@@ -183,7 +187,7 @@ function renderFooter() {
 }
 
 async function rescan() {
-  const btn = $("#rescanBtn");
+  const btn = $("#rollRescanBtn") || $("#rescanBtn");
   if (!btn || btn.classList.contains("busy")) return;
   btn.classList.add("busy");
   try {
@@ -208,6 +212,7 @@ function navigate(url, replace = false) {
 
 function closeLightbox(push = true) {
   if (!LB.open) return;
+  const wasDeepLink = location.pathname.startsWith("/work/");
   LB.open = false;
   LB.currentId = null;
   lightbox.hidden = true;
@@ -216,7 +221,13 @@ function closeLightbox(push = true) {
   delete document.body.dataset.lb;
   lbMedia.innerHTML = "";
   lbInfo.innerHTML = "";
-  if (push) history.replaceState({}, "", LB.returnUrl);
+  if (push) {
+    history.replaceState({}, "", LB.returnUrl);
+    if (wasDeepLink && /#gallery$/.test(LB.returnUrl)) {
+      const g = document.getElementById("frame-gallery");
+      if (g) { g.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" }); requestFX(); }
+    }
+  }
 }
 
 async function handleRoute() {
@@ -238,11 +249,11 @@ async function handleRoute() {
     document.body.dataset.theme = "deep";
     document.body.classList.add("is-home");
     setActiveNav("home");
-    await renderHome(token);
+    await renderHomeV2(token);
   } else if (path === "/krea2") {
     document.body.dataset.theme = "deep";
     document.body.classList.add("is-krea");
-    setActiveNav("krea");
+    setActiveNav("gallery");
     await renderKrea(token);
   } else if (path === "/works") {
     if (qs.get("coll")) {
@@ -251,23 +262,28 @@ async function handleRoute() {
       return handleRoute();
     }
     document.body.dataset.theme = "deep";
-    setActiveNav("works");
-    await renderRolls(token, ov);
+    document.body.classList.add("is-home");
+    setActiveNav("gallery");
+    history.replaceState({}, "", "/#gallery");
+    await renderHomeV2(token);
   } else if ((m = path.match(/^\/album\/([^/]+)$/))) {
     document.body.dataset.theme = "deep";
-    setActiveNav("works");
+    setActiveNav("gallery");
     await renderAlbum(token, decodeURIComponent(m[1]), qs);
   } else if ((m = path.match(/^\/work\/([^/]+)$/))) {
     document.body.dataset.theme = "deep";
-    setActiveNav("works");
+    document.body.classList.add("is-home");
+    setActiveNav("gallery");
     try {
       const item = await api("/api/work/" + encodeURIComponent(m[1]));
       if (token !== S.routeToken) return;
-      await renderAlbum(token, item.coll, null);
+      // 深链与站内搜索都落在新主页面：画廊在灯箱背后，关掉灯箱就回到那一格所在的展卷。
+      await renderHomeV2(token);
       if (token !== S.routeToken) return;
-      if (!item.meta) { try { item.meta = (await api("/api/work/" + encodeURIComponent(item.id))).meta; } catch (e) {} }
-      const idx = W.items.findIndex((x) => x.id === item.id);
-      openLightbox(item.id, idx >= 0 ? W.items : [item], false);
+      let list = ROLL.items.slice();
+      try { list = await rollContextForItem(item); } catch (e) { list = [item].concat(list); }
+      if (token !== S.routeToken) return;
+      openLightbox(item.id, list, false, "/#gallery");
     } catch (e) {
       if (token === S.routeToken) main.innerHTML = `<div class="page-body" style="padding-top:60px">${errorBox("没有找到这张作品：" + e.message, false)}</div>`;
     }
@@ -303,7 +319,11 @@ async function handleRoute() {
       <div class="page-body"><div class="state-box"><strong>这里什么都没有</strong>从首页重新逛逛吧。<br><a class="btn btn-primary" href="/" data-link style="margin-top:22px">回到首页</a></div></div>`;
   }
   if (token === S.routeToken) {
-    window.scrollTo(0, 0);
+    const hashId = location.hash && location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : "";
+    const hashTarget = hashId === "gallery" ? "frame-gallery" : hashId;
+    const hashEl = hashTarget ? document.getElementById(hashTarget) : null;
+    if (hashEl) hashEl.scrollIntoView({ block: "start", behavior: "auto" });
+    else window.scrollTo(0, 0);
     initSceneUI();
     requestFX();
     observeReveals();
@@ -557,7 +577,7 @@ async function renderAlbum(token, coll, qs = null) {
   main.innerHTML = `${ATMOS}
   <header class="page-head album-head" data-scene-id="album-head" data-atmo="warm" data-scene-label="${esc(col.name)}">
     <div>
-      <a class="reader-crumb album-back" href="/works" data-link>${ICONS.back}<span>胶卷架</span><span class="rc-sep">/</span><span class="rc-course">胶卷 ${kPad(colIdx + 1)}</span></a>
+      <a class="reader-crumb album-back" href="/#gallery" data-link>${ICONS.back}<span>画廊</span><span class="rc-sep">/</span><span class="rc-course">归档抽屉 ${kPad(colIdx + 1)}</span></a>
       <h1 class="page-title display">${esc(col.name)}</h1>
       <p class="lede page-lede">${esc(col.desc || "")}</p>
     </div>
@@ -576,7 +596,7 @@ async function renderAlbum(token, coll, qs = null) {
     <div class="masonry masonry-cols" id="worksGrid" data-masonry="0">${skeletonGrid()}</div>
     <div class="load-more" id="loadMore"></div>
     <div class="sentinel" id="sentinel"></div>
-    <div class="album-next"><a class="text-link" href="/works" data-link>${ICONS.back} 回到胶卷架，换一卷</a></div>
+    <div class="album-next"><a class="text-link" href="/#gallery" data-link>${ICONS.back} 回到画廊，按生成模型看</a></div>
   </div>`;
   bindWorksEvents();
   await refreshWorks(token);
@@ -773,7 +793,7 @@ function lbInfoHtml(item) {
     body = `<div class="lb-section"><div class="lb-empty">这张图里没有内嵌的创作参数——可能是导出图、合成图或者截图。</div></div>`;
   }
   return `
-    <div class="lb-crumb"><i></i>${esc(item.collName || item.coll || "作品")}</div>
+    <div class="lb-crumb"><i></i>${esc(item.collName || item.coll || "作品")}${item.model ? `<span class="lb-model" style="--m-accent:${MODEL_ACCENT[item.modelKey] || "#f0b46a"}"><b></b>${esc(item.model)}</span>` : ""}</div>
     <h2 class="lb-title" id="lbTitle">${esc(item.title)}</h2>
     <div class="lb-specs">${spec}<br>落盘 ${fmtDate(item.mtime)}</div>
     <div class="lb-actions">
@@ -1345,9 +1365,9 @@ function renderSearchResults(r, q) {
   let html = "";
   if (r.works && r.works.length) {
     html += `<div class="sr-group-title"><i></i>画稿 · ${r.works.length} 项</div>`;
-    html += r.works.map((w) => `<a class="sr-item" href="/work/${w.id}" data-link data-search-go data-film data-film-label="展开画稿">
+    html += r.works.map((w) => `<a class="sr-item" href="/work/${w.id}" data-link data-search-go>
       <span class="sr-thumb"><img src="${thumbUrl(w.id, "520")}" alt="" loading="lazy"></span>
-      <span class="sr-text"><span class="sr-title">${highlight(w.title, q)}</span><span class="sr-snip">${esc(w.collName || "")} · ${fmtDate(w.mtime)}${w.kind === "video" ? " · 影像" : " · " + w.w + "×" + w.h}</span></span>
+      <span class="sr-text"><span class="sr-title">${highlight(w.title, q)}</span><span class="sr-snip">${esc(w.model || w.collName || "")} · ${esc(w.collName || "")} · ${fmtDate(w.mtime)}${w.kind === "video" ? " · 影像" : " · " + w.w + "×" + w.h}</span></span>
       <span class="sr-arrow">${ICONS.arrow}</span></a>`).join("");
   }
   if (r.docs && r.docs.length) {
@@ -1672,7 +1692,10 @@ function requestFX() {
 
 function runFX() {
   if (document.body.classList.contains("is-krea")) { if (KREA.dom) fxKrea(); return; }
-  if (document.body.classList.contains("is-home")) fxHome();
+  if (document.body.classList.contains("is-home")) {
+    if (document.getElementById("rollPage")) fxRoll();
+    else fxHome();
+  }
   fxPage();
 }
 
@@ -1962,6 +1985,506 @@ async function playFilm(swapFn, sourceEl, opts = {}) {
   overlay.remove();
   document.documentElement.classList.remove("ft-lock");
   FILM.running = false;
+}
+
+/* ================================================================
+   主页面 · 一卷正在显影的深蓝档案
+   页面本身就是一条纵向胶片：齿孔沿两边的片边贯穿全长，每一格是一个场景。
+   顶栏的职能（画廊 / 学习 / 工坊 / 关于 / 检索）被拆成片头里的「场景索引」
+   和一卷里的场景本身；Krea 2 不再另占顶栏，而是画廊里的一个底模族与特别放映。
+   ================================================================ */
+const MODEL_ACCENT = { all: "#f0b46a", krea2: "#b9a2ff", illustrious: "#74d4e0", anima: "#f0b46a", realvis: "#ef9d7c", animagine: "#f4d58d", moss: "#8ed7b0", lumina: "#8fb7ff", awpaint: "#e4a7d8", qwen: "#8fd0f0", other: "#c2b8a6", unknown: "#8fa0ae", motion: "#74d4e0" };
+const MODEL_CODE = { all: "ALL", krea2: "K2", illustrious: "IL", anima: "AN", realvis: "RV", animagine: "AG", moss: "MO", lumina: "LU", awpaint: "AW", qwen: "QW", other: "OT", unknown: "—", motion: "MV" };
+const ROLL = { ov: null, wf: [], about: null, model: "all", variant: "all", q: "", sort: "curated", items: [], total: 0, done: false, loading: false, limit: 24, token: 0, hero: [], active: null, searchSeq: 0, searchTimer: null };
+
+function rollModelInfo(key) { return ((ROLL.ov && ROLL.ov.models) || []).find((m) => m.key === key) || null; }
+function rollCleanTitle(t) { return String(t || "").replace(/^大肥鱼-/, ""); }
+function rollShortModel(s) { return String(s || "").replace(/\.safetensors$/i, "").split(/[\\/]/).pop(); }
+function rollHeroItems(ov) {
+  const seen = new Set(), out = [];
+  const push = (p) => { if (p && p.id && p.kind !== "video" && !seen.has(p.id)) { seen.add(p.id); out.push(p); } };
+  push(ov.hero);
+  for (const p of ov.picks || []) { push(p); if (out.length >= 8) break; }
+  return out.slice(0, 8);
+}
+function rollHeroFrame(p, i) {
+  const ratio = p.w && p.h ? Math.max(0.55, Math.min(1.85, p.w / p.h)) : 0.76;
+  return `<button class="hero-frame" type="button" data-roll-work="${p.id}" aria-label="展开画稿《${esc(p.title)}》" style="--ar:${ratio.toFixed(3)};--i:${i}">
+    <img src="${thumbUrl(p.id, "1100")}" alt="${esc(p.title)}" ${i < 3 ? "" : 'loading="lazy"'} decoding="async" draggable="false">
+    <span class="hf-shade" aria-hidden="true"></span>
+    <span class="hf-cap"><span class="hf-no">${kPad(i + 1)}A</span><span class="hf-title">${esc(rollCleanTitle(p.title))}</span></span>
+  </button>`;
+}
+
+function rollCardHtml(it, idx) {
+  const isVideo = it.kind === "video";
+  const ratio = isVideo ? 0.5625 : (it.w && it.h ? it.h / it.w : 1.3333);
+  const accent = MODEL_ACCENT[it.modelKey] || "#f0b46a";
+  const modelLabel = it.model || (isVideo ? "动态影像" : "未记录底模");
+  return `<article class="work-card roll-card" data-ratio="${ratio.toFixed(4)}" data-kind="${it.kind}" data-model="${esc(it.modelKey || "")}" style="--i:${Math.min(idx, 11)};--m-accent:${accent}">
+    <button class="work-btn" type="button" data-work="${it.id}" aria-label="展开画稿《${esc(it.title)}》">
+      <div class="work-fig">
+        ${isVideo
+          ? `<video src="${fullUrl(it.id, true)}" muted preload="metadata" playsinline tabindex="-1"></video><span class="work-play"><span>${ICONS.play}</span></span>`
+          : `<img loading="lazy" src="${thumbUrl(it.id, "520")}" alt="${esc(it.title)}" width="${it.w || 1024}" height="${it.h || 1365}" decoding="async"><span class="work-view">${ICONS.expand}</span>`}
+        <span class="roll-plate" aria-hidden="true">${kPad((idx % 99) + 1)}</span>
+      </div>
+      <div class="work-cap roll-cap">
+        <span class="work-title">${esc(it.title)}</span>
+        <span class="work-sub roll-model-sub"><i class="rm-dot"></i><span class="rm-model">${esc(modelLabel)}</span><span class="rm-sep">·</span><span class="rm-src">${esc(it.collName || "")}</span><span class="rm-date">${fmtShort(it.mtime)}</span></span>
+      </div>
+    </button>
+  </article>`;
+}
+
+function renderRollTabs() {
+  const tabs = $("#modelTabs");
+  if (!tabs || !ROLL.ov) return;
+  const mods = ROLL.ov.models || [];
+  const allCount = mods.reduce((n, m) => n + m.count, 0);
+  const arr = [{ key: "all", name: "全部底片", count: allCount, variants: [] }].concat(mods);
+  tabs.innerHTML = arr.map((m) => `<button class="model-tab model-tab--${esc(m.key)} ${ROLL.model === m.key ? "active" : ""}" type="button" role="tab" aria-selected="${ROLL.model === m.key}" data-roll-model="${esc(m.key)}" style="--m-accent:${MODEL_ACCENT[m.key] || "#f2ede3"}">
+    <span class="mt-code" aria-hidden="true">${MODEL_CODE[m.key] || "·"}</span>
+    <span class="mt-text"><b class="mt-name">${esc(m.name)}</b><span class="mt-count">${fmtNum(m.count)}<i>格</i></span></span>
+  </button>`).join("");
+}
+
+function renderRollMasthead() {
+  const box = $("#modelMasthead");
+  if (!box || !ROLL.ov) return;
+  const info = ROLL.model === "all" ? null : rollModelInfo(ROLL.model);
+  const allCount = (ROLL.ov.models || []).reduce((n, m) => n + m.count, 0);
+  const count = info ? info.count : allCount;
+  const title = info ? info.name : "全馆底片";
+  const desc = info ? info.desc : `${fmtNum(ROLL.ov.stats.works)} 幅图像与 ${ROLL.ov.stats.videos} 段影像都摊在这张灯台上。先看全部，也可以点上面的型号，把同一支底模生成的底片收成一卷。`;
+  const vs = info && info.variants && info.variants.length > 1
+    ? `<div class="variant-row" aria-label="细分型号"><span class="variant-label">细分型号</span><button class="variant-chip ${ROLL.variant === "all" ? "active" : ""}" type="button" data-roll-variant="all">全部 <i>${count}</i></button>${info.variants.map((v) => `<button class="variant-chip ${ROLL.variant === v.key ? "active" : ""}" type="button" data-roll-variant="${esc(v.key)}">${esc(v.name)} <i>${v.count}</i></button>`).join("")}</div>`
+    : "";
+  const sc = ROLL.ov.showcase;
+  const invite = (ROLL.model === "krea2" && sc && sc.heroId) ? `<a class="krea-invite" href="/${esc(sc.route || "krea2")}" data-link>
+    <img src="${thumbUrl(sc.heroId, "520")}" alt="" loading="lazy" decoding="async">
+    <span class="ki-copy"><span class="ki-kicker">特别放映 · ${esc(sc.kicker || "KREA 2")}</span><b>${esc(sc.title || "移步换景")}</b><small>${sc.count} 张策展选辑，一条随滚轮换景的展墙。点开去走一遭；画廊里的 ${info.count} 格 Krea 2 底片仍全在这里。</small></span>
+    <span class="ki-go" aria-hidden="true">${ICONS.arrow}</span></a>` : "";
+  box.className = "model-masthead" + (invite ? " has-invite" : "");
+  box.innerHTML = `<div class="mast-copy"><div class="mast-title-row"><h3>${esc(title)}</h3><span class="mast-count"><b>${fmtNum(count)}</b>格底片</span></div><p>${esc(desc)}</p>${vs}</div>${invite}`;
+}
+
+function rollSkeletonHtml() {
+  const hs = [330, 420, 280, 380, 440, 300, 360, 260];
+  return `<div class="roll-loading-sheet" role="status" aria-label="正在换卷"><span class="roll-loading-label">正在换卷 · 显影中…</span>${hs.map((h, i) => `<div class="roll-sk" style="height:${h}px;--i:${i}"></div>`).join("")}</div>`;
+}
+
+async function refreshRollGallery(token) {
+  const grid = $("#worksGrid");
+  if (!grid || !ROLL.ov) return;
+  const my = ++ROLL.token;
+  ROLL.loading = true;
+  grid.className = "roll-gallery";
+  grid.dataset.masonry = "0";
+  grid.style.height = "";
+  grid.innerHTML = rollSkeletonHtml();
+  const more = $("#loadMore"); if (more) more.innerHTML = "";
+  const countEl = $("#workCount"); if (countEl) countEl.textContent = "正在换卷…";
+  try {
+    const p = new URLSearchParams({ model: ROLL.model, variant: ROLL.variant, q: ROLL.q, sort: ROLL.sort, offset: "0", limit: String(ROLL.limit) });
+    const data = await api("/api/works?" + p.toString());
+    if (token !== S.routeToken || my !== ROLL.token) return;
+    ROLL.items = data.items || []; ROLL.total = data.total || 0; ROLL.done = ROLL.items.length >= ROLL.total; ROLL.loading = false;
+    renderRollGallery();
+  } catch (e) {
+    if (token !== S.routeToken || my !== ROLL.token) return;
+    ROLL.loading = false;
+    grid.className = "roll-gallery";
+    grid.innerHTML = `<div class="state-box"><strong>这一卷暂时没显影出来</strong>${esc(e.message)}<br><button class="btn-small" type="button" id="rollRetry">${ICONS.refresh}再试一次</button></div>`;
+    const retry = $("#rollRetry"); if (retry) retry.addEventListener("click", () => refreshRollGallery(S.routeToken));
+    if (countEl) countEl.textContent = "读取失败";
+  }
+}
+
+function renderRollGallery() {
+  const grid = $("#worksGrid");
+  if (!grid) return;
+  const countEl = $("#workCount");
+  if (!ROLL.items.length) {
+    grid.className = "roll-gallery"; grid.dataset.masonry = "0"; grid.style.height = "";
+    const info = ROLL.model === "all" ? null : rollModelInfo(ROLL.model);
+    const scope = info ? `「${esc(info.name)}」这一卷` : "这座画廊";
+    const msg = ROLL.q ? `没有名字或型号里带「${esc(ROLL.q)}」的底片。换个短一点的词，或者点「全部底片」回到全馆。` : `${scope}目前空着。换一个型号看看，或者等新图落盘后重新挂载。`;
+    grid.innerHTML = `<div class="state-box"><strong>这里暂时空着</strong>${msg}</div>`;
+    if (countEl) countEl.innerHTML = "共 <b>0</b> 格";
+    const more = $("#loadMore"); if (more) more.innerHTML = "";
+    return;
+  }
+  grid.className = "masonry roll-masonry";
+  grid.dataset.masonry = "1";
+  grid.style.height = "";
+  grid.innerHTML = ROLL.items.map((it, i) => rollCardHtml(it, i)).join("");
+  layoutMasonry();
+  if (countEl) {
+    const info = ROLL.model === "all" ? null : rollModelInfo(ROLL.model);
+    countEl.innerHTML = `${info ? esc(info.name) + " · " : ""}展出 <b>${fmtNum(ROLL.total)}</b> 格${ROLL.q ? ` · 搜「${esc(ROLL.q)}」` : ""}`;
+  }
+  renderRollMore();
+}
+
+function renderRollMore() {
+  const box = $("#loadMore");
+  if (!box) return;
+  if (ROLL.done) {
+    box.innerHTML = `<span class="progress">— 本卷到此 · 已展出 ${fmtNum(ROLL.items.length)} / ${fmtNum(ROLL.total)} 格 —</span>`;
+    return;
+  }
+  box.innerHTML = `<button class="btn btn-ghost roll-more-btn" type="button" id="rollMoreBtn"><span class="rmb-icon" aria-hidden="true">${ICONS.expand}</span>再拉出一段胶片<span class="rmb-rest">还有 ${fmtNum(ROLL.total - ROLL.items.length)} 格</span></button><span class="progress">${fmtNum(ROLL.items.length)} / ${fmtNum(ROLL.total)}</span>`;
+  const btn = $("#rollMoreBtn"); if (btn) btn.addEventListener("click", loadMoreRoll);
+}
+
+async function loadMoreRoll() {
+  if (ROLL.loading || ROLL.done) return;
+  ROLL.loading = true;
+  const my = ROLL.token, token = S.routeToken;
+  const offset0 = ROLL.items.length;
+  const btn = $("#rollMoreBtn"); if (btn) { btn.disabled = true; btn.classList.add("is-loading"); }
+  try {
+    const p = new URLSearchParams({ model: ROLL.model, variant: ROLL.variant, q: ROLL.q, sort: ROLL.sort, offset: String(offset0), limit: String(ROLL.limit) });
+    const data = await api("/api/works?" + p.toString());
+    if (token !== S.routeToken || my !== ROLL.token) return;
+    const fresh = data.items || [];
+    ROLL.items = ROLL.items.concat(fresh);
+    ROLL.total = data.total || ROLL.total; ROLL.done = ROLL.items.length >= ROLL.total;
+    const grid = $("#worksGrid");
+    if (grid && fresh.length) {
+      grid.insertAdjacentHTML("beforeend", fresh.map((it, j) => rollCardHtml(it, offset0 + j)).join(""));
+      layoutMasonry();
+    }
+    const countEl = $("#workCount");
+    if (countEl) { const info = ROLL.model === "all" ? null : rollModelInfo(ROLL.model); countEl.innerHTML = `${info ? esc(info.name) + " · " : ""}展出 <b>${fmtNum(ROLL.total)}</b> 格${ROLL.q ? ` · 搜「${esc(ROLL.q)}」` : ""}`; }
+    renderRollMore();
+  } catch (e) {
+    toast("拉出下一段失败：" + e.message);
+    if (btn) { btn.disabled = false; btn.classList.remove("is-loading"); }
+  } finally { ROLL.loading = false; }
+}
+
+function setRollModel(key, variant = "all") {
+  ROLL.model = key; ROLL.variant = variant;
+  renderRollTabs(); renderRollMasthead();
+  refreshRollGallery(S.routeToken);
+}
+
+async function rollContextForItem(item) {
+  // 深链打开一格时，把同一细分型号的全部底片按顺序取齐，灯箱里可以一直翻下去。
+  const out = [];
+  const base = { model: item.modelKey || "all", variant: item.modelVariant || "all", sort: "curated", limit: "60" };
+  for (let off = 0; off < 1500; off += 60) {
+    const p = new URLSearchParams(base); p.set("offset", String(off));
+    const d = await api("/api/works?" + p.toString());
+    const got = d.items || [];
+    out.push(...got);
+    if (!got.length || out.length >= (d.total || 0)) break;
+  }
+  if (!out.some((x) => x.id === item.id)) out.unshift(item);
+  return out;
+}
+
+function runRollSearch(q) {
+  const box = $("#rollSearchResults"); if (!box) return;
+  const term = String(q || "").trim();
+  const clear = $("#rollSearchClear"); if (clear) clear.hidden = !term;
+  const seq = ++ROLL.searchSeq;
+  if (!term) { box.innerHTML = `<p class="rs-hint">输入关键词开始搜：画名、底模型号、笔记标题或正文都能找。比如「辐射传输」「四格漫画」「LoRA」。</p>`; return; }
+  box.innerHTML = `<p class="rs-hint">正在检片台上一格一格翻…</p>`;
+  api("/api/search?q=" + encodeURIComponent(term)).then((r) => {
+    if (seq !== ROLL.searchSeq || !document.getElementById("rollSearchResults")) return;
+    const works = (r.works || []).slice(0, 8), docs = (r.docs || []).slice(0, 5);
+    let html = `<div class="rs-summary">找到 <b>${works.length}</b> 格画稿、<b>${docs.length}</b> 份资料</div>`;
+    if (works.length) html += `<div class="rs-block"><div class="rs-k">画稿</div><div class="rs-works">${works.map((w) => `<a class="rs-work" href="/work/${w.id}" data-link><span class="rs-thumb"><img src="${thumbUrl(w.id, "520")}" alt="" loading="lazy"></span><span class="rs-work-text"><b>${highlight(w.title, term)}</b><small>${esc(w.model || "未记录底模")} · ${esc(w.collName || "")}</small></span></a>`).join("")}</div></div>`;
+    if (docs.length) html += `<div class="rs-block"><div class="rs-k">资料</div><div class="rs-docs">${docs.map((d) => `<a class="rs-doc" href="/read/${d.id}" data-link><b>${highlight(d.title, term)}</b><small>${esc(d.area)} / ${esc(d.course)} · ${esc(d.where)}命中 · ${highlight(d.snippet || "", term)}</small></a>`).join("")}</div></div>`;
+    if (!works.length && !docs.length) html = `<p class="rs-hint rs-empty">没找到带「${esc(term)}」的画稿或资料。换个更短的词试试，比如「辐射」「表情」「LoRA」。</p>`;
+    box.innerHTML = html;
+  }).catch((e) => { if (seq === ROLL.searchSeq) box.innerHTML = `<p class="rs-hint">检片台卡了一下：${esc(e.message)}</p>`; });
+}
+
+async function openRollLightbox(id, list, push, returnUrl, sourceEl) {
+  const srcImg = sourceEl ? (sourceEl.tagName === "IMG" ? sourceEl : sourceEl.querySelector("img")) : null;
+  if (REDUCED || !srcImg || !Element.prototype.animate) { openLightbox(id, list, push, returnUrl); return; }
+  const r = srcImg.getBoundingClientRect();
+  if (r.width < 8 || r.height < 8 || r.bottom < 0 || r.top > window.innerHeight) { openLightbox(id, list, push, returnUrl); return; }
+  const ghost = document.createElement("img"); ghost.className = "roll-ghost"; ghost.alt = ""; ghost.decoding = "async"; ghost.src = srcImg.currentSrc || srcImg.src;
+  ghost.style.left = r.left + "px"; ghost.style.top = r.top + "px"; ghost.style.width = r.width + "px"; ghost.style.height = r.height + "px";
+  const veil = document.createElement("div"); veil.className = "roll-flash"; veil.setAttribute("aria-hidden", "true");
+  document.body.append(veil, ghost);
+  const iw = srcImg.naturalWidth || srcImg.width || r.width, ih = srcImg.naturalHeight || srcImg.height || r.height;
+  const infoW = Math.min(380, Math.max(300, window.innerWidth * 0.24));
+  const availW = Math.max(220, window.innerWidth - infoW - 80), availH = Math.max(160, window.innerHeight - 120);
+  const sc = Math.min(availW / iw, availH / ih);
+  const tw = Math.min(availW, iw * sc), th = Math.min(availH, ih * sc);
+  const tx = Math.max(16, (availW - tw) / 2 + 16), ty = Math.max(16, (window.innerHeight - th) / 2);
+  const dx = tx - r.left, dy = ty - r.top, sx = tw / r.width, sy = th / r.height;
+  const E = "cubic-bezier(.16,1,.3,1)";
+  veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 190, fill: "both", easing: "ease-out" });
+  const lift = ghost.animate([
+    { transform: "translate(0px, 0px) scale(1, 1)", opacity: 0.94 },
+    { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`, opacity: 1 }
+  ], { duration: 450, fill: "both", easing: E });
+  const cleanup = () => { try { ghost.remove(); veil.remove(); } catch (e) {} };
+  lift.finished.then(() => {
+    openLightbox(id, list, push, returnUrl);
+    setTimeout(() => {
+      ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 210, fill: "both", easing: "ease-out" });
+      veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "both", easing: "ease-out" });
+      setTimeout(cleanup, 300);
+    }, 140);
+  }).catch(cleanup);
+}
+
+async function renderHomeV2(token) {
+  main.dataset.view = "home";
+  document.title = "深蓝档案 · 02";
+  let ov, wf = [], about = null;
+  try { ov = await getOverview(); } catch (e) { if (token === S.routeToken) main.innerHTML = `<div class="page-body" style="padding-top:60px">${errorBox(e.message)}</div>`; return; }
+  try { const w = await api("/api/workflows"); wf = w.workflows || []; } catch (e) {}
+  try { about = await api("/api/about"); } catch (e) {}
+  if (token !== S.routeToken) return;
+  ROLL.ov = ov; ROLL.wf = wf; ROLL.about = about; ROLL.model = "all"; ROLL.variant = "all"; ROLL.q = ""; ROLL.sort = "curated"; ROLL.items = []; ROLL.total = 0; ROLL.done = false; ROLL.loading = false; ROLL.active = null; ROLL.searchSeq++; ROLL.token++;
+  const st = ov.stats;
+  const heroes = rollHeroItems(ov); ROLL.hero = heroes;
+  const studyAreas = (ov.areas || []).filter((a) => ["学习", "课业"].includes(a.name));
+  const studyCourses = studyAreas.flatMap((a) => (a.courses || []).map((c) => ({ ...c, area: a.name })));
+  const studyDocs = studyCourses.reduce((n, c) => n + c.count, 0);
+  const wantLearn = ["辐射传输", "云物理", "常微分方程", "期中与作业"];
+  const paperCourses = wantLearn.map((n) => studyCourses.find((c) => c.name === n)).filter(Boolean);
+  for (const c of studyCourses) { if (paperCourses.length >= 4) break; if (!paperCourses.includes(c)) paperCourses.push(c); }
+  const studioArea = (ov.areas || []).find((a) => a.name === "工坊") || { courses: [] };
+  const studioCourses = studioArea.courses || [];
+  const studioDocs = studioCourses.reduce((n, c) => n + c.count, 0);
+  const trainCfg = (studioCourses.find((c) => c.name === "训练配置") || {}).count || 0;
+  const people = (about && about.profiles) || [];
+  const peopleSub = { "02-主人": "主人公档案 · 基本情况与偏好", "02-主人的形象设定": "形象设定 · 上黑下白长发、灰色方框眼镜", "大肥鱼": "DeepSeek 在 DSH 里的拟人形象" };
+  const aboutArt = heroes.find((p) => /海边黄昏/.test(p.title || "")) || heroes[0];
+  const scenes = [
+    { target: "frame-gallery", no: "01", name: "画廊", desc: "按生成模型翻底片" },
+    { target: "frame-study", no: "02", name: "学习区", desc: `${fmtNum(studyDocs)} 篇笔记与资料` },
+    { target: "frame-studio", no: "03", name: "工坊", desc: "暗房、工作流与配方" },
+    { target: "frame-about", no: "04", name: "关于", desc: "02 与大肥鱼" },
+    { target: "frame-search", no: "05", name: "检索", desc: "检片台，找一格" }
+  ];
+  const reelSvg = `<svg viewBox="0 0 140 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><circle cx="70" cy="70" r="60"/><circle cx="70" cy="70" r="41" stroke-width="2"/><circle cx="70" cy="70" r="12" fill="currentColor" stroke="none"/><circle cx="70" cy="27" r="9"/><circle cx="107" cy="48" r="9"/><circle cx="107" cy="92" r="9"/><circle cx="70" cy="113" r="9"/><circle cx="33" cy="92" r="9"/><circle cx="33" cy="48" r="9"/></svg>`;
+  const paint = `<svg class="roll-paint" viewBox="0 0 900 900" aria-hidden="true"><g transform="rotate(-17 460 450)"><ellipse cx="460" cy="450" rx="150" ry="104"/><ellipse cx="460" cy="450" rx="236" ry="164" stroke-dasharray="3 10"/><ellipse cx="460" cy="450" rx="330" ry="230"/><ellipse cx="460" cy="450" rx="430" ry="300" stroke-dasharray="2 12"/><ellipse cx="460" cy="450" rx="540" ry="378"/></g></svg>`;
+  main.innerHTML = `<div class="roll-page" id="rollPage">
+    <div class="roll-haze" aria-hidden="true"><i></i><i></i></div>
+    <section class="roll-hero" id="rollHero" data-roll-section data-atmo="deep" aria-labelledby="rollTitle">
+      <header class="roll-hero-top">
+        <span class="roll-brand">${ICONS.whale}<b>深蓝档案</b><small>02 · ARCHIVE</small></span>
+        <span class="roll-serial">ROLL 001 · ${fmtNum(st.works)} FRAMES · 02</span>
+      </header>
+      <div class="roll-hero-main">
+        <div class="roll-hero-copy">
+          <p class="roll-hero-caption"><i></i>02 的私人档案室 · 一卷还在显影的深海胶片</p>
+          <h1 class="roll-title" id="rollTitle"><span>深蓝</span><span>档案</span></h1>
+          <p class="roll-lede">02 学大气科学，也画 AI 画稿；住在 DSH 里的大肥鱼是 AI 搭档，也是这卷胶片的整理者。方程、笔记、画稿与配置，都从各自的目录直接挂到这一卷里。</p>
+          <dl class="roll-ledger"><div><dd>${fmtNum(st.works)}</dd><dt>幅图像</dt></div><div><dd>${fmtNum(st.docs)}</dd><dt>篇资料</dt></div><div><dd>${st.workflows}</dd><dt>套工作流</dt></div></dl>
+        </div>
+        <div class="roll-hero-stage" aria-label="片头胶片：精选画格">
+          <div class="hero-reel" aria-hidden="true">${reelSvg}<span class="hero-reel-txt">DEEP BLUE<br>5063 · 02</span></div>
+          <div class="hero-ribbon" id="heroRibbon">
+            <div class="hero-ribbon-track">${heroes.map(rollHeroFrame).join("")}</div>
+          </div>
+          <span class="hero-ribbon-note" aria-hidden="true">精选画格 · 点一格抽出来看</span>
+        </div>
+      </div>
+      <nav class="roll-index" id="rollIndex" aria-label="胶卷场景索引">
+        ${scenes.map((s) => `<button type="button" data-roll-scroll="${s.target}" data-roll-index="${s.target}"><span class="ri-no">${s.no}</span><span class="ri-name">${s.name}</span><span class="ri-desc">${s.desc}</span><span class="ri-arrow" aria-hidden="true">${ICONS.arrow}</span></button>`).join("")}
+      </nav>
+    </section>
+
+    <section class="reel-frame gallery-frame" id="frame-gallery" data-roll-section data-atmo="warm" aria-labelledby="galleryTitle">
+      <div class="frame-edge"><b>FRAME 01</b><span>THE GALLERY</span><span>乳剂型号 · 全长展卷</span></div>
+      <header class="gallery-head">
+        <div>
+          <h2 class="roll-display" id="galleryTitle"><span>${fmtNum(st.works)} 张画，</span><span class="roll-indent">按显影它们的<em>模型</em>归档。</span></h2>
+          <p class="roll-lede gallery-lede">这里是画廊，也是这卷胶片的主展段。Krea 2 不再另开侧屋，它的底片和 Anima、Illustrious XL、RealVisXL 一起排在灯下；想按从前的归档抽屉找，卷末留了一扇小门。</p>
+        </div>
+        <div class="gallery-tally" aria-label="馆藏统计"><b>${fmtNum(st.works)}</b><span>幅图像</span><i>+</i><b>${st.videos}</b><span>段影像</span></div>
+      </header>
+      <div class="model-cabinet">
+        <div class="cabinet-head"><span class="cab-k">乳剂型号</span><span class="cab-sub">同一支底模生成的，收在同一格 · 点型号换卷</span></div>
+        <div class="model-tabs" id="modelTabs" role="tablist" aria-label="按生成模型筛选画廊"></div>
+      </div>
+      <div class="model-masthead" id="modelMasthead"></div>
+      <div class="roll-tools">
+        <label class="roll-search-inline" aria-label="按作品名或型号搜画廊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="rollWorkSearch" type="search" placeholder="按名字或型号筛画廊…" autocomplete="off" spellcheck="false"></label>
+        <span class="select-wrap"><select id="rollSort" aria-label="画廊排序"><option value="curated">精选优先</option><option value="new">最新落盘</option><option value="old">最早落盘</option><option value="name">按名字</option></select></span>
+        <span class="roll-count" id="workCount">正在换卷…</span>
+      </div>
+      <div class="roll-gallery" id="worksGrid" data-masonry="0">${rollSkeletonHtml()}</div>
+      <div class="roll-more" id="loadMore"></div>
+      <details class="source-drawers"><summary>按原始归档抽屉回看 <span>${ov.collections.length} 个来源</span></summary><div class="drawer-links">${ov.collections.map((c) => `<a href="/album/${esc(c.id)}" data-link><span>${esc(c.name)}</span><i>${fmtNum(c.count)}</i></a>`).join("")}</div></details>
+      <footer class="frame-foot"><button class="roll-next" type="button" data-roll-scroll="frame-study"><span>下一格</span><b>学习区 · 显影之后</b>${ICONS.arrow}</button></footer>
+    </section>
+
+    <section class="reel-frame study-frame" id="frame-study" data-roll-section data-atmo="mint" aria-labelledby="studyTitle">
+      <div class="study-copy">
+        <div class="frame-edge"><b>FRAME 02</b><span>学习区 · STUDY</span></div>
+        <h2 class="roll-display roll-display--sub" id="studyTitle"><span>显影之后，</span><span class="roll-indent">纸上留下字。</span></h2>
+        <p class="roll-lede">从辐射传输到常微分方程，从云物理课堂到期中作业——${fmtNum(studyDocs)} 篇笔记与资料，是胶片之外的日光纸面。公式在这里照样排得出来。</p>
+        <a class="roll-link" href="/reading" data-link>翻看全部学习区 ${ICONS.arrow}</a>
+      </div>
+      <div class="study-papers">
+        ${paperCourses.slice(0, 4).map((c, i) => `<a class="paper-note" href="/course/${encodeURIComponent(c.name)}" data-link style="--tilt:${[-1.4, 0.9, 0.6, -0.8][i % 4]}deg;--i:${i}">
+          <span class="pn-top"><span>${esc(c.area)} · ${esc(c.label || "")}</span><span class="pn-no">CARD ${kPad(i + 1)}</span></span>
+          <span class="pn-title">${esc(c.name)}</span>
+          <span class="pn-foot"><span><b>${c.count}</b> 篇</span><span class="pn-go">拆开这卷 ${ICONS.arrow}</span></span>
+        </a>`).join("")}
+      </div>
+      <footer class="frame-foot"><button class="roll-next" type="button" data-roll-scroll="frame-studio"><span>下一格</span><b>工坊 · 暗房</b>${ICONS.arrow}</button></footer>
+    </section>
+
+    <section class="reel-frame studio-frame" id="frame-studio" data-roll-section data-atmo="violet" aria-labelledby="studioTitle">
+      <div class="studio-copy">
+        <div class="frame-edge"><b>FRAME 03</b><span>工坊 · DARKROOM</span></div>
+        <h2 class="roll-display roll-display--sub" id="studioTitle"><span>暗房里，</span><span class="roll-indent">配方都留着。</span></h2>
+        <p class="roll-lede">模型怎么连、提示词怎么写、LoRA 怎么训、坑记在哪——工坊把 ComfyUI 工作流拆成节点卡片，把每次试错留下的配方摊开给你看。</p>
+        <dl class="studio-stats"><div><dd>${fmtNum(st.workflows)}</dd><dt>套 ComfyUI 工作流</dt></div><div><dd>${fmtNum(trainCfg)}</dd><dt>份 LoRA 训练 TOML</dt></div><div><dd>${fmtNum(studioDocs)}</dd><dt>篇工坊档案</dt></div></dl>
+        <a class="roll-link" href="/studio" data-link>走进工坊 ${ICONS.arrow}</a>
+      </div>
+      <div class="darkroom">
+        <div class="darkroom-head"><span>本机工坊 · 工作流配方</span><i>${wf.length} 套</i></div>
+        <ol class="wf-list">
+          ${wf.map((w, i) => { const mods = (w.models || []).map(rollShortModel).filter(Boolean); const sub = mods.length ? mods.slice(0, 2).join(" · ") + (mods.length > 2 ? " +" + (mods.length - 2) : "") : "源文件原文摘录"; return `<li><a class="wf-row" href="/flow/${esc(w.id)}" data-link><span class="wf-no">${kPad(i + 1)}</span><span class="wf-main"><b>${esc(w.title)}</b><small>${esc(sub)}</small></span><span class="wf-meta">${w.valid && w.nodeCount ? w.nodeCount + " 节点" : "原文"}</span></a></li>`; }).join("")}
+        </ol>
+      </div>
+      <footer class="frame-foot"><button class="roll-next" type="button" data-roll-scroll="frame-about"><span>下一格</span><b>关于 · 两位住户</b>${ICONS.arrow}</button></footer>
+    </section>
+
+    <section class="reel-frame about-frame" id="frame-about" data-roll-section data-atmo="warm" aria-labelledby="aboutTitle">
+      <div class="about-art">
+        ${aboutArt ? `<figure class="about-photo" style="--tilt:-1.4deg"><img src="${thumbUrl(aboutArt.id, "1100")}" alt="${esc(aboutArt.title)}" loading="lazy" decoding="async"><figcaption><span>${esc(rollCleanTitle(aboutArt.title))}</span><span>PLATE · 02</span></figcaption></figure>` : ""}
+        ${paint}
+      </div>
+      <div class="about-copy">
+        <div class="frame-edge"><b>FRAME 04</b><span>关于 · TWO RESIDENTS</span></div>
+        <h2 class="roll-display roll-display--sub" id="aboutTitle"><span>两位住户，</span><span class="roll-indent">一卷档案。</span></h2>
+        <div class="about-who">
+          <div class="who"><span class="who-name">02</span><div><b>档案主人</b><p>学大气科学，也画 AI 画稿、写四格漫画、训 LoRA、折腾 ComfyUI 与工作流。画稿与设定属于 02，审美与决定也由 02 来做。</p></div></div>
+          <div class="who"><span class="who-name">大肥鱼</span><div><b>AI 搭档</b><p>DeepSeek 在 DSH 里的拟人形象，也是 02 的 AI 搭档。这卷胶片的整理、页面编排与脚本，都由大肥鱼动手。</p></div></div>
+        </div>
+        ${people.length ? `<div class="about-profiles">${people.map((p) => `<a href="/read/${p.id}" data-link><span>${esc(p.title)}</span><small>${esc(peopleSub[p.title] || (p.abstract || "").replace(/[⚠️\s]+/g, " ").slice(0, 46) + "…")}</small></a>`).join("")}</div>` : ""}
+        <a class="roll-link" href="/about" data-link>读完整的人物档案 ${ICONS.arrow}</a>
+      </div>
+      <footer class="frame-foot"><button class="roll-next" type="button" data-roll-scroll="frame-search"><span>下一格</span><b>检片台 · 检索</b>${ICONS.arrow}</button></footer>
+    </section>
+
+    <section class="reel-frame search-frame" id="frame-search" data-roll-section data-atmo="cyan" aria-labelledby="rollSearchTitle">
+      <div class="frame-edge"><b>FRAME 05</b><span>检片台 · SEARCH</span></div>
+      <div class="roll-search-stage">
+        <div class="roll-search-head"><h2 class="roll-display roll-display--sub" id="rollSearchTitle"><span>想找哪一格？</span></h2><p class="roll-lede">把词放在灯下照一照：画名、底模型号、笔记标题或正文，检片台会把相关的格与纸都挑出来。</p></div>
+        <div class="roll-searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="rollSearchInput" type="search" placeholder="搜画稿、型号、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="在全馆检索"><button type="button" id="rollSearchClear" hidden aria-label="清空搜索">清空</button></div>
+        <div class="roll-search-tags"><span>试试</span><button type="button" data-roll-term="辐射传输">辐射传输</button><button type="button" data-roll-term="四格漫画">四格漫画</button><button type="button" data-roll-term="Krea 2">Krea 2</button><button type="button" data-roll-term="表情差分">表情差分</button><button type="button" data-roll-term="LoRA">LoRA</button></div>
+        <div class="roll-search-results" id="rollSearchResults" aria-live="polite"><p class="rs-hint">输入关键词开始搜：画名、底模型号、笔记标题或正文都能找。比如「辐射传输」「四格漫画」「LoRA」。</p></div>
+      </div>
+    </section>
+
+    <footer class="roll-tail" aria-label="卷尾">
+      <div class="tail-leader" aria-hidden="true"><span>卷尾</span><i></i><span>END OF ROLL · 深蓝档案 · 02</span></div>
+      <p class="tail-line">胶片到此为止，档案室还亮着灯。</p>
+      <div class="tail-meta">
+        <span><i></i>${IS_STATIC ? "公开档案 · 可被搜索引擎收录" : "本地只读挂载 · 仅本机 127.0.0.1 可访问"}</span>
+        <span>${IS_STATIC ? "公开快照" : "最近挂载"} ${esc(fmtTime(ov.updated))}</span>
+        <a class="tail-link" href="/#rollHero" data-roll-scroll="rollHero">回到卷首 ↑</a>
+        ${IS_STATIC ? `<a class="rescan-btn" href="https://github.com/wsy304450907-boop/wsy304450907-boop.github.io" target="_blank" rel="noopener">GitHub 仓库 ↗</a>` : `<button class="rescan-btn" id="rollRescanBtn" type="button" title="重新扫描作品、文档与工作流目录">${ICONS.refresh}重新挂载</button>`}
+      </div>
+    </footer>
+  </div>`;
+  renderRollTabs(); renderRollMasthead();
+  const page = $("#rollPage");
+  if (page) page.addEventListener("click", onRollPageClick);
+  if (page) page.addEventListener("pointermove", (e) => {
+    const fig = e.target && e.target.closest ? e.target.closest(".roll-card .work-fig") : null;
+    if (!fig) return;
+    const r = fig.getBoundingClientRect();
+    fig.style.setProperty("--mx", Math.round(e.clientX - r.left) + "px");
+    fig.style.setProperty("--my", Math.round(e.clientY - r.top) + "px");
+  }, { passive: true });
+  const ws = $("#rollWorkSearch");
+  if (ws) { let t = null; ws.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { ROLL.q = ws.value.trim(); refreshRollGallery(S.routeToken); }, 260); }); }
+  const so = $("#rollSort"); if (so) so.addEventListener("change", () => { ROLL.sort = so.value; refreshRollGallery(S.routeToken); });
+  const rsi = $("#rollSearchInput");
+  if (rsi) rsi.addEventListener("input", () => { clearTimeout(ROLL.searchTimer); ROLL.searchTimer = setTimeout(() => runRollSearch(rsi.value), 240); });
+  requestAnimationFrame(() => { const h = $("#rollHero"); if (h) h.classList.add("is-live"); });
+  await refreshRollGallery(token);
+  if (token === S.routeToken) requestFX();
+}
+
+function onRollPageClick(e) {
+  const scrollBtn = e.target.closest("[data-roll-scroll]");
+  if (scrollBtn) {
+    e.preventDefault();
+    const target = document.getElementById(scrollBtn.dataset.rollScroll);
+    if (target) target.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+    return;
+  }
+  const modelBtn = e.target.closest("[data-roll-model]");
+  if (modelBtn) {
+    const key = modelBtn.dataset.rollModel;
+    if (ROLL.model === key && ROLL.variant === "all") return;
+    setRollModel(key);
+    if (e.detail === 0) { const again = document.querySelector(`[data-roll-model="${key}"]`); if (again) again.focus({ preventScroll: true }); }
+    return;
+  }
+  const varBtn = e.target.closest("[data-roll-variant]");
+  if (varBtn) {
+    const v = varBtn.dataset.rollVariant;
+    if (ROLL.variant === v) return;
+    ROLL.variant = v; renderRollMasthead(); refreshRollGallery(S.routeToken);
+    return;
+  }
+  const termBtn = e.target.closest("[data-roll-term]");
+  if (termBtn) {
+    const inp = $("#rollSearchInput"); if (inp) { inp.value = termBtn.dataset.rollTerm; inp.focus({ preventScroll: true }); }
+    runRollSearch(termBtn.dataset.rollTerm);
+    return;
+  }
+  if (e.target.closest("#rollSearchClear")) {
+    const inp = $("#rollSearchInput"); if (inp) { inp.value = ""; inp.focus({ preventScroll: true }); }
+    runRollSearch(""); return;
+  }
+  const heroBtn = e.target.closest("[data-roll-work]");
+  if (heroBtn) {
+    openRollLightbox(heroBtn.dataset.rollWork, ROLL.hero, true, "/", heroBtn);
+    return;
+  }
+  const cardBtn = e.target.closest(".roll-masonry [data-work]");
+  if (cardBtn) {
+    openRollLightbox(cardBtn.dataset.work, ROLL.items, true, "/#gallery", cardBtn.closest(".work-card") || cardBtn);
+    return;
+  }
+  if (e.target.closest("#rollRescanBtn")) { rescan(); return; }
+}
+
+function fxRoll() {
+  const page = $("#rollPage");
+  if (!page || !page.isConnected) return;
+  const vh = window.innerHeight;
+  const hero = $("#rollHero");
+  if (hero && !REDUCED) {
+    const r = hero.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height)));
+    const rub = $("#heroRibbon");
+    if (rub) rub.style.transform = `translate3d(${(-p * 76).toFixed(1)}px, ${(-p * 20).toFixed(1)}px, 0) translateY(-50%) rotate(${(-2.6 - p * 2.4).toFixed(2)}deg)`;
+    const copy = hero.querySelector(".roll-hero-copy");
+    if (copy) { copy.style.transform = `translate3d(0, ${(-p * 30).toFixed(1)}px, 0)`; copy.style.opacity = Math.max(0, 1 - p * 1.35).toFixed(3); }
+  }
+  const secs = [...page.querySelectorAll("[data-roll-section]")];
+  const mid = vh * 0.42;
+  let active = null;
+  for (const s of secs) { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { active = s; break; } }
+  const id = active ? active.id : "";
+  if (ROLL.active !== id) {
+    ROLL.active = id;
+    const atmo = active ? (active.dataset.atmo || "deep") : "deep";
+    if (document.body.dataset.atmo !== atmo) document.body.dataset.atmo = atmo;
+    page.querySelectorAll("[data-roll-index]").forEach((b) => b.classList.toggle("active", b.dataset.rollIndex === id));
+  }
 }
 
 /* ---------------- 启动 ---------------- */
