@@ -90,6 +90,7 @@ async function staticApi(path) {
     const coll = qs.get("coll") || "all";
     const model = qs.get("model") || "all";
     const variant = qs.get("variant") || "all";
+    const group = qs.get("group") || "all";
     const q = (qs.get("q") || "").trim().toLowerCase();
     const sort = qs.get("sort") || "curated";
     const offset = parseInt(qs.get("offset") || "0", 10) || 0;
@@ -97,17 +98,26 @@ async function staticApi(path) {
     let items = coll === "all" ? all.slice() : all.filter((x) => x.coll === coll);
     if (model !== "all") items = items.filter((x) => x.modelKey === model);
     if (variant !== "all") items = items.filter((x) => x.modelVariant === variant);
-    if (q) items = items.filter((x) => [x.title, x.file, x.collName, x.series, x.model, x.modelRaw].some((v) => (v || "").toLowerCase().includes(q)));
+    if (group !== "all") items = items.filter((x) => x.finalGroup === group);
+    if (q) items = items.filter((x) => [x.title, x.file, x.collName, x.series, x.model, x.modelRaw, x.finalGroupName].some((v) => (v || "").toLowerCase().includes(q)));
     if (sort === "new") items.sort((a, b) => b.mtime - a.mtime);
     else if (sort === "old") items.sort((a, b) => a.mtime - b.mtime);
     else if (sort === "name") items.sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "zh-CN"));
+    else if (coll === "final") {
+      const ov = await loadStatic("overview.json");
+      const picks = ((ov.finishedZone || {}).picks || []).map((x) => x.title);
+      items.sort((a, b) => {
+        const ia = picks.indexOf(a.title), ib = picks.indexOf(b.title);
+        return (ia < 0 ? 9999 : ia) - (ib < 0 ? 9999 : ib);
+      });
+    }
     return { total: items.length, offset, limit, items: items.slice(offset, offset + limit) };
   }
   if (p === "/api/search") {
     const q = (qs.get("q") || "").trim().toLowerCase();
     if (!q) return { works: [], docs: [] };
     const idx = await loadStatic("search-index.json");
-    const works = idx.works.filter((w) => [w.title, w.file, w.collName, w.model, w.modelKey, w.modelRaw].some((v) => (v || "").toLowerCase().includes(q))).slice(0, 24);
+    const works = idx.works.filter((w) => [w.title, w.file, w.collName, w.model, w.modelKey, w.modelRaw, w.finalGroupName].some((v) => (v || "").toLowerCase().includes(q))).slice(0, 24);
     const titleHits = [], bodyHits = [];
     for (const d of idx.docs) {
       if ((d.title || "").toLowerCase().includes(q)) {
@@ -277,10 +287,13 @@ async function handleRoute() {
       // 深链与站内搜索都落在画廊子界面：画廊在灯箱背后，关掉灯箱就回到画廊。
       await renderGallery(token);
       if (token !== S.routeToken) return;
+      const fz = ROLL.ov && ROLL.ov.finishedZone;
+      const inFinal = !!(fz && item.coll === fz.collection);
+      if (inFinal) { await setRollZone("final", { updateUrl: false, scroll: false }); if (token !== S.routeToken) return; }
       let list = ROLL.items.slice();
       try { list = await rollContextForItem(item); } catch (e) { list = [item].concat(list); }
       if (token !== S.routeToken) return;
-      openLightbox(item.id, list, false, "/works");
+      openLightbox(item.id, list, false, inFinal ? "/works?zone=final" : "/works");
     } catch (e) {
       if (token === S.routeToken) main.innerHTML = `<div class="page-body" style="padding-top:60px">${errorBox("没有找到这张作品：" + e.message, false)}</div>`;
     }
@@ -1992,7 +2005,7 @@ async function playFilm(swapFn, sourceEl, opts = {}) {
    ================================================================ */
 const MODEL_ACCENT = { all: "#f0b46a", krea2: "#b9a2ff", illustrious: "#74d4e0", anima: "#f0b46a", realvis: "#ef9d7c", animagine: "#f4d58d", moss: "#8ed7b0", lumina: "#8fb7ff", awpaint: "#e4a7d8", qwen: "#8fd0f0", other: "#c2b8a6", unknown: "#8fa0ae", motion: "#74d4e0" };
 const MODEL_CODE = { all: "ALL", krea2: "K2", illustrious: "IL", anima: "AN", realvis: "RV", animagine: "AG", moss: "MO", lumina: "LU", awpaint: "AW", qwen: "QW", other: "OT", unknown: "—", motion: "MV" };
-const ROLL = { ov: null, wf: [], about: null, model: "all", variant: "all", q: "", sort: "curated", items: [], total: 0, done: false, loading: false, limit: 24, token: 0, hero: [], active: null, searchSeq: 0, searchTimer: null };
+const ROLL = { ov: null, wf: [], about: null, zone: "models", finalGroup: "all", model: "all", variant: "all", q: "", sort: "curated", items: [], total: 0, done: false, loading: false, limit: 24, token: 0, hero: [], active: null, searchSeq: 0, searchTimer: null };
 
 function rollModelInfo(key) { return ((ROLL.ov && ROLL.ov.models) || []).find((m) => m.key === key) || null; }
 function rollCleanTitle(t) { return String(t || "").replace(/^大肥鱼-/, ""); }
@@ -2018,6 +2031,7 @@ function rollCardHtml(it, idx) {
   const ratio = isVideo ? 0.5625 : (it.w && it.h ? it.h / it.w : 1.3333);
   const accent = MODEL_ACCENT[it.modelKey] || "#f0b46a";
   const modelLabel = it.model || (isVideo ? "动态影像" : "未记录底模");
+  const srcLabel = it.finalGroupName || it.collName || "";
   return `<article class="work-card roll-card" data-ratio="${ratio.toFixed(4)}" data-kind="${it.kind}" data-model="${esc(it.modelKey || "")}" style="--i:${Math.min(idx, 11)};--m-accent:${accent}">
     <button class="work-btn" type="button" data-work="${it.id}" aria-label="展开画稿《${esc(it.title)}》">
       <div class="work-fig">
@@ -2027,8 +2041,8 @@ function rollCardHtml(it, idx) {
         <span class="roll-plate" aria-hidden="true">${kPad((idx % 99) + 1)}</span>
       </div>
       <div class="work-cap roll-cap">
-        <span class="work-title">${esc(it.title)}</span>
-        <span class="work-sub roll-model-sub"><i class="rm-dot"></i><span class="rm-model">${esc(modelLabel)}</span><span class="rm-sep">·</span><span class="rm-src">${esc(it.collName || "")}</span><span class="rm-date">${fmtShort(it.mtime)}</span></span>
+        <span class="work-title">${esc(String(it.title || "").replace(/_+$/, ""))}</span>
+        <span class="work-sub roll-model-sub"><i class="rm-dot"></i><span class="rm-model">${esc(modelLabel)}</span><span class="rm-sep">·</span><span class="rm-src">${esc(srcLabel)}</span><span class="rm-date">${fmtShort(it.mtime)}</span></span>
       </div>
     </button>
   </article>`;
@@ -2040,15 +2054,44 @@ function renderRollTabs() {
   const mods = ROLL.ov.models || [];
   const allCount = mods.reduce((n, m) => n + m.count, 0);
   const arr = [{ key: "all", name: "全部底片", count: allCount, variants: [] }].concat(mods);
-  tabs.innerHTML = arr.map((m) => `<button class="model-tab model-tab--${esc(m.key)} ${ROLL.model === m.key ? "active" : ""}" type="button" role="tab" aria-selected="${ROLL.model === m.key}" data-roll-model="${esc(m.key)}" style="--m-accent:${MODEL_ACCENT[m.key] || "#f2ede3"}">
+  tabs.innerHTML = arr.map((m) => `<button class="model-tab model-tab--${esc(m.key)} ${(ROLL.zone !== "final" && ROLL.model === m.key) ? "active" : ""}" type="button" role="tab" aria-selected="${ROLL.zone !== "final" && ROLL.model === m.key}" data-roll-model="${esc(m.key)}" style="--m-accent:${MODEL_ACCENT[m.key] || "#f2ede3"}">
     <span class="mt-code" aria-hidden="true">${MODEL_CODE[m.key] || "·"}</span>
     <span class="mt-text"><b class="mt-name">${esc(m.name)}</b><span class="mt-count">${fmtNum(m.count)}<i>格</i></span></span>
   </button>`).join("");
 }
 
+function renderFinalMasthead(box, fz) {
+  const active = ROLL.finalGroup || "all";
+  const groups = [{ key: "all", name: "全部成品", en: "ALL FINISHED", count: fz.count, desc: "" }].concat(fz.groups || []);
+  const cur = groups.find((g) => g.key === active) || groups[0];
+  const modelLine = (fz.models || []).map((m) => `<span class="fm-model"><b>${esc(m.name)}</b> ${fmtNum(m.count)}${(m.variants || []).length ? ` <span class="fm-paren">（${(m.variants || []).map((v) => `${esc(v.name)} ${fmtNum(v.count)}`).join(" / ")}）</span>` : ""}</span>`).join("<i class=\"fm-sep\">；</i>");
+  const dimLine = (fz.dimensions || []).map((d) => `${d.w}×${d.h} × ${fmtNum(d.count)}`).join(" · ");
+  const shots = (fz.picks || []).slice(0, 4).map((p, i) => `<figure class="fm-shot fm-shot--${i}"><img src="${thumbUrl(p.id, "520")}" alt="" loading="lazy" decoding="async"><figcaption><span>0${i + 1}</span>${esc(p.finalGroupName || "成品")}</figcaption></figure>`).join("");
+  box.className = "model-masthead final-masthead";
+  box.innerHTML = `<div class="final-masthead-copy">
+      <div class="fm-kicker"><span>${esc(fz.kicker || "FINISHED WORKS")}</span><i></i><span>${esc(fz.eyebrow || "成品区")}</span></div>
+      <div class="fm-title-row"><h3>${esc(fz.title || "成品区")}</h3><span class="fm-count"><b>${fmtNum(fz.count)}</b> 张成品</span></div>
+      <p class="fm-tagline">${esc(fz.tagline || "")}</p>
+      <p class="fm-lede">${esc(fz.lede || "")}</p>
+      <p class="fm-lede fm-lede--sub">${esc(fz.lede2 || "")}</p>
+      <dl class="fm-stats">
+        <div><dd>${fmtNum(fz.count)}</dd><dt>张成品</dt></div>
+        <div><dd>${fmtNum(fz.uhd)}</dd><dt>张 4K UHD</dt></div>
+        <div><dd>${fmtNum(fz.fullhd + fz.qhd)}</dd><dt>张 1080p / 1440p</dt></div>
+        <div><dd>${fmtSize(fz.bytes)}</dd><dt>原始 PNG</dt></div>
+      </dl>
+      <div class="fm-models"><span class="fm-label">底片记录</span><p>${modelLine}</p><small>以 PNG 元数据为准：${esc((fz.models || []).map((m) => `${m.name} ${m.count} 张`).join("、"))}。成品区的作品同时计入各自型号。${esc(fz.sourceNote || "")}</small></div>
+      <div class="fm-groups" role="group" aria-label="成品区系列"><span class="fm-label">系列</span>${groups.map((g) => `<button type="button" class="fm-group ${active === g.key ? "active" : ""}" data-roll-final-group="${esc(g.key)}" aria-pressed="${active === g.key}"><span>${esc(g.name)}</span><i>${fmtNum(g.count)}</i></button>`).join("")}</div>
+      <p class="fm-current-desc">${cur.desc ? esc(cur.desc) : "全部成品按策展顺序排开：雪城长街、霓虹雨巷、海报字设、情绪分镜与定稿对照；点一格抽出原图。"}${cur.key === "all" ? ` <span class="fm-dims">${esc(dimLine)}</span>` : ""}</p>
+      <div class="fm-actions"><button type="button" class="fm-back" data-roll-exit-final>${ICONS.back}<span>回到全部底片 · 按生成模型看</span></button><span class="fm-hint">只读挂载 · 原图留在原处</span></div>
+    </div>
+    <div class="final-collage" aria-hidden="true">${shots}</div>`;
+}
+
 function renderRollMasthead() {
   const box = $("#modelMasthead");
   if (!box || !ROLL.ov) return;
+  if (ROLL.zone === "final" && ROLL.ov.finishedZone) { renderFinalMasthead(box, ROLL.ov.finishedZone); return; }
   const info = ROLL.model === "all" ? null : rollModelInfo(ROLL.model);
   const allCount = (ROLL.ov.models || []).reduce((n, m) => n + m.count, 0);
   const count = info ? info.count : allCount;
@@ -2071,6 +2114,38 @@ function rollSkeletonHtml() {
   return `<div class="roll-loading-sheet" role="status" aria-label="正在换卷"><span class="roll-loading-label">正在换卷 · 显影中…</span>${hs.map((h, i) => `<div class="roll-sk" style="height:${h}px;--i:${i}"></div>`).join("")}</div>`;
 }
 
+function rollIsFinal() { return ROLL.zone === "final" && !!(ROLL.ov && ROLL.ov.finishedZone); }
+
+function rollQueryParams(offset) {
+  const isFinal = rollIsFinal();
+  const fz = ROLL.ov.finishedZone;
+  return new URLSearchParams({
+    coll: isFinal ? fz.collection : "all",
+    model: isFinal ? "all" : ROLL.model,
+    variant: isFinal ? "all" : ROLL.variant,
+    group: isFinal ? (ROLL.finalGroup || "all") : "all",
+    q: ROLL.q, sort: ROLL.sort, offset: String(offset), limit: String(ROLL.limit)
+  });
+}
+
+function rollReturnUrl() {
+  return rollIsFinal() ? "/works?zone=final" : "/works";
+}
+
+function rollCountHtml() {
+  const isFinal = rollIsFinal();
+  let prefix = "";
+  if (isFinal) {
+    const fz = ROLL.ov.finishedZone;
+    const g = (fz.groups || []).find((x) => x.key === ROLL.finalGroup);
+    prefix = "成品区" + (g ? " · " + esc(g.name) : "") + " · ";
+  } else {
+    const info = ROLL.model === "all" ? null : rollModelInfo(ROLL.model);
+    prefix = info ? esc(info.name) + " · " : "";
+  }
+  return `${prefix}展出 <b>${fmtNum(ROLL.total)}</b> 格${ROLL.q ? ` · 搜「${esc(ROLL.q)}」` : ""}`;
+}
+
 async function refreshRollGallery(token) {
   const grid = $("#worksGrid");
   if (!grid || !ROLL.ov) return;
@@ -2083,7 +2158,7 @@ async function refreshRollGallery(token) {
   const more = $("#loadMore"); if (more) more.innerHTML = "";
   const countEl = $("#workCount"); if (countEl) countEl.textContent = "正在换卷…";
   try {
-    const p = new URLSearchParams({ model: ROLL.model, variant: ROLL.variant, q: ROLL.q, sort: ROLL.sort, offset: "0", limit: String(ROLL.limit) });
+    const p = rollQueryParams(0);
     const data = await api("/api/works?" + p.toString());
     if (token !== S.routeToken || my !== ROLL.token) return;
     ROLL.items = data.items || []; ROLL.total = data.total || 0; ROLL.done = ROLL.items.length >= ROLL.total; ROLL.loading = false;
@@ -2105,7 +2180,9 @@ function renderRollGallery() {
   if (!ROLL.items.length) {
     grid.className = "roll-gallery"; grid.dataset.masonry = "0"; grid.style.height = "";
     const info = ROLL.model === "all" ? null : rollModelInfo(ROLL.model);
-    const scope = info ? `「${esc(info.name)}」这一卷` : "这座画廊";
+    const isFinal = rollIsFinal();
+    const fg = isFinal ? ((ROLL.ov.finishedZone.groups || []).find((x) => x.key === ROLL.finalGroup) || null) : null;
+    const scope = fg ? `成品区的「${esc(fg.name)}」这一系列` : (info ? `「${esc(info.name)}」这一卷` : "这座画廊");
     const msg = ROLL.q ? `没有名字或型号里带「${esc(ROLL.q)}」的底片。换个短一点的词，或者点「全部底片」回到全馆。` : `${scope}目前空着。换一个型号看看，或者等新图落盘后重新挂载。`;
     grid.innerHTML = `<div class="state-box"><strong>这里暂时空着</strong>${msg}</div>`;
     if (countEl) countEl.innerHTML = "共 <b>0</b> 格";
@@ -2118,8 +2195,7 @@ function renderRollGallery() {
   grid.innerHTML = ROLL.items.map((it, i) => rollCardHtml(it, i)).join("");
   layoutMasonry();
   if (countEl) {
-    const info = ROLL.model === "all" ? null : rollModelInfo(ROLL.model);
-    countEl.innerHTML = `${info ? esc(info.name) + " · " : ""}展出 <b>${fmtNum(ROLL.total)}</b> 格${ROLL.q ? ` · 搜「${esc(ROLL.q)}」` : ""}`;
+    countEl.innerHTML = rollCountHtml();
   }
   renderRollMore();
 }
@@ -2142,7 +2218,7 @@ async function loadMoreRoll() {
   const offset0 = ROLL.items.length;
   const btn = $("#rollMoreBtn"); if (btn) { btn.disabled = true; btn.classList.add("is-loading"); }
   try {
-    const p = new URLSearchParams({ model: ROLL.model, variant: ROLL.variant, q: ROLL.q, sort: ROLL.sort, offset: String(offset0), limit: String(ROLL.limit) });
+    const p = rollQueryParams(offset0);
     const data = await api("/api/works?" + p.toString());
     if (token !== S.routeToken || my !== ROLL.token) return;
     const fresh = data.items || [];
@@ -2154,7 +2230,7 @@ async function loadMoreRoll() {
       layoutMasonry();
     }
     const countEl = $("#workCount");
-    if (countEl) { const info = ROLL.model === "all" ? null : rollModelInfo(ROLL.model); countEl.innerHTML = `${info ? esc(info.name) + " · " : ""}展出 <b>${fmtNum(ROLL.total)}</b> 格${ROLL.q ? ` · 搜「${esc(ROLL.q)}」` : ""}`; }
+    if (countEl) countEl.innerHTML = rollCountHtml();
     renderRollMore();
   } catch (e) {
     toast("拉出下一段失败：" + e.message);
@@ -2163,15 +2239,45 @@ async function loadMoreRoll() {
 }
 
 function setRollModel(key, variant = "all") {
+  if (ROLL.zone === "final") {
+    ROLL.zone = "models"; ROLL.finalGroup = "all";
+    const gp = $("#galleryPage"); if (gp) gp.classList.remove("is-final");
+    document.title = "画廊 · 按生成模型归档 · 深蓝档案";
+    history.replaceState({}, "", "/works");
+  }
   ROLL.model = key; ROLL.variant = variant;
   renderRollTabs(); renderRollMasthead();
   refreshRollGallery(S.routeToken);
 }
 
+async function setRollZone(zone, opts = {}) {
+  if (!ROLL.ov || !ROLL.ov.finishedZone) zone = "models";
+  ROLL.zone = zone === "final" ? "final" : "models";
+  ROLL.finalGroup = "all"; ROLL.model = "all"; ROLL.variant = "all"; ROLL.q = "";
+  const gp = $("#galleryPage"); if (gp) gp.classList.toggle("is-final", ROLL.zone === "final");
+  const ws = $("#rollWorkSearch");
+  if (ws) { ws.value = ""; ws.placeholder = ROLL.zone === "final" ? "按名字筛成品…" : "按名字或型号筛画廊…"; }
+  const so = $("#rollSort"); if (so) ROLL.sort = so.value || "curated";
+  document.title = ROLL.zone === "final" ? "成品区 · 画廊 · 深蓝档案" : "画廊 · 按生成模型归档 · 深蓝档案";
+  if (opts.updateUrl !== false) history.replaceState({}, "", ROLL.zone === "final" ? "/works?zone=final" : "/works");
+  renderRollTabs(); renderRollMasthead();
+  if (opts.scroll !== false) {
+    const target = ROLL.zone === "final" ? $("#modelMasthead") : ($("#frame-gallery") || $("#galleryPage"));
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top: Math.max(0, top), behavior: REDUCED ? "auto" : "smooth" });
+    }
+  }
+  await refreshRollGallery(S.routeToken);
+}
+
 async function rollContextForItem(item) {
   // 深链打开一格时，把同一细分型号的全部底片按顺序取齐，灯箱里可以一直翻下去。
   const out = [];
-  const base = { model: item.modelKey || "all", variant: item.modelVariant || "all", sort: "curated", limit: "60" };
+  const fz = ROLL.ov && ROLL.ov.finishedZone;
+  const base = (fz && item.coll === fz.collection)
+    ? { coll: fz.collection, sort: "curated", limit: "60" }
+    : { model: item.modelKey || "all", variant: item.modelVariant || "all", sort: "curated", limit: "60" };
   for (let off = 0; off < 1500; off += 60) {
     const p = new URLSearchParams(base); p.set("offset", String(off));
     const d = await api("/api/works?" + p.toString());
@@ -2315,7 +2421,7 @@ async function renderLegacyFilmHomeUnused(token) {
       </div>
       <div class="roll-gallery" id="worksGrid" data-masonry="0">${rollSkeletonHtml()}</div>
       <div class="roll-more" id="loadMore"></div>
-      <details class="source-drawers"><summary>按原始归档抽屉回看 <span>${ov.collections.length} 个来源</span></summary><div class="drawer-links">${ov.collections.map((c) => `<a href="/album/${esc(c.id)}" data-link><span>${esc(c.name)}</span><i>${fmtNum(c.count)}</i></a>`).join("")}</div></details>
+      <details class="source-drawers"><summary>按原始归档抽屉回看 <span>${ov.collections.filter((c) => !fz || c.id !== fz.collection).length} 个来源</span></summary><div class="drawer-links">${ov.collections.filter((c) => !fz || c.id !== fz.collection).map((c) => `<a href="/album/${esc(c.id)}" data-link><span>${esc(c.name)}</span><i>${fmtNum(c.count)}</i></a>`).join("")}</div></details>
       <footer class="frame-foot"><button class="roll-next" type="button" data-roll-scroll="frame-study"><span>下一格</span><b>学习区 · 显影之后</b>${ICONS.arrow}</button></footer>
     </section>
 
@@ -2435,6 +2541,7 @@ async function renderHomeV2(token) {
   ROLL.ov = ov; ROLL.wf = []; ROLL.about = null; ROLL.model = "all"; ROLL.variant = "all"; ROLL.q = ""; ROLL.sort = "curated";
   ROLL.items = []; ROLL.total = 0; ROLL.done = false; ROLL.loading = false; ROLL.active = null; ROLL.searchSeq++; ROLL.token++;
   const st = ov.stats, mods = ov.models || [];
+  const fz = ov.finishedZone || null;
   const heroes = rollHeroItems(ov); ROLL.hero = heroes;
   const studyAreas = (ov.areas || []).filter((a) => ["学习", "课业"].includes(a.name));
   const studyCourses = studyAreas.flatMap((a) => (a.courses || []).map((c) => ({ ...c, area: a.name })));
@@ -2466,15 +2573,19 @@ async function renderHomeV2(token) {
     </${tag}>`;
   };
 
-  const peekGallery = heroes.slice(0, 3).map((p) => `<span class="ms-frame"><img src="${thumbUrl(p.id, "520")}" alt="" loading="lazy" decoding="async"></span>`).join("");
+  const galleryPeek = (fz && fz.picks && fz.picks.length >= 3) ? fz.picks.slice(0, 3) : heroes.slice(0, 3);
+  const peekGallery = galleryPeek.map((p) => `<span class="ms-frame"><img src="${thumbUrl(p.id, "520")}" alt="" loading="lazy" decoding="async"></span>`).join("");
   const peekStudy = paperCourses.slice(0, 3).map((c) => `<span class="ms-paper">${esc(c.name)}</span>`).join("");
   const peekStudio = `<span class="ms-token"><i>01</i>${st.workflows} 套工作流</span><span class="ms-token"><i>02</i>${trainCfg} 份训练 TOML</span><span class="ms-token"><i>03</i>${promptCount} 篇提示词库</span>`;
   const peekAbout = `${aboutArt ? `<span class="ms-photo"><img src="${thumbUrl(aboutArt.id, "520")}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="ms-names">02 <i>×</i> 大肥鱼</span>`;
   const peekSearch = `<span class="ms-term">辐射传输</span><span class="ms-term">四格漫画</span><span class="ms-term">Krea 2</span>`;
-  const gTags = mods.slice(0, 4).map((m) => `${m.name} ${fmtNum(m.count)}`);
-  if (mods.length > 4) gTags.push(`等 ${mods.length} 族`);
+  const gTags = mods.slice(0, 3).map((m) => `${m.name} ${fmtNum(m.count)}`);
+  if (fz) gTags.unshift(`成品区 ${fmtNum(fz.count)}`);
+  if (mods.length > 3) gTags.push(`等 ${mods.length} 族`);
+  const gMeta = fz ? `${fmtNum(st.works + st.videos)} 格底片 · ${fz.count} 张成品单独成区` : `${fmtNum(st.works + st.videos)} 格底片 · ${mods.length} 族生成模型`;
+  const gDesc = fz ? "按显影它们的底模归档：Krea 2 也在这一卷里；另设「成品区」，把宽幅壁纸、海报字设与情绪分镜单独收进一格。" : "按显影它们的底模归档：Krea 2 也在这一卷里，和 Anima、Illustrious XL、RealVisXL 等一起排在灯下。";
   const slips = [
-    makeSlip({ kind: "gallery", href: "/works", no: "01", name: "画廊", en: "THE GALLERY", accent: "#f0b46a", meta: `${fmtNum(st.works + st.videos)} 格底片 · ${mods.length} 族生成模型`, desc: "按显影它们的底模归档：Krea 2 也在这一卷里，和 Anima、Illustrious XL、RealVisXL 等一起排在灯下。", tags: gTags, peek: peekGallery }),
+    makeSlip({ kind: "gallery", href: "/works", no: "01", name: "画廊", en: "THE GALLERY", accent: "#f0b46a", meta: gMeta, desc: gDesc, tags: gTags, peek: peekGallery }),
     makeSlip({ kind: "study", href: "/reading", no: "02", name: "学习区", en: "STUDY", accent: "#8fd7d9", meta: `${fmtNum(studyDocs)} 篇笔记与资料 · ${studyCourses.length} 个课程组`, desc: "辐射传输、云物理、常微分方程、期中与作业——胶片之外，夹着日光纸面的课程笔记与复习资料。", tags: ["辐射传输", "云物理", "常微分方程", "期末七题型"], peek: peekStudy }),
     makeSlip({ kind: "studio", href: "/studio", no: "03", name: "工坊", en: "DARKROOM", accent: "#f0b46a", meta: `${st.workflows} 套工作流 · ${fmtNum(studioDocs)} 篇工坊档案`, desc: "暗房里的配方都在这里：ComfyUI 工作流、LoRA 训练 TOML、提示词库、工程与技法档案。", tags: ["工作流", "LoRA 训练", "提示词库", "工程档案"], peek: peekStudio }),
     makeSlip({ kind: "about", href: "/about", no: "04", name: "关于", en: "TWO RESIDENTS", accent: "#efb07e", meta: `两位住户 · ${profileCount} 份人物档案`, desc: "档案主人 02 与大肥鱼：画稿与设定属于 02，页面的整理与搭建由大肥鱼动手。", tags: ["02", "大肥鱼", "形象设定", "挂载边界"], peek: peekAbout }),
@@ -2533,12 +2644,25 @@ async function renderHomeV2(token) {
 
 async function renderGallery(token) {
   main.dataset.view = "gallery";
-  document.title = "画廊 · 按生成模型归档 · 深蓝档案";
   let ov;
   try { ov = await getOverview(); } catch (e) { if (token === S.routeToken) main.innerHTML = `<div class="page-body" style="padding-top:60px">${errorBox(e.message)}</div>`; return; }
   if (token !== S.routeToken) return;
-  ROLL.ov = ov; ROLL.model = "all"; ROLL.variant = "all"; ROLL.q = ""; ROLL.sort = "curated"; ROLL.items = []; ROLL.total = 0; ROLL.done = false; ROLL.loading = false; ROLL.active = null; ROLL.token++;
+  const fz = ov.finishedZone || null;
+  const startFinal = !!(fz && new URLSearchParams(location.search).get("zone") === "final");
+  document.title = startFinal ? "成品区 · 画廊 · 深蓝档案" : "画廊 · 按生成模型归档 · 深蓝档案";
+  ROLL.ov = ov; ROLL.zone = startFinal ? "final" : "models"; ROLL.finalGroup = "all"; ROLL.model = "all"; ROLL.variant = "all"; ROLL.q = ""; ROLL.sort = "curated"; ROLL.items = []; ROLL.total = 0; ROLL.done = false; ROLL.loading = false; ROLL.active = null; ROLL.token++;
   const st = ov.stats;
+  const finalLine = fz ? ` 另设「成品区」，把 ${fmtNum(fz.count)} 张宽幅成品单独挂在那一格。` : "";
+  const finalBand = fz ? `<section class="final-band" id="finalBand" aria-labelledby="finalBandTitle">
+        <div class="fb-copy">
+          <span class="fb-kicker">${esc(fz.kicker || "FINISHED WORKS")}</span>
+          <h3 id="finalBandTitle">${esc(fz.title || "成品区")}<em>${esc(fz.tagline || "")}</em></h3>
+          <p>${esc(fz.lede || "")}</p>
+          <div class="fb-stats"><span><b>${fmtNum(fz.count)}</b> 张成品</span><span><b>${fmtNum(fz.uhd)}</b> 张 4K UHD</span><span><b>${fmtSize(fz.bytes)}</b> 原始 PNG</span><span><b>${fmtNum((fz.groups || []).length)}</b> 个系列</span></div>
+        </div>
+        <div class="fb-peek" aria-hidden="true">${(fz.picks || []).slice(0, 3).map((p, i) => `<span class="fb-shot fb-shot--${i}"><img src="${thumbUrl(p.id, "520")}" alt="" loading="lazy" decoding="async"></span>`).join("")}</div>
+        <button type="button" class="fb-enter" data-roll-enter-final><span>进入成品区</span><i>${ICONS.arrow}</i></button>
+      </section>` : "";
   main.innerHTML = `<div class="roll-page roll-subpage" id="galleryPage">
     <div class="roll-haze" aria-hidden="true"><i></i><i></i></div>
     <section class="reel-frame gallery-frame gallery-standalone" id="frame-gallery" aria-labelledby="galleryTitle">
@@ -2547,10 +2671,11 @@ async function renderGallery(token) {
       <header class="gallery-head">
         <div>
           <h2 class="roll-display" id="galleryTitle"><span>${fmtNum(st.works)} 张画，</span><span class="roll-indent">按显影它们的<em>模型</em>归档。</span></h2>
-          <p class="roll-lede gallery-lede">按生成时用的底模归档：Krea 2 也在这一卷里，与 Anima、Illustrious XL、RealVisXL 等一同排在灯下。点开任意一格看原图、提示词与创作参数。</p>
+          <p class="roll-lede gallery-lede">按生成时用的底模归档：Krea 2 也在这一卷里，与 Anima、Illustrious XL、RealVisXL 等一同排在灯下。点开任意一格看原图、提示词与创作参数。${finalLine}</p>
         </div>
         <div class="gallery-tally" aria-label="馆藏统计"><b>${fmtNum(st.works)}</b><span>幅图像</span><i>+</i><b>${st.videos}</b><span>段影像</span></div>
       </header>
+      ${finalBand}
       <div class="model-cabinet">
         <div class="cabinet-head"><span class="cab-k">乳剂型号</span><span class="cab-sub">同一支底模生成的，收在同一格 · 点型号换卷</span></div>
         <div class="model-tabs" id="modelTabs" role="tablist" aria-label="按生成模型筛选画廊"></div>
@@ -2567,12 +2692,12 @@ async function renderGallery(token) {
       <footer class="frame-foot"><a class="roll-next" href="/" data-link><span>回到</span><b>胶片长卷 · 五格简介</b>${ICONS.arrow}</a></footer>
     </section>
   </div>`;
-  renderRollTabs(); renderRollMasthead();
   const page = $("#galleryPage");
-  if (page) page.addEventListener("click", onRollPageClick);
+  if (page) { page.classList.toggle("is-final", ROLL.zone === "final"); page.addEventListener("click", onRollPageClick); }
+  renderRollTabs(); renderRollMasthead();
   bindRollSpotlight(page);
   const ws = $("#rollWorkSearch");
-  if (ws) { let t = null; ws.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { ROLL.q = ws.value.trim(); refreshRollGallery(S.routeToken); }, 260); }); }
+  if (ws) { ws.placeholder = ROLL.zone === "final" ? "按名字筛成品…" : "按名字或型号筛画廊…"; let t = null; ws.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { ROLL.q = ws.value.trim(); refreshRollGallery(S.routeToken); }, 260); }); }
   const so = $("#rollSort"); if (so) so.addEventListener("change", () => { ROLL.sort = so.value; refreshRollGallery(S.routeToken); });
   await refreshRollGallery(token);
   if (token === S.routeToken) requestFX();
@@ -2653,6 +2778,21 @@ function onRollPageClick(e) {
     if (target) target.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
     return;
   }
+  if (e.target.closest("[data-roll-enter-final]")) {
+    setRollZone("final");
+    return;
+  }
+  if (e.target.closest("[data-roll-exit-final]")) {
+    setRollZone("models");
+    return;
+  }
+  const finalGroupBtn = e.target.closest("[data-roll-final-group]");
+  if (finalGroupBtn) {
+    const key = finalGroupBtn.dataset.rollFinalGroup || "all";
+    if (ROLL.finalGroup === key) return;
+    ROLL.finalGroup = key; renderRollMasthead(); refreshRollGallery(S.routeToken);
+    return;
+  }
   const modelBtn = e.target.closest("[data-roll-model]");
   if (modelBtn) {
     const key = modelBtn.dataset.rollModel;
@@ -2685,7 +2825,7 @@ function onRollPageClick(e) {
   }
   const cardBtn = e.target.closest(".roll-masonry [data-work]");
   if (cardBtn) {
-    openRollLightbox(cardBtn.dataset.work, ROLL.items, true, "/works", cardBtn.closest(".work-card") || cardBtn);
+    openRollLightbox(cardBtn.dataset.work, ROLL.items, true, rollReturnUrl(), cardBtn.closest(".work-card") || cardBtn);
     return;
   }
   if (e.target.closest("#rollRescanBtn")) { rescan(); return; }
