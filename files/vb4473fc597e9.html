@@ -1371,8 +1371,8 @@ D_n=\frac{2}{L\omega_n}\int_0^L\psi(x)\sin\frac{n\pi x}{L}\,\mathrm{d}x,\ \ \ome
 <li>
 <p>讨论三种情况：
    - \(\lambda=0\)：\(X=Ax+B\)，\(X(0)=X(1)=0\Rightarrow A=B=0\)，零解舍去。
-   - \(\lambda&lt;0\)：\(X=Ae^{\mu x}+Be^{-\mu x}\ (\lambda=-\mu^2)\)，两端为零推出 \(A=B=0\)，零解舍去。
-   - \(\lambda&gt;0\)：\(X=A\cos\mu x+B\sin\mu x\)，\(X(0)=A=0\)，\(X(1)=B\sin\mu=0\Rightarrow\mu=n\pi\)。</p>
+   - \(\lambda&lt;0\)：<strong>约定 \(\mu&gt;0\)，并写 \(\lambda=-\mu^2\)（负号保留在 \(\lambda\) 的表达式里，所以 \(\lambda=-\mu^2&lt;0\)，与前提一致）</strong>；则方程 \(X''-\mu^2X=0\)，解 \(X=Ae^{\mu x}+Be^{-\mu x}\)。两端为零推出 \(A=B=0\)，零解舍去。
+   - \(\lambda&gt;0\)：<strong>约定 \(\mu&gt;0\)，并写 \(\lambda=+\mu^2\)</strong>；则方程 \(X''+\mu^2X=0\)，解 \(X=A\cos\mu x+B\sin\mu x\)。\(X(0)=A=0\)，\(X(1)=B\sin\mu=0\Rightarrow\mu=n\pi\)。</p>
 </li>
 <li>
 <p>特征值与特征函数：
@@ -1432,8 +1432,8 @@ D_n=\frac{2}{L\omega_n}\int_0^L\psi(x)\sin\frac{n\pi x}{L}\,\mathrm{d}x,\ \ \ome
 <li>
 <p>讨论三种情况：
    - \(\lambda=0\)：\(X=Ax+B\)，两端为零得 \(A=B=0\)，舍去。
-   - \(\lambda&lt;0\)：\(\lambda=-\mu^2\)，\(X''-\mu^2X=0\) 为指数解，两端为零只能零解，舍去。
-   - \(\lambda&gt;0\)：\(X=A\cos\mu x+B\sin\mu x\)，\(X(0)=A=0\)，\(X(\pi)=B\sin\mu\pi=0\Rightarrow\mu=n\)。</p>
+   - \(\lambda&lt;0\)：<strong>约定 \(\mu&gt;0\)、\(\lambda=-\mu^2\)</strong>（负号在式子里，所以 \(\lambda&lt;0\) 的前提不变），则 \(X''-\mu^2X=0\)，为指数解 \(Ae^{\mu x}+Be^{-\mu x}\)，两端为零只能零解，舍去。
+   - \(\lambda&gt;0\)：<strong>约定 \(\mu&gt;0\)、\(\lambda=+\mu^2\)</strong>，则 \(X''+\mu^2X=0\)，\(X=A\cos\mu x+B\sin\mu x\)，\(X(0)=A=0\)，\(X(\pi)=B\sin\mu\pi=0\Rightarrow\mu=n\)。</p>
 </li>
 <li>
 <p>特征值与特征函数：\(\lambda_n=n^2\)，\(X_n(x)=\sin nx\)。</p>
