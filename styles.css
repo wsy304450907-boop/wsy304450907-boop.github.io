@@ -649,6 +649,11 @@ body[data-lb] .lb-next { right: 393px; }
 .prose mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 .prose mjx-container[jax="CHTML"][display="true"] { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .mathblock { margin: 1.1em 0; overflow-x: auto; overflow-y: hidden; text-align: center; }
+.prose mjx-container.math-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+.prose mjx-assistive-mml { width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
+.prose .table-scroll { max-width: 100%; margin: 1.3em 0; overflow-x: auto; overflow-y: hidden; }
+.prose .table-scroll table { display: table; width: max-content; min-width: 100%; max-width: none; margin: 0; overflow: visible; }
+.prose .table-scroll th, .prose .table-scroll td { max-width: 24em; }
 .prose .toc, .prose .headerlink { display: none; }
 
 .frame-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; height: calc(100vh - 178px); min-height: 520px; box-shadow: 0 24px 50px -38px rgba(60, 40, 10, .35); }

@@ -315,7 +315,17 @@ async function handleRoute() {
   } else if ((m = path.match(/^\/read\/([^/]+)$/))) {
     document.body.dataset.theme = "paper";
     setActiveNav("reading");
-    await renderReader(token, m[1], qs);
+    let did = m[1];
+    try {
+      const ov = await getOverview();
+      const alias = (ov.docAliases || {})[did];
+      if (alias) {
+        did = alias;
+        history.replaceState({}, "", "/read/" + encodeURIComponent(alias) + (location.search || ""));
+      }
+    } catch (e) { /* 没有别名表时按原 id 读取 */ }
+    if (token !== S.routeToken) return;
+    await renderReader(token, did, qs);
   } else if ((m = path.match(/^\/flow\/([^/]+)$/))) {
     document.body.dataset.theme = "deep";
     setActiveNav("studio");
@@ -1075,6 +1085,30 @@ async function renderReader(token, id, qs) {
 
   if (d.fmt === "md") {
     const prose = $("#prose");
+    if (prose) {
+      // 宽表格放进自己的横向滚动容器，列宽按内容自然展开，不再把每列挤成一小条。
+      prose.querySelectorAll("table").forEach((table) => {
+        if (table.parentElement && table.parentElement.classList.contains("table-scroll")) return;
+        const wrap = document.createElement("div");
+        wrap.className = "table-scroll";
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+    }
+    const markWideMath = () => {
+      if (!prose || !prose.isConnected) return;
+      const pw = prose.clientWidth;
+      if (!pw) return;
+      prose.querySelectorAll("mjx-container:not([display='true'])").forEach((el) => {
+        el.classList.remove("math-wide");
+        if (el.getBoundingClientRect().width > pw - 2) el.classList.add("math-wide");
+      });
+    };
+    const onReaderResize = () => {
+      if (!prose || !prose.isConnected) { window.removeEventListener("resize", onReaderResize); return; }
+      markWideMath();
+    };
+    window.addEventListener("resize", onReaderResize, { passive: true });
     const typeset = async () => {
       for (let i = 0; i < 40; i++) {
         if (window.MathJax && MathJax.startup && MathJax.startup.promise && MathJax.typesetPromise) break;
@@ -1086,6 +1120,7 @@ async function renderReader(token, id, qs) {
           if (prose && prose.isConnected) await MathJax.typesetPromise([prose]);
         } catch (e) { /* 公式排版失败时保留 TeX 原文 */ }
       }
+      markWideMath();
     };
     typeset();
     // 点击目录：平滑滚动并更新锚点
