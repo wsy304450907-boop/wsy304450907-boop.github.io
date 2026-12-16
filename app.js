@@ -262,28 +262,25 @@ async function handleRoute() {
       return handleRoute();
     }
     document.body.dataset.theme = "deep";
-    document.body.classList.add("is-home");
     setActiveNav("gallery");
-    history.replaceState({}, "", "/#gallery");
-    await renderHomeV2(token);
+    await renderGallery(token);
   } else if ((m = path.match(/^\/album\/([^/]+)$/))) {
     document.body.dataset.theme = "deep";
     setActiveNav("gallery");
     await renderAlbum(token, decodeURIComponent(m[1]), qs);
   } else if ((m = path.match(/^\/work\/([^/]+)$/))) {
     document.body.dataset.theme = "deep";
-    document.body.classList.add("is-home");
     setActiveNav("gallery");
     try {
       const item = await api("/api/work/" + encodeURIComponent(m[1]));
       if (token !== S.routeToken) return;
-      // 深链与站内搜索都落在新主页面：画廊在灯箱背后，关掉灯箱就回到那一格所在的展卷。
-      await renderHomeV2(token);
+      // 深链与站内搜索都落在画廊子界面：画廊在灯箱背后，关掉灯箱就回到画廊。
+      await renderGallery(token);
       if (token !== S.routeToken) return;
       let list = ROLL.items.slice();
       try { list = await rollContextForItem(item); } catch (e) { list = [item].concat(list); }
       if (token !== S.routeToken) return;
-      openLightbox(item.id, list, false, "/#gallery");
+      openLightbox(item.id, list, false, "/works");
     } catch (e) {
       if (token === S.routeToken) main.innerHTML = `<div class="page-body" style="padding-top:60px">${errorBox("没有找到这张作品：" + e.message, false)}</div>`;
     }
@@ -577,7 +574,7 @@ async function renderAlbum(token, coll, qs = null) {
   main.innerHTML = `${ATMOS}
   <header class="page-head album-head" data-scene-id="album-head" data-atmo="warm" data-scene-label="${esc(col.name)}">
     <div>
-      <a class="reader-crumb album-back" href="/#gallery" data-link>${ICONS.back}<span>画廊</span><span class="rc-sep">/</span><span class="rc-course">归档抽屉 ${kPad(colIdx + 1)}</span></a>
+      <a class="reader-crumb album-back" href="/works" data-link>${ICONS.back}<span>画廊</span><span class="rc-sep">/</span><span class="rc-course">归档抽屉 ${kPad(colIdx + 1)}</span></a>
       <h1 class="page-title display">${esc(col.name)}</h1>
       <p class="lede page-lede">${esc(col.desc || "")}</p>
     </div>
@@ -596,7 +593,7 @@ async function renderAlbum(token, coll, qs = null) {
     <div class="masonry masonry-cols" id="worksGrid" data-masonry="0">${skeletonGrid()}</div>
     <div class="load-more" id="loadMore"></div>
     <div class="sentinel" id="sentinel"></div>
-    <div class="album-next"><a class="text-link" href="/#gallery" data-link>${ICONS.back} 回到画廊，按生成模型看</a></div>
+    <div class="album-next"><a class="text-link" href="/works" data-link>${ICONS.back} 回到画廊，按生成模型看</a></div>
   </div>`;
   bindWorksEvents();
   await refreshWorks(token);
@@ -2237,7 +2234,7 @@ async function openRollLightbox(id, list, push, returnUrl, sourceEl) {
   }).catch(cleanup);
 }
 
-async function renderHomeV2(token) {
+async function renderLegacyFilmHomeUnused(token) {
   main.dataset.view = "home";
   document.title = "深蓝档案 · 02";
   let ov, wf = [], about = null;
@@ -2415,7 +2412,240 @@ async function renderHomeV2(token) {
   if (token === S.routeToken) requestFX();
 }
 
+/* ---------------- 主页面（简介栏版）与画廊子界面 ---------------- */
+const UNFOLD = { running: false };
+
+function bindRollSpotlight(page) {
+  if (!page) return;
+  page.addEventListener("pointermove", (e) => {
+    const fig = e.target && e.target.closest ? e.target.closest(".roll-card .work-fig") : null;
+    if (!fig) return;
+    const r = fig.getBoundingClientRect();
+    fig.style.setProperty("--mx", Math.round(e.clientX - r.left) + "px");
+    fig.style.setProperty("--my", Math.round(e.clientY - r.top) + "px");
+  }, { passive: true });
+}
+
+async function renderHomeV2(token) {
+  main.dataset.view = "home";
+  document.title = "深蓝档案 · 02";
+  let ov;
+  try { ov = await getOverview(); } catch (e) { if (token === S.routeToken) main.innerHTML = `<div class="page-body" style="padding-top:60px">${errorBox(e.message)}</div>`; return; }
+  if (token !== S.routeToken) return;
+  ROLL.ov = ov; ROLL.wf = []; ROLL.about = null; ROLL.model = "all"; ROLL.variant = "all"; ROLL.q = ""; ROLL.sort = "curated";
+  ROLL.items = []; ROLL.total = 0; ROLL.done = false; ROLL.loading = false; ROLL.active = null; ROLL.searchSeq++; ROLL.token++;
+  const st = ov.stats, mods = ov.models || [];
+  const heroes = rollHeroItems(ov); ROLL.hero = heroes;
+  const studyAreas = (ov.areas || []).filter((a) => ["学习", "课业"].includes(a.name));
+  const studyCourses = studyAreas.flatMap((a) => (a.courses || []).map((c) => ({ ...c, area: a.name })));
+  const studyDocs = studyCourses.reduce((n, c) => n + c.count, 0);
+  const wantLearn = ["辐射传输", "云物理", "常微分方程", "期末七题型"];
+  const paperCourses = wantLearn.map((n) => studyCourses.find((c) => c.name === n)).filter(Boolean);
+  const studioArea = (ov.areas || []).find((a) => a.name === "工坊") || { courses: [] };
+  const studioCourses = studioArea.courses || [];
+  const studioDocs = studioCourses.reduce((n, c) => n + c.count, 0);
+  const trainCfg = (studioCourses.find((c) => c.name === "训练配置") || {}).count || 0;
+  const promptCount = (studioCourses.find((c) => c.name === "提示词库") || {}).count || 0;
+  const peopleArea = (ov.areas || []).find((a) => a.name === "人物") || { courses: [] };
+  const profileCount = peopleArea.courses.reduce((n, c) => n + c.count, 0);
+  const aboutArt = heroes.find((p) => /海边黄昏/.test(p.title || "")) || heroes[0];
+  const reelSvg = `<svg viewBox="0 0 140 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><circle cx="70" cy="70" r="60"/><circle cx="70" cy="70" r="41" stroke-width="2"/><circle cx="70" cy="70" r="12" fill="currentColor" stroke="none"/><circle cx="70" cy="27" r="9"/><circle cx="107" cy="48" r="9"/><circle cx="107" cy="92" r="9"/><circle cx="70" cy="113" r="9"/><circle cx="33" cy="92" r="9"/><circle cx="33" cy="48" r="9"/></svg>`;
+
+  const makeSlip = (o) => {
+    const tag = o.href ? "a" : "button";
+    const attrs = o.href ? `href="${o.href}" data-link` : `type="button"`;
+    return `<${tag} class="module-slip module-slip--${o.kind}" ${attrs} data-unfold="1" data-unfold-kind="${o.kind}" style="--m-accent:${o.accent}">
+      <span class="ms-no">${o.no}</span>
+      <span class="ms-body">
+        <span class="ms-top"><b class="ms-name">${esc(o.name)}</b><span class="ms-en">${esc(o.en)}</span><span class="ms-meta">${esc(o.meta)}</span></span>
+        <span class="ms-desc">${esc(o.desc)}</span>
+        <span class="ms-tags">${o.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</span>
+      </span>
+      <span class="ms-peek ms-peek--${o.kind}" aria-hidden="true">${o.peek}</span>
+      <span class="ms-go"><span>${esc(o.action || "展卷进入")}</span>${ICONS.arrow}</span>
+    </${tag}>`;
+  };
+
+  const peekGallery = heroes.slice(0, 3).map((p) => `<span class="ms-frame"><img src="${thumbUrl(p.id, "520")}" alt="" loading="lazy" decoding="async"></span>`).join("");
+  const peekStudy = paperCourses.slice(0, 3).map((c) => `<span class="ms-paper">${esc(c.name)}</span>`).join("");
+  const peekStudio = `<span class="ms-token"><i>01</i>${st.workflows} 套工作流</span><span class="ms-token"><i>02</i>${trainCfg} 份训练 TOML</span><span class="ms-token"><i>03</i>${promptCount} 篇提示词库</span>`;
+  const peekAbout = `${aboutArt ? `<span class="ms-photo"><img src="${thumbUrl(aboutArt.id, "520")}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="ms-names">02 <i>×</i> 大肥鱼</span>`;
+  const peekSearch = `<span class="ms-term">辐射传输</span><span class="ms-term">四格漫画</span><span class="ms-term">Krea 2</span>`;
+  const gTags = mods.slice(0, 4).map((m) => `${m.name} ${fmtNum(m.count)}`);
+  if (mods.length > 4) gTags.push(`等 ${mods.length} 族`);
+  const slips = [
+    makeSlip({ kind: "gallery", href: "/works", no: "01", name: "画廊", en: "THE GALLERY", accent: "#f0b46a", meta: `${fmtNum(st.works + st.videos)} 格底片 · ${mods.length} 族生成模型`, desc: "按显影它们的底模归档：Krea 2 也在这一卷里，和 Anima、Illustrious XL、RealVisXL 等一起排在灯下。", tags: gTags, peek: peekGallery }),
+    makeSlip({ kind: "study", href: "/reading", no: "02", name: "学习区", en: "STUDY", accent: "#8fd7d9", meta: `${fmtNum(studyDocs)} 篇笔记与资料 · ${studyCourses.length} 个课程组`, desc: "辐射传输、云物理、常微分方程、期中与作业——胶片之外，夹着日光纸面的课程笔记与复习资料。", tags: ["辐射传输", "云物理", "常微分方程", "期末七题型"], peek: peekStudy }),
+    makeSlip({ kind: "studio", href: "/studio", no: "03", name: "工坊", en: "DARKROOM", accent: "#f0b46a", meta: `${st.workflows} 套工作流 · ${fmtNum(studioDocs)} 篇工坊档案`, desc: "暗房里的配方都在这里：ComfyUI 工作流、LoRA 训练 TOML、提示词库、工程与技法档案。", tags: ["工作流", "LoRA 训练", "提示词库", "工程档案"], peek: peekStudio }),
+    makeSlip({ kind: "about", href: "/about", no: "04", name: "关于", en: "TWO RESIDENTS", accent: "#efb07e", meta: `两位住户 · ${profileCount} 份人物档案`, desc: "档案主人 02 与大肥鱼：画稿与设定属于 02，页面的整理与搭建由大肥鱼动手。", tags: ["02", "大肥鱼", "形象设定", "挂载边界"], peek: peekAbout }),
+    makeSlip({ kind: "search", no: "05", name: "检索", en: "SEARCH", accent: "#74d4e0", meta: "全馆检索 · 跨画稿与资料", desc: "按画名、底模型号、提示词、笔记标题或正文，在整座档案室里找一格画面或一段公式。", tags: ["画稿", "资料", "型号", "正文"], peek: peekSearch, action: "打开检片台" })
+  ];
+
+  main.innerHTML = `<div class="roll-page roll-home" id="rollPage">
+    <div class="roll-haze" aria-hidden="true"><i></i><i></i></div>
+    <section class="roll-hero" id="rollHero" data-roll-section data-atmo="deep" aria-labelledby="rollTitle">
+      <header class="roll-hero-top">
+        <span class="roll-brand">${ICONS.whale}<b>深蓝档案</b><small>02 · ARCHIVE</small></span>
+        <span class="roll-serial">ROLL 001 · ${fmtNum(st.works)} FRAMES · 02</span>
+      </header>
+      <div class="roll-hero-main">
+        <div class="roll-hero-copy">
+          <p class="roll-hero-caption"><i></i>02 的私人档案室 · 一卷还在显影的深海胶片</p>
+          <h1 class="roll-title" id="rollTitle"><span>深蓝</span><span>档案</span></h1>
+          <p class="roll-lede">02 学大气科学，也画 AI 画稿；住在 DSH 里的大肥鱼是 AI 搭档，也是这卷胶片的整理者。方程、笔记、画稿与配置，都从各自的目录直接挂到这一卷里。</p>
+          <dl class="roll-ledger"><div><dd>${fmtNum(st.works)}</dd><dt>幅图像</dt></div><div><dd>${fmtNum(st.docs)}</dd><dt>篇资料</dt></div><div><dd>${st.workflows}</dd><dt>套工作流</dt></div></dl>
+        </div>
+        <div class="roll-hero-stage" aria-label="片头胶片：精选画格">
+          <div class="hero-reel" aria-hidden="true">${reelSvg}<span class="hero-reel-txt">DEEP BLUE<br>5063 · 02</span></div>
+          <div class="hero-ribbon" id="heroRibbon"><div class="hero-ribbon-track">${heroes.map(rollHeroFrame).join("")}</div></div>
+          <span class="hero-ribbon-note" aria-hidden="true">精选画格 · 点一格抽出来看</span>
+        </div>
+      </div>
+      <div class="roll-hero-foot"><button class="roll-cue" type="button" data-roll-scroll="modules"><span>向下展卷</span><b>五格简介 · 点开哪一格，哪一格就展成下一卷</b><i aria-hidden="true">${ICONS.arrow}</i></button></div>
+    </section>
+
+    <section class="reel-frame module-frame" id="modules" data-roll-section data-atmo="warm" aria-labelledby="modulesTitle">
+      <div class="frame-edge"><b>INDEX</b><span>NEXT FRAMES · 五格简介</span><span>主页面只到这里 · 里面在下一层</span></div>
+      <header class="module-head">
+        <h2 class="roll-display" id="modulesTitle"><span>五格简介，</span><span class="roll-indent">点开就展成<em>下一卷</em>。</span></h2>
+        <p class="roll-lede">主页面只留每一格的梗概。点哪一格，哪一格就像抽出一条胶片那样展开，进入它自己的界面。</p>
+      </header>
+      <div class="module-list" id="moduleList">${slips.join("")}</div>
+      <footer class="frame-foot"><button class="roll-next" type="button" data-roll-scroll="rollHero"><span>回到</span><b>卷首 · 装片的地方</b>${ICONS.arrow}</button></footer>
+    </section>
+
+    <footer class="roll-tail" aria-label="卷尾">
+      <div class="tail-leader" aria-hidden="true"><span>卷尾</span><i></i><span>END OF ROLL · 深蓝档案 · 02</span></div>
+      <p class="tail-line">胶片到此为止，里面的下一卷等你抽出来。</p>
+      <div class="tail-meta">
+        <span><i></i>${IS_STATIC ? "公开档案 · 可被搜索引擎收录" : "本地只读挂载 · 仅本机 127.0.0.1 可访问"}</span>
+        <span>${IS_STATIC ? "公开快照" : "最近挂载"} ${esc(fmtTime(ov.updated))}</span>
+        <a class="tail-link" href="/#rollHero" data-roll-scroll="rollHero">回到卷首 ↑</a>
+        ${IS_STATIC ? `<a class="rescan-btn" href="https://github.com/wsy304450907-boop/wsy304450907-boop.github.io" target="_blank" rel="noopener">GitHub 仓库 ↗</a>` : `<button class="rescan-btn" id="rollRescanBtn" type="button" title="重新扫描作品、文档与工作流目录">${ICONS.refresh}重新挂载</button>`}
+      </div>
+    </footer>
+  </div>`;
+  const page = $("#rollPage");
+  if (page) page.addEventListener("click", onRollPageClick);
+  requestAnimationFrame(() => { const h = $("#rollHero"); if (h) h.classList.add("is-live"); });
+  requestFX();
+}
+
+async function renderGallery(token) {
+  main.dataset.view = "gallery";
+  document.title = "画廊 · 按生成模型归档 · 深蓝档案";
+  let ov;
+  try { ov = await getOverview(); } catch (e) { if (token === S.routeToken) main.innerHTML = `<div class="page-body" style="padding-top:60px">${errorBox(e.message)}</div>`; return; }
+  if (token !== S.routeToken) return;
+  ROLL.ov = ov; ROLL.model = "all"; ROLL.variant = "all"; ROLL.q = ""; ROLL.sort = "curated"; ROLL.items = []; ROLL.total = 0; ROLL.done = false; ROLL.loading = false; ROLL.active = null; ROLL.token++;
+  const st = ov.stats;
+  main.innerHTML = `<div class="roll-page roll-subpage" id="galleryPage">
+    <div class="roll-haze" aria-hidden="true"><i></i><i></i></div>
+    <section class="reel-frame gallery-frame gallery-standalone" id="frame-gallery" aria-labelledby="galleryTitle">
+      <div class="frame-edge"><b>FRAME 01</b><span>THE GALLERY</span><span>乳剂型号 · 全长展卷</span></div>
+      <div class="gallery-top"><a class="gallery-back" href="/" data-link>${ICONS.back}<span>回到胶片长卷</span></a><span class="gallery-top-note">第 01 格展卷 · 从主页面简介栏进入</span></div>
+      <header class="gallery-head">
+        <div>
+          <h2 class="roll-display" id="galleryTitle"><span>${fmtNum(st.works)} 张画，</span><span class="roll-indent">按显影它们的<em>模型</em>归档。</span></h2>
+          <p class="roll-lede gallery-lede">按生成时用的底模归档：Krea 2 也在这一卷里，与 Anima、Illustrious XL、RealVisXL 等一同排在灯下。点开任意一格看原图、提示词与创作参数。</p>
+        </div>
+        <div class="gallery-tally" aria-label="馆藏统计"><b>${fmtNum(st.works)}</b><span>幅图像</span><i>+</i><b>${st.videos}</b><span>段影像</span></div>
+      </header>
+      <div class="model-cabinet">
+        <div class="cabinet-head"><span class="cab-k">乳剂型号</span><span class="cab-sub">同一支底模生成的，收在同一格 · 点型号换卷</span></div>
+        <div class="model-tabs" id="modelTabs" role="tablist" aria-label="按生成模型筛选画廊"></div>
+      </div>
+      <div class="model-masthead" id="modelMasthead"></div>
+      <div class="roll-tools">
+        <label class="roll-search-inline" aria-label="按作品名或型号搜画廊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="rollWorkSearch" type="search" placeholder="按名字或型号筛画廊…" autocomplete="off" spellcheck="false"></label>
+        <span class="select-wrap"><select id="rollSort" aria-label="画廊排序"><option value="curated">精选优先</option><option value="new">最新落盘</option><option value="old">最早落盘</option><option value="name">按名字</option></select></span>
+        <span class="roll-count" id="workCount">正在换卷…</span>
+      </div>
+      <div class="roll-gallery" id="worksGrid" data-masonry="0">${rollSkeletonHtml()}</div>
+      <div class="roll-more" id="loadMore"></div>
+      <details class="source-drawers"><summary>按原始归档抽屉回看 <span>${ov.collections.length} 个来源</span></summary><div class="drawer-links">${ov.collections.map((c) => `<a href="/album/${esc(c.id)}" data-link><span>${esc(c.name)}</span><i>${fmtNum(c.count)}</i></a>`).join("")}</div></details>
+      <footer class="frame-foot"><a class="roll-next" href="/" data-link><span>回到</span><b>胶片长卷 · 五格简介</b>${ICONS.arrow}</a></footer>
+    </section>
+  </div>`;
+  renderRollTabs(); renderRollMasthead();
+  const page = $("#galleryPage");
+  if (page) page.addEventListener("click", onRollPageClick);
+  bindRollSpotlight(page);
+  const ws = $("#rollWorkSearch");
+  if (ws) { let t = null; ws.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { ROLL.q = ws.value.trim(); refreshRollGallery(S.routeToken); }, 260); }); }
+  const so = $("#rollSort"); if (so) so.addEventListener("change", () => { ROLL.sort = so.value; refreshRollGallery(S.routeToken); });
+  await refreshRollGallery(token);
+  if (token === S.routeToken) requestFX();
+}
+
+async function unfoldModule(slip) {
+  if (!slip || UNFOLD.running) return;
+  const kind = slip.dataset.unfoldKind || "";
+  const href = slip.getAttribute("href");
+  const isSearch = kind === "search";
+  if (REDUCED || !Element.prototype.animate || UNFOLD.running) {
+    if (isSearch) openSearch();
+    else if (href) { history.pushState({}, "", href); handleRoute(); }
+    return;
+  }
+  UNFOLD.running = true;
+  const r = slip.getBoundingClientRect();
+  const cs = getComputedStyle(slip);
+  const accent = cs.getPropertyValue("--m-accent").trim() || "#f0b46a";
+  const q = (sel) => slip.querySelector(sel);
+  const name = q(".ms-name") ? q(".ms-name").textContent : "";
+  const en = q(".ms-en") ? q(".ms-en").textContent : "";
+  const no = q(".ms-no") ? q(".ms-no").textContent : "";
+  const desc = q(".ms-desc") ? q(".ms-desc").textContent : "";
+  const meta = q(".ms-meta") ? q(".ms-meta").textContent : "";
+  const peekHTML = q(".ms-peek") ? q(".ms-peek").innerHTML : "";
+  const clone = slip.cloneNode(true);
+  clone.classList.add("unfold-origin"); clone.removeAttribute("href"); clone.removeAttribute("data-unfold"); clone.removeAttribute("data-unfold-kind"); clone.removeAttribute("data-link");
+  clone.setAttribute("aria-hidden", "true"); clone.style.setProperty("--m-accent", accent);
+  clone.style.position = "fixed"; clone.style.left = r.left + "px"; clone.style.top = r.top + "px"; clone.style.width = r.width + "px"; clone.style.height = r.height + "px";
+  clone.style.margin = "0"; clone.style.zIndex = "20"; clone.style.pointerEvents = "none";
+  const overlay = document.createElement("div"); overlay.className = "unfold-veil"; overlay.setAttribute("aria-hidden", "true");
+  overlay.innerHTML = `<div class="uf-origin-slot"></div><div class="uf-sheet" style="--m-accent:${esc(accent)}"><div class="uf-rail uf-rail-l"></div><div class="uf-rail uf-rail-r"></div><div class="uf-inner"><div class="uf-edge"><span class="uf-no">${esc(no)} · ${esc(en)}</span><span>UNROLLING · 正在展卷</span></div><h2 class="uf-name">${esc(name)}</h2><p class="uf-desc">${esc(desc)}</p><div class="uf-peek ms-peek ms-peek--${esc(kind)}">${peekHTML}</div><div class="uf-foot"><span>${esc(meta)}</span><span class="uf-enter">卷已展开 · 正在进入里面 <i>→</i></span></div></div></div>`;
+  overlay.querySelector(".uf-origin-slot").appendChild(clone);
+  document.body.appendChild(overlay);
+  document.documentElement.classList.add("unfold-lock");
+  const sheet = overlay.querySelector(".uf-sheet"), inner = overlay.querySelector(".uf-inner"), origin = clone;
+  const top = Math.max(0, r.top), left = Math.max(0, r.left), right = Math.max(0, window.innerWidth - r.right), bottom = Math.max(0, window.innerHeight - r.bottom);
+  const startClip = `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)`;
+  const E = "cubic-bezier(.16,1,.3,1)";
+  origin.animate([
+    { opacity: 1, transform: "translateY(0) scale(1)" },
+    { opacity: 1, transform: "translateY(-2px) scale(1.012)", offset: .38 },
+    { opacity: 0, transform: "translateY(-8px) scale(1.022)" }
+  ], { duration: 480, fill: "both", easing: "ease-out" });
+  const expand = sheet.animate([
+    { clipPath: startClip, opacity: .96 },
+    { clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1 }
+  ], { duration: 620, fill: "both", easing: E });
+  inner.animate([
+    { opacity: 0, transform: "translateY(18px) scale(.982)" },
+    { opacity: 1, transform: "none" }
+  ], { duration: 660, fill: "both", easing: E });
+  try { await expand.finished; } catch (e) {}
+  await new Promise((res) => setTimeout(res, 170));
+  try {
+    if (isSearch) openSearch();
+    else if (href) { history.pushState({}, "", href); await handleRoute(); }
+  } catch (e) { console.error("unfold route failed", e); }
+  await new Promise((res) => setTimeout(res, 200));
+  const retract = sheet.animate([
+    { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+    { transform: "translateY(-105%) rotate(-1.5deg)", opacity: .92 }
+  ], { duration: 560, fill: "both", easing: "cubic-bezier(.55,0,.75,.2)" });
+  try { await retract.finished; } catch (e) {}
+  overlay.remove();
+  document.documentElement.classList.remove("unfold-lock");
+  UNFOLD.running = false;
+}
+
 function onRollPageClick(e) {
+  const slip = e.target.closest("[data-unfold]");
+  if (slip) { e.preventDefault(); e.stopPropagation(); unfoldModule(slip); return; }
   const scrollBtn = e.target.closest("[data-roll-scroll]");
   if (scrollBtn) {
     e.preventDefault();
@@ -2455,7 +2685,7 @@ function onRollPageClick(e) {
   }
   const cardBtn = e.target.closest(".roll-masonry [data-work]");
   if (cardBtn) {
-    openRollLightbox(cardBtn.dataset.work, ROLL.items, true, "/#gallery", cardBtn.closest(".work-card") || cardBtn);
+    openRollLightbox(cardBtn.dataset.work, ROLL.items, true, "/works", cardBtn.closest(".work-card") || cardBtn);
     return;
   }
   if (e.target.closest("#rollRescanBtn")) { rescan(); return; }
