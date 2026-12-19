@@ -476,7 +476,7 @@ async function renderHome(token) {
         <span class="room-tag">STUDY</span>
         <div class="room-body">
           <h3 class="room-title">学习区</h3>
-          <p class="room-desc">辐射传输、云物理、常微分方程、偏微分方程、期末七题型、统计实践和这一学期的课程作业。公式在纸面上照样能排出来。</p>
+          <p class="room-desc">辐射传输、计算方法、云物理、统计实践和这一学期的课程作业。公式在纸面上照样能排出来。</p>
           <div class="room-tags">${studyTags}</div>
         </div>
         <div class="room-side"><div class="room-count"><b>${fmtNum(studyDocs)}</b><span>篇 · ${studyCourses} 个课程组</span></div><span class="room-arrow">${ICONS.arrow}</span></div>
@@ -941,7 +941,7 @@ async function renderReading(token) {
     <div>
       <span class="rolls-kicker">STUDY · 课程胶卷</span>
       <h1 class="page-title display">学习区</h1>
-      <p class="lede page-lede">从辐射传输到偏微分方程，从云物理的课堂笔记到期中作业——${courses.length} 卷课程，往下滚，一卷一卷换景。点卷上的索引卡直接读，想先看整卷目录就把它拆开。</p>
+      <p class="lede page-lede">从辐射传输到计算方法，从云物理的课堂笔记到期中作业——${courses.length} 卷课程，往下滚，一卷一卷换景。点卷上的索引卡直接读，想先看整卷目录就把它拆开。</p>
     </div>
     <div class="page-aside"><b>${fmtNum(total)}<small class="aside-unit">篇资料 · ${courses.length} 个课程组</small></b>含笔记、讲义与作业</div>
   </header>
@@ -2389,7 +2389,7 @@ async function renderLegacyFilmHomeUnused(token) {
   const studyAreas = (ov.areas || []).filter((a) => ["学习", "课业"].includes(a.name));
   const studyCourses = studyAreas.flatMap((a) => (a.courses || []).map((c) => ({ ...c, area: a.name })));
   const studyDocs = studyCourses.reduce((n, c) => n + c.count, 0);
-  const wantLearn = ["辐射传输", "云物理", "常微分方程", "期中与作业"];
+  const wantLearn = ["辐射传输", "云物理", "计算方法", "期中与作业"];
   const paperCourses = wantLearn.map((n) => studyCourses.find((c) => c.name === n)).filter(Boolean);
   for (const c of studyCourses) { if (paperCourses.length >= 4) break; if (!paperCourses.includes(c)) paperCourses.push(c); }
   const studioArea = (ov.areas || []).find((a) => a.name === "工坊") || { courses: [] };
@@ -2464,7 +2464,7 @@ async function renderLegacyFilmHomeUnused(token) {
       <div class="study-copy">
         <div class="frame-edge"><b>FRAME 02</b><span>学习区 · STUDY</span></div>
         <h2 class="roll-display roll-display--sub" id="studyTitle"><span>显影之后，</span><span class="roll-indent">纸上留下字。</span></h2>
-        <p class="roll-lede">从辐射传输到常微分方程，从云物理课堂到期中作业——${fmtNum(studyDocs)} 篇笔记与资料，是胶片之外的日光纸面。公式在这里照样排得出来。</p>
+        <p class="roll-lede">从辐射传输到计算方法，从云物理课堂到期中作业——${fmtNum(studyDocs)} 篇笔记与资料，是胶片之外的日光纸面。公式在这里照样排得出来。</p>
         <a class="roll-link" href="/reading" data-link>翻看全部学习区 ${ICONS.arrow}</a>
       </div>
       <div class="study-papers">
@@ -2581,7 +2581,7 @@ async function renderHomeV2(token) {
   const studyAreas = (ov.areas || []).filter((a) => ["学习", "课业"].includes(a.name));
   const studyCourses = studyAreas.flatMap((a) => (a.courses || []).map((c) => ({ ...c, area: a.name })));
   const studyDocs = studyCourses.reduce((n, c) => n + c.count, 0);
-  const wantLearn = ["辐射传输", "云物理", "常微分方程", "期末七题型"];
+  const wantLearn = ["辐射传输", "云物理", "计算方法"];
   const paperCourses = wantLearn.map((n) => studyCourses.find((c) => c.name === n)).filter(Boolean);
   const studioArea = (ov.areas || []).find((a) => a.name === "工坊") || { courses: [] };
   const studioCourses = studioArea.courses || [];
@@ -2621,7 +2621,7 @@ async function renderHomeV2(token) {
   const gDesc = fz ? "按显影它们的底模归档：Krea 2 也在这一卷里；另设「成品区」，把宽幅壁纸、海报字设与情绪分镜单独收进一格。" : "按显影它们的底模归档：Krea 2 也在这一卷里，和 Anima、Illustrious XL、RealVisXL 等一起排在灯下。";
   const slips = [
     makeSlip({ kind: "gallery", href: "/works", no: "01", name: "画廊", en: "THE GALLERY", accent: "#f0b46a", meta: gMeta, desc: gDesc, tags: gTags, peek: peekGallery }),
-    makeSlip({ kind: "study", href: "/reading", no: "02", name: "学习区", en: "STUDY", accent: "#8fd7d9", meta: `${fmtNum(studyDocs)} 篇笔记与资料 · ${studyCourses.length} 个课程组`, desc: "辐射传输、云物理、常微分方程、期中与作业——胶片之外，夹着日光纸面的课程笔记与复习资料。", tags: ["辐射传输", "云物理", "常微分方程", "期末七题型"], peek: peekStudy }),
+    makeSlip({ kind: "study", href: "/reading", no: "02", name: "学习区", en: "STUDY", accent: "#8fd7d9", meta: `${fmtNum(studyDocs)} 篇笔记与资料 · ${studyCourses.length} 个课程组`, desc: "辐射传输、计算方法、云物理、统计实践与期中作业——胶片之外，夹着日光纸面的课程笔记与复习资料。", tags: ["辐射传输", "计算方法", "云物理", "统计实践"], peek: peekStudy }),
     makeSlip({ kind: "studio", href: "/studio", no: "03", name: "工坊", en: "DARKROOM", accent: "#f0b46a", meta: `${st.workflows} 套工作流 · ${fmtNum(studioDocs)} 篇工坊档案`, desc: "暗房里的配方都在这里：ComfyUI 工作流、LoRA 训练 TOML、提示词库、工程与技法档案。", tags: ["工作流", "LoRA 训练", "提示词库", "工程档案"], peek: peekStudio }),
     makeSlip({ kind: "about", href: "/about", no: "04", name: "关于", en: "TWO RESIDENTS", accent: "#efb07e", meta: `两位住户 · ${profileCount} 份人物档案`, desc: "档案主人 02 与大肥鱼：画稿与设定属于 02，页面的整理与搭建由大肥鱼动手。", tags: ["02", "大肥鱼", "形象设定", "挂载边界"], peek: peekAbout }),
     makeSlip({ kind: "search", no: "05", name: "检索", en: "SEARCH", accent: "#74d4e0", meta: "全馆检索 · 跨画稿与资料", desc: "按画名、底模型号、提示词、笔记标题或正文，在整座档案室里找一格画面或一段公式。", tags: ["画稿", "资料", "型号", "正文"], peek: peekSearch, action: "打开检片台" })

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计算方法 · 学习 · 深蓝档案</title>
+<meta name="description" content="计算方法：数学 · 计算方法，共 12 篇文档（常微分方程（ODE）学习笔记、PDE 学习笔记、七题型新变体集（21题详解）、七题型答卷操作卡、七题型答卷操作卡（单文件）、七题型答卷操作卡（含例题））。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://z1ro2.work/course/%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="计算方法 · 学习 · 深蓝档案">
+<meta property="og:description" content="计算方法：数学 · 计算方法，共 12 篇文档（常微分方程（ODE）学习笔记、PDE 学习笔记、七题型新变体集（21题详解）、七题型答卷操作卡、七题型答卷操作卡（单文件）、七题型答卷操作卡（含例题））。">
+<meta property="og:url" content="https://z1ro2.work/course/%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<link rel="stylesheet" href="/roll.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-19";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "计算方法", "url": "https://z1ro2.work/course/%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/", "description": "数学 · 计算方法", "isPartOf": "https://z1ro2.work/#website", "about": {"@id": "https://z1ro2.work/#person"}, "hasPart": [{"@type": "CreativeWork", "name": "常微分方程（ODE）学习笔记", "url": "https://z1ro2.work/read/d3236e5de93e8/"}, {"@type": "CreativeWork", "name": "PDE 学习笔记", "url": "https://z1ro2.work/read/da0c9c2240832/"}, {"@type": "CreativeWork", "name": "七题型新变体集（21题详解）", "url": "https://z1ro2.work/read/dd17acd26c3cc/"}, {"@type": "CreativeWork", "name": "七题型答卷操作卡", "url": "https://z1ro2.work/read/df82eb0435160/"}, {"@type": "CreativeWork", "name": "七题型答卷操作卡（单文件）", "url": "https://z1ro2.work/read/d67129e062822/"}, {"@type": "CreativeWork", "name": "七题型答卷操作卡（含例题）", "url": "https://z1ro2.work/read/d0061d4c8d15a/"}, {"@type": "CreativeWork", "name": "期末七题型提纲", "url": "https://z1ro2.work/read/d0c94344939e2/"}, {"@type": "CreativeWork", "name": "期末七题型提纲（单文件）", "url": "https://z1ro2.work/read/dc3736294069d/"}, {"@type": "CreativeWork", "name": "题型5-分离变量-补充详解", "url": "https://z1ro2.work/read/d28fbd432d40f/"}, {"@type": "CreativeWork", "name": "题型5-分离变量-补充详解（单文件）", "url": "https://z1ro2.work/read/d7b985e783354/"}, {"@type": "CreativeWork", "name": "题型6-DAlembert-补充详解", "url": "https://z1ro2.work/read/d20d983d44a12/"}, {"@type": "CreativeWork", "name": "题型6-DAlembert-补充详解（单文件）", "url": "https://z1ro2.work/read/d593f898346a9/"}]}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="gallery">画廊</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/reading/">← 学习区</a> · 学习</p><h1>计算方法</h1><p class="ssr-lead">数学 · 计算方法。胶卷拆开了，12 篇都在下面；点任意一篇进入纸面阅读。</p><h3><a href="/read/d3236e5de93e8/">常微分方程（ODE）学习笔记</a></h3><p>常微分方程（ODE）学习笔记 这门课只教一件事： 给你一个「未知函数和它的导数之间」的关系式，教你把那个未知函数算出来 。它先给你两把「猜答案」的钥匙（猜 、猜 ），把微分方程变成初中就会解的代数方程；再给你两个「造答案」的工具（积分因子、Green 函数），处理右边不是零的情况；后面升级到 Laplace 变换、幂级数、Fourier 级数三套更强的语言，拿去解电路、振动、传热这类真问题。 0. 读前须知 0.1 前置知识自查清单 这 <span class="ssr-note">·  · 2026.12.01</span></p><h3><a href="/read/da0c9c2240832/">PDE 学习笔记</a></h3><p>偏微分方程（PDE）学习笔记 一句话说清这门课：把「一个量同时随位置和时间变化」的规律写成方程，再顺着某个特殊方向把它拆成一元问题——先学怎么拆（特征线法、坐标法），再用拆法把弦的振动解出来（D&#x27;Alembert 解），最后给所有二阶方程挂上「双曲 / 抛物 / 椭圆」三块牌子。 -- 0. 读前须知 0.1 这门课到底在学什么（30 秒版） 常微分方程（ODE）里只有一个自变量，解是一条曲线；偏微分方程（PDE）里有两个甚至更多自变量 <span class="ssr-note">·  · 2026.12.01</span></p><h3><a href="/read/dd17acd26c3cc/">七题型新变体集（21题详解）</a></h3><p>期末七题型·新题变体集（21 题详解） 这份材料是什么 ：按《期末七题型答卷操作卡》的七个题型， 每个题型重新编 3 道之前没出现过的变体例题 （基础 / 进阶 / 综合），每题按模板步骤完整写出中间计算，最后有答案和检查。 怎么用 ：先只看题目、自己按操作卡的模板写一遍，再对详解。每题都标了「和原例题的差别」，帮你认出变体改了哪里。 -- 0. 七题型速认表 题型 识别信号 模板关键词 --- --- --- 1 向量分析 、 ， ， <span class="ssr-note">·  · 2026.12.19</span></p><h3><a href="/read/df82eb0435160/">七题型答卷操作卡</a></h3><p>七题型答卷操作卡 这份卡的用法 ：不看原理，只看「认题 → 抄公式 → 填空 → 检查」。每道题你只需做四件事： ① 认出来是哪一型；② 把模板公式写上去（这一步就有分）；③ 按编号填空；④ 用扣分点自查一遍。 考试 2 小时、七道题。 认题 10 秒，写模板 2 分钟，剩下全是算数。 -- 0. 30 秒认题表（先扫一遍题目） 题目里出现这些词/符号 就是 翻到 --- --- --- 、curve、tangent、normal、cu <span class="ssr-note">·  · 2026.12.13</span></p><h3><a href="/read/d67129e062822/">七题型答卷操作卡（单文件）</a></h3><p>七题型答卷操作卡 0. 30 秒认题表（先扫一遍题目） 1. 题型 1：向量分析与曲线论 ① 看到什么就是它 ② 模板（直接抄这六行） ③ 填空步骤 ④ 最小示例 ⑤ 扣分点 2. 题型 2：格林定理求 Flux 与 Circulation ① 看到什么就是它 ② 模板（两个公式，选一个） ③ 填空步骤 ④ 最小示例 ⑤ 扣分点 3. 题型 3：用格林函数解二阶 ODE ① 看到什么就是它 ② 模板 ③ 填空步骤 ④ 最小示例 ⑤ 扣分 <span class="ssr-note">·  · 2026.12.13</span></p><h3><a href="/read/d0061d4c8d15a/">七题型答卷操作卡（含例题）</a></h3><p>七题型答卷操作卡 这份卡的用法 ：不看原理，只看「认题 → 抄公式 → 填空 → 检查」。每道题你只需做四件事： ① 认出来是哪一型；② 把模板公式写上去（这一步就有分）；③ 按编号填空；④ 用扣分点自查一遍。 考试 2 小时、七道题。 认题 10 秒，写模板 2 分钟，剩下全是算数。 -- 0. 30 秒认题表（先扫一遍题目） 题目里出现这些词/符号 就是 翻到 --- --- --- 、curve、tangent、normal、cu <span class="ssr-note">·  · 2026.12.16</span></p><h3><a href="/read/d0c94344939e2/">期末七题型提纲</a></h3><p>期末七题型突击提纲 考试规则（重要） ：考试 2 小时， 只考老师写在黑板上的这七个题型 ，课件里其他内容不考。所以这份材料 只做这七件事 ：每个题型给【考试要求 → 10 分钟速览提纲 → 不跳步详解 → 课件原题 → 配套练习 → 易错点】。 适用对象：基础很差、需要「照着步骤就能写」的同学。本文所有推导都写到最小一步，凡是需要「显然」的地方都替你补上了。 -- 0. 先看这一节：七个题型总览 0.1 七题型一览表 题型 中文名 对 <span class="ssr-note">·  · 2026.12.01</span></p><h3><a href="/read/dc3736294069d/">期末七题型提纲（单文件）</a></h3><p>《期末七题型突击提纲》 0. 先看这一节：七个题型总览 0.1 七题型一览表 0.2 这七个题型考什么，一句话版 0.3 2 小时怎么分配 0.4 复习顺序（按投入产出比） 0.5 通用检查清单（每道题写完都过一遍） 题型 1：向量分析与曲线论（Vector Analysis：单位切向量 T、单位法向量 N、曲率 κ、挠率 τ） 1.1 这个题型考什么（考纲要求、常见问法、可能的分值、答题长度） 1.2 核心知识点提纲（考前 10 分钟 <span class="ssr-note">·  · 2026.12.10</span></p><h3><a href="/read/d28fbd432d40f/">题型5-分离变量-补充详解</a></h3><p>题型 5 补充详解：分离变量法（手把手版） 为什么有这份文件 ：原提纲里的题型 5 是按「知识点」写的，跳得快、专业术语多。这份是 补充详解 ——同一个题型，换成「一道题从头算到尾」的讲法，每一步都写出数字，不省略任何一句话。看不懂原版就先看这份，看完再回原版。 阅读方式： 先看第 0、1 节 （10 分钟，知道全貌），再按顺序往下。第 10 节有 5 道完整例题，第 12 节是「卡住的时候来这里找」的问答。 -- 0. 先把话说清楚： <span class="ssr-note">·  · 2026.12.10</span></p><h3><a href="/read/d7b985e783354/">题型5-分离变量-补充详解（单文件）</a></h3><p>题型 5 补充详解：分离变量法（手把手版） 0. 先把话说清楚：分离变量法就干四件事 1. 完整例子：一道题从头算到尾 1.1 题目 1.2 第 1 步：设 并代进去 1.3 第 2 步：分离变量（两边除以 ） 1.4 第 3 步：用边界条件筛解（这一步决定 ） 1.5 第 4 步：解时间方程 1.6 第 5 步：叠加（把所有解加起来） 1.7 第 6 步：用初值定系数 1.8 最终答案 1.9 检查答案（一定要做） 2. 为什么可以设 <span class="ssr-note">·  · 2026.12.10</span></p><h3><a href="/read/d20d983d44a12/">题型6-DAlembert-补充详解</a></h3><p>题型 6 补充详解：D&#x27;Alembert 解（手把手版） 为什么有这份文件 ：原提纲里的题型 6 是按知识点排的，公式推得比较快。这份换成「一道题从头算到尾」的讲法：先看一个数字例子跑完全程，再回头讲公式怎么来、为什么长这样。 阅读方式：第 0、1 节（10 分钟）知道全貌；第 2–4 节讲「为什么」；第 5 节是考试模板；第 6 节之后是例题、练习和卡点问答。 -- 0. 先把话说清楚：这个题型只有三件事 步 动作 一句话 --- - <span class="ssr-note">·  · 2026.12.12</span></p><h3><a href="/read/d593f898346a9/">题型6-DAlembert-补充详解（单文件）</a></h3><p>题型 6 补充详解：D&#x27;Alembert 解（手把手版） 0. 先把话说清楚：这个题型只有三件事 1. 完整例子：一道题从头算到尾 1.1 题目 1.2 第 1 步：写出通解 1.3 第 2 步：用初值定 和 1.4 第 3 步：代回通解 1.5 化简（和差化积） 1.6 检查答案（一定要做） 2. 波动方程长什么样、为什么解是「两个行波」 2.1 方程本身 2.2 为什么是「两个行波」 3. 通解怎么严格推出来（特征坐标变换） 3.1 <span class="ssr-note">·  · 2026.12.12</span></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
