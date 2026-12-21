@@ -2048,12 +2048,21 @@ function rollShortModel(s) { return String(s || "").replace(/\.safetensors$/i, "
 function rollHeroItems(ov) {
   const seen = new Set(), out = [];
   const push = (p) => { if (p && p.id && p.kind !== "video" && !seen.has(p.id)) { seen.add(p.id); out.push(p); } };
+  // 片头胶片只从成品区（finishedZone.picks）取图；没有成品区数据时才退回旧策展 picks。
+  const fz = ov && ov.finishedZone;
+  if (fz && Array.isArray(fz.picks) && fz.picks.length) {
+    for (const p of fz.picks) { push(p); if (out.length >= 8) break; }
+    if (out.length) return out;
+  }
   push(ov.hero);
   for (const p of ov.picks || []) { push(p); if (out.length >= 8) break; }
   return out.slice(0, 8);
 }
+const HERO_STRIP_RATIOS = [0.96, 0.62, 0.68, 0.76, 0.88, 0.62, 0.7, 0.8];
 function rollHeroFrame(p, i) {
-  const ratio = p.w && p.h ? Math.max(0.55, Math.min(1.85, p.w / p.h)) : 0.76;
+  // 成品区全是 16:9 宽幅；片头胶片格按竖横错落的节奏取景（object-fit: cover），点开仍看完整原图。
+  const natural = p.w && p.h ? Math.max(0.55, Math.min(1.85, p.w / p.h)) : 0.76;
+  const ratio = (p.coll === "final" && HERO_STRIP_RATIOS[i] !== undefined) ? HERO_STRIP_RATIOS[i] : natural;
   return `<button class="hero-frame" type="button" data-roll-work="${p.id}" aria-label="展开画稿《${esc(p.title)}》" style="--ar:${ratio.toFixed(3)};--i:${i}">
     <img src="${thumbUrl(p.id, "1100")}" alt="${esc(p.title)}" ${i < 3 ? "" : 'loading="lazy"'} decoding="async" draggable="false">
     <span class="hf-shade" aria-hidden="true"></span>
@@ -2398,7 +2407,7 @@ async function renderLegacyFilmHomeUnused(token) {
   const trainCfg = (studioCourses.find((c) => c.name === "训练配置") || {}).count || 0;
   const people = (about && about.profiles) || [];
   const peopleSub = { "02-主人": "主人公档案 · 基本情况与偏好", "02-主人的形象设定": "形象设定 · 上黑下白长发、灰色方框眼镜", "大肥鱼": "DeepSeek 在 DSH 里的拟人形象" };
-  const aboutArt = heroes.find((p) => /海边黄昏/.test(p.title || "")) || heroes[0];
+  const aboutArt = (ov.picks || []).find((p) => /海边黄昏/.test(p.title || "")) || (ov.picks || [])[0] || heroes[0];
   const scenes = [
     { target: "frame-gallery", no: "01", name: "画廊", desc: "按生成模型翻底片" },
     { target: "frame-study", no: "02", name: "学习区", desc: `${fmtNum(studyDocs)} 篇笔记与资料` },
@@ -2590,7 +2599,7 @@ async function renderHomeV2(token) {
   const promptCount = (studioCourses.find((c) => c.name === "提示词库") || {}).count || 0;
   const peopleArea = (ov.areas || []).find((a) => a.name === "人物") || { courses: [] };
   const profileCount = peopleArea.courses.reduce((n, c) => n + c.count, 0);
-  const aboutArt = heroes.find((p) => /海边黄昏/.test(p.title || "")) || heroes[0];
+  const aboutArt = (ov.picks || []).find((p) => /海边黄昏/.test(p.title || "")) || (ov.picks || [])[0] || heroes[0];
   const reelSvg = `<svg viewBox="0 0 140 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><circle cx="70" cy="70" r="60"/><circle cx="70" cy="70" r="41" stroke-width="2"/><circle cx="70" cy="70" r="12" fill="currentColor" stroke="none"/><circle cx="70" cy="27" r="9"/><circle cx="107" cy="48" r="9"/><circle cx="107" cy="92" r="9"/><circle cx="70" cy="113" r="9"/><circle cx="33" cy="92" r="9"/><circle cx="33" cy="48" r="9"/></svg>`;
 
   const makeSlip = (o) => {
@@ -2641,10 +2650,10 @@ async function renderHomeV2(token) {
           <p class="roll-lede">02 学大气科学，也画 AI 画稿；住在 DSH 里的大肥鱼是 AI 搭档，也是这卷胶片的整理者。方程、笔记、画稿与配置，都从各自的目录直接挂到这一卷里。</p>
           <dl class="roll-ledger"><div><dd>${fmtNum(st.works)}</dd><dt>幅图像</dt></div><div><dd>${fmtNum(st.docs)}</dd><dt>篇资料</dt></div><div><dd>${st.workflows}</dd><dt>套工作流</dt></div></dl>
         </div>
-        <div class="roll-hero-stage" aria-label="片头胶片：精选画格">
+        <div class="roll-hero-stage" aria-label="片头胶片：成品区精选画格">
           <div class="hero-reel" aria-hidden="true">${reelSvg}<span class="hero-reel-txt">DEEP BLUE<br>5063 · 02</span></div>
           <div class="hero-ribbon" id="heroRibbon"><div class="hero-ribbon-track">${heroes.map(rollHeroFrame).join("")}</div></div>
-          <span class="hero-ribbon-note" aria-hidden="true">精选画格 · 点一格抽出来看</span>
+          <span class="hero-ribbon-note" aria-hidden="true">成品区精选画格 · 点一格抽出来看</span>
         </div>
       </div>
       <div class="roll-hero-foot"><button class="roll-cue" type="button" data-roll-scroll="modules"><span>向下展卷</span><b>五格简介 · 点开哪一格，哪一格就展成下一卷</b><i aria-hidden="true">${ICONS.arrow}</i></button></div>
