@@ -1968,6 +1968,12 @@ function collectFilmFrames(sourceEl) {
   const imgs = [];
   const add = (src) => { if (src && typeof src === "string" && !src.startsWith("data:") && !imgs.includes(src)) imgs.push(src); };
   const getSrc = (img) => img ? (img.currentSrc || img.src || "") : "";
+  // 拆开胶卷转场（点开文档 / 课程 / 工作流等）的胶片画格只取成品区精选；成品区没有数据时才退回旧的现场取图。
+  const fz = S.overview && S.overview.finishedZone;
+  if (fz && Array.isArray(fz.picks) && fz.picks.length) {
+    for (const p of fz.picks) { if (imgs.length >= 6) break; add(thumbUrl(p.id, "520")); }
+    if (imgs.length) return imgs.slice(0, 6);
+  }
   if (sourceEl) {
     const own = sourceEl.tagName === "IMG" ? sourceEl : (sourceEl.querySelector ? sourceEl.querySelector("img") : null);
     add(getSrc(own));
