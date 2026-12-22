@@ -3025,6 +3025,10 @@ function initTacticalDock() {
   };
   DOCK.setOpen = setOpen;
   pill.addEventListener("click", () => setOpen(!DOCK.open));
+  const warmDockSearch = () => { if (IS_STATIC && typeof loadStatic === "function") loadStatic("search-index.json").catch(() => {}); };
+  pill.addEventListener("pointerenter", warmDockSearch, { once: true });
+  pill.addEventListener("focus", warmDockSearch, { once: true });
+  input.addEventListener("focus", warmDockSearch, { once: true });
   $("#dockClose").addEventListener("click", () => setOpen(false));
   el.addEventListener("click", (e) => { if (e.target.closest("a[data-link]")) setOpen(false); });
   document.addEventListener("click", (e) => {
