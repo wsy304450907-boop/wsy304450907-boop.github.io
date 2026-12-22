@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>content_zh · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 课业 / 期中与作业：南京的露点：模式表现如何？ 引言 本报告比较南京 2023 年逐日的观测（obs）与模拟（model）露点温度（DewPointTemperature.csv，共 365 天）。露点直接反映空气的含水量，因此比较的目的是看模式能否抓住季节循环、逐日变化，以及对活动策划者重要的高湿日。季节按题目定义：">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://z1ro2.work/read/d4a438d0958c8/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="content_zh · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 课业 / 期中与作业：南京的露点：模式表现如何？ 引言 本报告比较南京 2023 年逐日的观测（obs）与模拟（model）露点温度（DewPointTemperature.csv，共 365 天）。露点直接反映空气的含水量，因此比较的目的是看模式能否抓住季节循环、逐日变化，以及对活动策划者重要的高湿日。季节按题目定义：">
+<meta property="og:url" content="https://z1ro2.work/read/d4a438d0958c8/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<link rel="stylesheet" href="/roll.css">
+<link rel="stylesheet" href="/tactical.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-22";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "content_zh", "description": "南京的露点：模式表现如何？ 引言 本报告比较南京 2023 年逐日的观测（obs）与模拟（model）露点温度（DewPointTemperature.csv，共 365 天）。露点直接反映空气的含水量，因此比较的目的是看模式能否抓住季节循环、逐日变化，以及对活动策划者重要的高湿日。季节按题目定义：DJF（12、1、2 月）、MAM（3–5 月）、JJA（6–8 月）、SON（9–11 月）。露点单位均为 °C。 有两处数据问题需要先说", "inLanguage": "zh-CN", "dateModified": "2026-12-22", "author": {"@id": "https://z1ro2.work/#person"}, "publisher": {"@id": "https://z1ro2.work/#website"}, "mainEntityOfPage": "https://z1ro2.work/read/d4a438d0958c8/", "isPartOf": "https://z1ro2.work/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="gallery">画廊</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/reading/">← 返回</a> · 课业 / 期中与作业</p><h1>content_zh</h1><p class="ssr-note">课业 / 期中与作业 · 更新 2026.12.22 · 原文 9413 字符 · MD</p><p class="ssr-lead">南京的露点：模式表现如何？ 引言 本报告比较南京 2023 年逐日的观测（obs）与模拟（model）露点温度（DewPointTemperature.csv，共 365 天）。露点直接反映空气的含水量，因此比较的目的是看模式能否抓住季节循环、逐日变化，以及对活动策划者重要的高湿日。季节按题目定义：DJF（12、1、2 月）、MAM（3–5 月）、JJA（6–8 月）、SON（9–11 月）。露点单位均为 °C。 有两处数据问题需要先说</p><div class="ssr-doc-body"><h2 id="_1">引言</h2>
+<p>本报告比较南京 2023 年逐日的观测（obs）与模拟（model）露点温度（DewPointTemperature.csv，共 365 天）。露点直接反映空气的含水量，因此比较的目的是看模式能否抓住季节循环、逐日变化，以及对活动策划者重要的高湿日。季节按题目定义：DJF（12、1、2 月）、MAM（3–5 月）、JJA（6–8 月）、SON（9–11 月）。露点单位均为 °C。</p>
+<p>有两处数据问题需要先说明。4 月 21 日的模式值缺测，所以所有用到模式值的结果都基于两列都有值的 364 天（JJA 完整，n = 92）。12 月 4 日的观测值为 26.17 °C，而模式值 2.74 °C，前后两天分别是 3.39 °C（12 月 3 日）和 −0.94 °C（12 月 5 日），多半是记录错误。正文保留该值以忠于数据文件，同时在其影响较大的地方说明其作用。中间计算用未舍入的数值，正文显示的数字四舍五入。</p>
+<h2 id="1">1. 季节水分与模式偏差</h2>
+<p>表 1 给出全年、DJF、JJA 两个序列的均值、标准差、中位数和四分位数；式 (1)、(2) 为用到的样本均值和样本标准差。数值单位均为 °C。</p>
+<p>@EQ 1<br />
+@EQ 2</p>
+<p><strong>表 1</strong> 观测与模拟露点的统计特征（°C）。</p>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th>序列</th>
+<th>均值</th>
+<th>标准差</th>
+<th>中位数</th>
+<th>Q1</th>
+<th>Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全年（n = 364）</td>
+<td>观测</td>
+<td>11.28</td>
+<td>9.79</td>
+<td>11.67</td>
+<td>3.57</td>
+<td>20.35</td>
+</tr>
+<tr>
+<td>全年（n = 364）</td>
+<td>模式</td>
+<td>11.86</td>
+<td>9.87</td>
+<td>12.28</td>
+<td>4.02</td>
+<td>20.75</td>
+</tr>
+<tr>
+<td>DJF（n = 90）</td>
+<td>观测</td>
+<td>−0.98</td>
+<td>5.45</td>
+<td>−0.67</td>
+<td>−3.64</td>
+<td>1.85</td>
+</tr>
+<tr>
+<td>DJF（n = 90）</td>
+<td>模式</td>
+<td>−0.91</td>
+<td>4.42</td>
+<td>−0.24</td>
+<td>−3.25</td>
+<td>2.09</td>
+</tr>
+<tr>
+<td>JJA（n = 92）</td>
+<td>观测</td>
+<td>23.00</td>
+<td>2.51</td>
+<td>23.56</td>
+<td>21.99</td>
+<td>24.78</td>
+</tr>
+<tr>
+<td>JJA（n = 92）</td>
+<td>模式</td>
+<td>23.87</td>
+<td>2.25</td>
+<td>24.62</td>
+<td>22.80</td>
+<td>25.41</td>
+</tr>
+</tbody>
+</table>
+<p>三个时段里模式都略微偏湿（模式均值减观测均值）：全年 +0.58 °C，DJF +0.08 °C，JJA +0.87 °C，夏季偏差最大。这一点在夏季分布的两个特征上都看得出来：模式中位数为 24.62 °C，观测为 23.56 °C；下四分位数也偏高（22.80 °C 对 21.99 °C）。DJF 两者均值几乎相等，但模式离散度更小（标准差 4.42 °C 对 5.45 °C），这主要来自 12 月 4 日的可疑值。去掉该日后观测 DJF 均值为 −1.29 °C、标准差 4.64 °C，偏差 +0.34 °C；冬季结论不变，只是表 1 里表面的一致略微被高估。</p>
+<p><img alt="figures/fig_q1_series.png|11.5" src="figures/fig_q1_series.png" /><br />
+图 1　DJF（a，按 12 月–1 月–2 月排序）与 JJA（b）的逐日露点。蓝线为观测，红线为模式。</p>
+<p><img alt="figures/fig_q1_box.png|12.0" src="figures/fig_q1_box.png" /><br />
+图 2　DJF 与 JJA 观测、模拟露点的箱线图。虚线为 22 °C 闷热日阈值。</p>
+<p><img alt="figures/fig_q1_hist.png|13.0" src="figures/fig_q1_hist.png" /><br />
+图 3　DJF 与 JJA 观测、模拟露点的直方图（密度）。</p>
+<p>图 1–3 对比了两个季节的两个序列。在 JJA 时间序列（图 1b）中，模式曲线多数日子位于观测曲线之上，对应表 1 的正偏差；两条曲线一起起伏，也提示相关性很高。在 DJF 子图中两条曲线几乎重合，只有 12 月 4 日的尖峰例外。箱线图（图 2）用中位数和箱高显示同样对比：JJA 模式箱更高、略窄，对应表 1 中位数更大、四分位距更小；DJF 两个箱明显重叠。直方图（图 3）显示 JJA 分布右移，DJF 观测在 26 °C 附近有一个孤立柱，正是 12 月 4 日的值。</p>
+<p>季节差异的一个可能气象原因是夏季风。JJA 南京受来自南方、东方暖海面的湿空气输送；模式中低层水汽输送、地面蒸发或边界层混合的小误差都可能使夏季空气偏湿。冬季空气干冷、受大陆冷气团控制，绝对水汽少，偏差也小。</p>
+<h2 id="2">2. 追踪露点的变化</h2>
+<p>式 (3) 为协方差，式 (4) 为 Pearson 相关系数，式 (5) 为均方根误差 RMSE。这里 x 为模式露点（在式 (5) 中记作 ŷ），y 为观测露点，n 为配对日数，s 为样本标准差。结果列在表 2。</p>
+<p>@EQ 3<br />
+@EQ 4<br />
+@EQ 5</p>
+<p><strong>表 2</strong> 全年与 JJA 的相关和误差统计（°C 与 °C²）。</p>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th>n</th>
+<th>协方差 (°C²)</th>
+<th>s_obs (°C)</th>
+<th>s_model (°C)</th>
+<th>r</th>
+<th>RMSE (°C)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全年</td>
+<td>364</td>
+<td>95.54</td>
+<td>9.79</td>
+<td>9.87</td>
+<td>0.989</td>
+<td>1.57</td>
+</tr>
+<tr>
+<td>JJA</td>
+<td>92</td>
+<td>5.43</td>
+<td>2.51</td>
+<td>2.25</td>
+<td>0.962</td>
+<td>1.12</td>
+</tr>
+</tbody>
+</table>
+<p>代入计算：全年离差乘积和为 34681.8 °C²，协方差 = 34681.8/363 = 95.54 °C²。观测与模式的离差平方和分别为 34795.8 °C² 和 35337.3 °C²，故 s_obs = √(34795.8/363) = 9.79 °C，s_model = √(35337.3/363) = 9.87 °C。于是 r = 95.54/(9.79 × 9.87) = 0.989，RMSE = √(892.2/364) = 1.57 °C。JJA：r = 5.43/(2.51 × 2.25) = 0.962，RMSE = 1.12 °C。若剔除可疑的 12 月 4 日观测，全年 RMSE 降到 0.97 °C，r 升到 0.997。</p>
+<p>年循环对相关系数影响很大。全年两个序列跟着同一个大季节波动走（DJF 约 −1 °C 到 JJA 约 23 °C），总方差由季节循环主导，r 被抬高。JJA 内季节循环基本被去除，只剩逐日变率，r 降到 0.962。因此全年数值主要说明模式抓对了季节；夏季数值才更能反映逐日水汽变化的追踪能力。</p>
+<p>把两个夏季评分放在一起：r = 0.962，即 r² = 0.926，说明夏季露点逐日变方差的约 93% 被解释，模式能紧跟干湿阶段的更替；RMSE = 1.12 °C 是误差的典型大小，约为观测夏季标准差（2.51 °C）的 45%。模式追踪得好，但典型夏季日的误差仍约 1 °C。</p>
+<h2 id="3">3. 由模式估计观测露点</h2>
+<p>普通最小二乘回归以模式露点为横轴 x、观测露点为纵轴 y。式 (6)、(7) 为斜率与截距，式 (8) 为决定系数 R²；S_xy 为交叉乘积和，S_xx 为 x 的离差平方和；各项和与拟合值列在表 3。</p>
+<p>@EQ 6<br />
+@EQ 7<br />
+@EQ 8</p>
+<p><strong>表 3</strong> 观测对模式的 OLS 回归。</p>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th>n</th>
+<th>x̄</th>
+<th>ȳ</th>
+<th>S_xx</th>
+<th>S_xy</th>
+<th>斜率 b</th>
+<th>截距 a</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全年</td>
+<td>364</td>
+<td>11.86</td>
+<td>11.28</td>
+<td>35337.3</td>
+<td>34681.8</td>
+<td>0.981</td>
+<td>−0.361</td>
+<td>0.978</td>
+</tr>
+<tr>
+<td>JJA</td>
+<td>92</td>
+<td>23.87</td>
+<td>23.00</td>
+<td>461.02</td>
+<td>494.35</td>
+<td>1.072</td>
+<td>−2.599</td>
+<td>0.926</td>
+</tr>
+</tbody>
+</table>
+<p>拟合直线：全年 obs = −0.361 + 0.981 model；JJA obs = −2.599 + 1.072 model。全年 b = 34681.8/35337.3 = 0.9814，a = 11.2789 − 0.98145 × 11.8596 = −0.3608；JJA b = 494.35/461.02 = 1.0723，a = 22.9988 − 1.07231 × 23.8712 = −2.5986。两条线均画在图 4 的散点图上。</p>
+<p>全年斜率非常接近 1，R² = 0.978，拟合线接近 1:1、散点很小。这不代表模式无偏：其均值仍比观测高 0.58 °C（见 Q1）。夏季斜率升到 1.072，截距变为 −2.60，R² 降到 0.926。斜率等于 r × s_obs/s_model = 0.962 × 2.51/2.25 = 1.072：夏季模式变率小于观测（标准差 2.25 对 2.51 °C），需要更陡的线才能把模式值映射到观测值。对预报员来说，这意味着夏季原始模式露点被“压缩”了：平均偏湿，但低估了干、湿日之间的差别。R² 较低也说明更多方差未被解释（7.4% 对全年的 2.2%）。JJA 回归的残差标准误为 0.68 °C（原始模式值的 RMSE 为 1.12 °C），因此模式值本身不宜当作测站的精确观测。</p>
+<p><img alt="figures/fig_q3_pair.png|14.5" src="figures/fig_q3_pair.png" /><br />
+图 4　观测与模拟露点散点及 OLS 拟合线：（a）全年；（b）JJA。虚线为 1:1。</p>
+<h2 id="4">4. 识别闷热日</h2>
+<p>闷热日定义为日露点不低于 22 °C，观测与模式使用同一阈值。表 4 给出 JJA 与全年的 2 × 2 列联表。H 为命中，M 为漏报，F 为虚警，CN 为正确否定。式 (9)–(12) 分别为准确率、临界成功指数 CSI、命中率和虚警率 FAR。</p>
+<p>@EQ 9<br />
+@EQ 10<br />
+@EQ 11<br />
+@EQ 12</p>
+<p><strong>表 4</strong> 露点 ≥ 22 °C 的列联表。</p>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th></th>
+<th>模式 ≥ 22 °C</th>
+<th>模式 &lt; 22 °C</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JJA</td>
+<td>观测 ≥ 22 °C</td>
+<td>H = 68</td>
+<td>M = 1</td>
+<td>69</td>
+</tr>
+<tr>
+<td>JJA</td>
+<td>观测 &lt; 22 °C</td>
+<td>F = 4</td>
+<td>CN = 19</td>
+<td>23</td>
+</tr>
+<tr>
+<td>JJA</td>
+<td>合计</td>
+<td>72</td>
+<td>20</td>
+<td>92</td>
+</tr>
+<tr>
+<td>全年</td>
+<td>观测 ≥ 22 °C</td>
+<td>H = 69</td>
+<td>M = 2</td>
+<td>71</td>
+</tr>
+<tr>
+<td>全年</td>
+<td>观测 &lt; 22 °C</td>
+<td>F = 5</td>
+<td>CN = 288</td>
+<td>293</td>
+</tr>
+<tr>
+<td>全年</td>
+<td>合计</td>
+<td>74</td>
+<td>290</td>
+<td>364</td>
+</tr>
+</tbody>
+</table>
+<p>JJA（n = 92）：准确率 = (68 + 19)/92 = 0.946；CSI = 68/(68 + 1 + 4) = 0.932；命中率 = 68/69 = 0.986；FAR = 4/72 = 0.056。92 个夏季日中有 69 天观测闷热，模式在 72 天发出警告。</p>
+<p>全年（n = 364）：准确率 = (69 + 288)/364 = 0.981；CSI = 69/(69 + 2 + 5) = 0.908；命中率 = 69/71 = 0.972；FAR = 5/74 = 0.068。12 月 4 日的观测是全年两次漏报之一。</p>
+<p>准确率由出现最多的类别主导。全年 364 天只有 71 天（19.5%）闷热，一个从不预警的预报本来就 80.5% 正确；模式 98% 的准确率主要来自大量正确否定。JJA 有 75% 的日子闷热，同样的准确率主要来自命中。CSI 不计正确否定，因此不会被大量不闷热日抬高，是这项决策应强调的评分；它在两个时段都保持较高（夏季 0.932，全年 0.908），说明模式在两个时段都能较好地识别闷热日。CSI 仍会受闷热日出现频率影响（见 Q5），只是本模式的表现两边都强。只看准确率会高估模式在大量不闷热日上的作用。</p>
+<p>对策划者：JJA 命中率 98.6% 表示 69 个观测闷热日中有 68 个被抓到；FAR 5.6% 表示 72 次警告中有 4 次虚警，大约十八次里一次。全年命中率 97.2%、FAR 6.8%。这些数字只针对露点；露点本身不能确定热应激。</p>
+<h2 id="5">5. 模式是否优于简单预报？</h2>
+<p>参考预报表假设预报与观测相互独立，但保留表 4 的边际频率。记 p_o = P(观测 ≥ 22 °C)、p_m = P(模式 ≥ 22 °C)、总数为 n，则独立参考表每个格子的期望频数为式 (13)，其中 p_i、q_j 为行、列边际概率。通用技巧评分为式 (14)，S_model 与 S_ref 分别为模式和参考预报的评分：0 表示相对参考无改进，1 表示完美预报。参考表与技巧评分列在表 5。</p>
+<p>@EQ 13<br />
+@EQ 14</p>
+<p><strong>表 5</strong> 参考列联表与技巧评分。</p>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th>n</th>
+<th>p_o</th>
+<th>p_m</th>
+<th>H_ref</th>
+<th>M_ref</th>
+<th>F_ref</th>
+<th>CN_ref</th>
+<th>Acc_ref</th>
+<th>CSI_ref</th>
+<th>SS_acc</th>
+<th>SS_CSI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JJA</td>
+<td>92</td>
+<td>0.7500</td>
+<td>0.7826</td>
+<td>54.0</td>
+<td>15.0</td>
+<td>18.0</td>
+<td>5.0</td>
+<td>0.641</td>
+<td>0.621</td>
+<td>0.848</td>
+<td>0.819</td>
+</tr>
+<tr>
+<td>全年</td>
+<td>364</td>
+<td>0.1951</td>
+<td>0.2033</td>
+<td>14.43</td>
+<td>56.57</td>
+<td>59.57</td>
+<td>233.43</td>
+<td>0.681</td>
+<td>0.111</td>
+<td>0.940</td>
+<td>0.896</td>
+</tr>
+</tbody>
+</table>
+<p>JJA 的推导：p_o = 69/92 = 0.7500，p_m = 72/92 = 0.7826。则 H_ref = 92 × 0.7500 × 0.7826 = 54.0，M_ref = 92 × 0.7500 × 0.2174 = 15.0，F_ref = 92 × 0.2500 × 0.7826 = 18.0，CN_ref = 92 × 0.2500 × 0.2174 = 5.0。于是 Acc_ref = (54.0 + 5.0)/92 = 0.6413，CSI_ref = 54.0/(54.0 + 15.0 + 18.0) = 0.6207。因此 SS(准确率) = (0.9457 − 0.6413)/(1 − 0.6413) = 0.848，SS(CSI) = (0.9315 − 0.6207)/(1 − 0.6207) = 0.819。</p>
+<p>全年的推导：p_o = 71/364 = 0.1951，p_m = 74/364 = 0.2033。得 H_ref = 14.43，M_ref = 56.57，F_ref = 59.57，CN_ref = 233.43；Acc_ref = (14.43 + 233.43)/364 = 0.6810，CSI_ref = 14.43/(14.43 + 56.57 + 59.57) = 0.1106。于是 SS(准确率) = (0.9808 − 0.6810)/(1 − 0.6810) = 0.940，SS(CSI) = (0.9079 − 0.1106)/(1 − 0.1106) = 0.896。</p>
+<p>四个技巧评分都远大于 0（0.82–0.94），说明模式明显优于只保留边际频率的独立参考预报，并非仅仅复现闷热日的频率。两个评分在两个季节之间的表现并不相同。对 CSI，夏季技巧较低是因为闷热日常见（75%），独立参考的 CSI 已达 0.62（全年为 0.11），改进空间更小。对准确率，夏季的参考值反而略低（0.64 对全年 0.68），因此夏季技巧较低来自更大的分母 1 − Acc_ref，以及模式自身略低的准确率（0.946 对 0.981）；两者的绝对准确率增益相近（约 0.30）。全年的技巧还有一部分来自季节循环：它告诉模式夏季比冬季更可能闷热，这在全年尺度是真实优势，但不等于对具体夏季日的预报技巧。</p>
+<h2 id="6">6. 极湿或极干的日子有多常见？</h2>
+<p>分别用观测 JJA 与 DJF 各自的样本均值 μ 和标准差 σ 拟合正态分布。标准化变量为式 (15)，两个要求的概率分别为式 (16)（JJA）和式 (17)（DJF），Φ 为标准正态累积分布函数。拟合参数与概率列在表 6。</p>
+<p>@EQ 15<br />
+@EQ 16<br />
+@EQ 17</p>
+<p><strong>表 6</strong> 正态拟合与阈值概率。</p>
+<table>
+<thead>
+<tr>
+<th>季节</th>
+<th>n</th>
+<th>均值 (°C)</th>
+<th>标准差 (°C)</th>
+<th>阈值</th>
+<th>z</th>
+<th>概率</th>
+<th>期望天数</th>
+<th>观测天数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JJA</td>
+<td>92</td>
+<td>23.00</td>
+<td>2.51</td>
+<td>&gt; 25 °C</td>
+<td>0.798</td>
+<td>0.212</td>
+<td>19.5</td>
+<td>15</td>
+</tr>
+<tr>
+<td>DJF</td>
+<td>90</td>
+<td>−0.98</td>
+<td>5.45</td>
+<td>&lt; 0 °C</td>
+<td>0.181</td>
+<td>0.572</td>
+<td>51.5</td>
+<td>48</td>
+</tr>
+</tbody>
+</table>
+<p>JJA：z = (25 − 23.00)/2.51 = 0.798，P(X &gt; 25) = 1 − Φ(0.798) = 0.212，即 21.2%，约 19.5 天/92 天；实际观测到 15 天（16.3%）严格超过 25 °C。另有 3 天观测恰为 25.0 °C，未计入这 15 天；若按 ≥ 25 °C 计，则有 18 天（19.6%）。DJF：z = (0 − (−0.98))/5.45 = 0.181，P(X &lt; 0) = Φ(0.181) = 0.572，即 57.2%，约 51.5 天/90 天，实际观测 48 天（53.3%）低于 0 °C。</p>
+<p><img alt="figures/fig_q6_qq_pair.png|14.5" src="figures/fig_q6_qq_pair.png" /><br />
+图 5　观测 JJA（a）与 DJF（b）露点的正态 Q–Q 图。虚线为拟合的正态分布。</p>
+<p>Q–Q 图（图 5）显示正态模型在哪里合适。JJA 分布的中部与直线吻合，但上尾落在直线下方：最高的观测值（25.8–26.8 °C）低于理论分位（27.2–29.4 °C），样本偏度为 −1.28；下尾也低于直线（最小值 14.7 °C 对 16.6 °C）。因此夏季正态拟合上尾过长，高估了露点超过 25 °C 的概率：21% 可能是略偏高估，对它的置信度只是中等。DJF 的下尾贴近直线（最低点观测 −13.6 °C，理论 −14.8 °C），正态模型对干冷日较合理，P(&lt; 0) = 57% 的估计更可信。DJF 上尾则由 12 月 4 日的 26.17 °C 主导，远高于其理论分位（约 12.8 °C），也远高于次高观测（8.6 °C）。该点在当作真实天气事件之前应核查；它同时抬高了 DJF 的均值和标准差。若剔除，均值 −1.29 °C、标准差 4.64 °C，P(&lt; 0) = 61%，结论基本不变。</p>
+<p>能解释偏离正态的天气过程是夏季水汽供应受限。露点不会比上风方海表温度对应的饱和值高很多，降水又不断移除水汽，上尾因此被截短；湿期之间的干下沉气流形成较长的下尾，所以负偏。冬季那个孤立高值则需要 12 月出现异常暖湿的平流、且风速大到不致凝结，邻近数值使它不太可能是真实天气。</p>
+<h2 id="7">7. 南京春季比秋季更湿吗？</h2>
+<p>问题：春季（MAM）观测日露点的均值是否高于秋季（SON）。假设为 H0: μ_MAM = μ_SON，H1: μ_MAM &gt; μ_SON，在 95% 置信水平做单侧检验（α = 0.05）。</p>
+<p>两个季节是独立样本，没有配对；标准差可能不同，因此选用两样本 Welch t 检验：它不要求方差相等，且 n 约 90 时由中心极限定理均值抽样分布接近正态。另用合并方差 t 检验和 Mann–Whitney 检验作对照。式 (18)、(19) 为 Welch 统计量及自由度 ν。样本均值与标准差列在表 7。</p>
+<p>@EQ 18<br />
+@EQ 19</p>
+<p><strong>表 7</strong> 春季与秋季观测露点（°C）。</p>
+<table>
+<thead>
+<tr>
+<th>季节</th>
+<th>n</th>
+<th>均值</th>
+<th>标准差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>春季（MAM）</td>
+<td>92</td>
+<td>10.05</td>
+<td>4.97</td>
+</tr>
+<tr>
+<td>秋季（SON）</td>
+<td>91</td>
+<td>12.82</td>
+<td>5.59</td>
+</tr>
+</tbody>
+</table>
+<p>计算：差值 10.05 − 12.82 = −2.77 °C；标准误 √(4.9667²/92 + 5.5942²/91) = √(0.2681 + 0.3439) = 0.782 °C；t = −2.7729/0.7823 = −3.544，ν = 178.0。单侧 p 值 P(T &gt; −3.544) = 0.9998，远大于 0.05，不拒绝 H0：没有统计证据表明春季空气比秋季更湿。差值的 95% 置信区间为 −4.32 到 −1.23 °C，全在零以下。</p>
+<p>实际上数据给出相反的结论：秋季显著比春季湿。双侧相等检验 p = 0.0005，拒绝均值相等；合并方差 t = −3.547（181 自由度），Mann–Whitney 单侧（春季 &gt; 秋季）p = 0.9999，结论一致。</p>
+<p>这在气象上对南京合理：9 月仍受西北太平洋副热带高压和台风外围偏东气流影响，把暖湿海洋水汽送来；春季升温快，但盛行偏北风较干、海面仍凉，露点保持在较低水平。均值差 2.77 °C 约为季节标准差（约 5 °C）的一半，对湿度敏感的应用是重要差别。</p>
+<p>一个局限是逐日露点存在序列相关（两季 lag-1 自相关约为 0.8），所以名义 p 值偏乐观；但差值的方向和大小（2.77 °C）以及 Mann–Whitney 对照检验都不受影响。</p>
+<h2 id="_2">总结</h2>
+<p>模式在主要特征上表现良好：能再现季节循环和逐日水汽变化（全年 r = 0.989，JJA r = 0.962），全年平均偏差很小（+0.58 °C），闷热日预警可靠：JJA 命中率 98.6%、虚警率 5.6%，相对独立参考预报表的技巧评分 0.82–0.94。</p>
+<p>对预报用户最重要的局限是夏季系统性湿偏差 +0.87 °C，同时夏季 RMSE 约 1.1 °C、夏季变率略被压缩（斜率 1.072）。原始模式露点平均偏高、日与日之间又稍偏接近，这恰好是策划者判断某天是否越过 22 °C 闷热阈值时最要紧的问题。全年 RMSE 1.57 °C 主要被可疑的 12 月 4 日观测拉高；剔除后全年 RMSE 为 0.97 °C。</p></div><p><a href="/files/d4a438d0958c8.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

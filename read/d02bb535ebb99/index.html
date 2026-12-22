@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>content_en · 深蓝档案</title>
+<meta name="description" content="深蓝档案 · 课业 / 期中与作业：Dew point in Nanjing: how well does the model perform? Introduction This report compares the daily observed (obs) and modelled (model) dew-point tempe">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://z1ro2.work/read/d02bb535ebb99/">
+<meta property="og:site_name" content="深蓝档案">
+<meta property="og:type" content="website">
+<meta property="og:title" content="content_en · 深蓝档案">
+<meta property="og:description" content="深蓝档案 · 课业 / 期中与作业：Dew point in Nanjing: how well does the model perform? Introduction This report compares the daily observed (obs) and modelled (model) dew-point tempe">
+<meta property="og:url" content="https://z1ro2.work/read/d02bb535ebb99/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#061019">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/showcase.css">
+<link rel="stylesheet" href="/roll.css">
+<link rel="stylesheet" href="/tactical.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  svg: { fontCache: 'local' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>window.__STATIC__ = true; window.__EXPORTED__ = "2026-12-22";</script>
+<script defer src="/vendor/tex-mml-chtml.js" id="MathJax-script"></script>
+<style>.ssr-fallback{max-width:1180px;margin:0 auto;padding:96px 28px 70px;position:relative;z-index:2;color:#e9e4da;line-height:1.9;font-size:15px}.ssr-fallback h1{font-family:var(--serif,Georgia,serif);font-size:clamp(2.2rem,5vw,4rem);line-height:1.15;margin:.2em 0 .35em;color:#f2ede3}.ssr-fallback h2{font-family:var(--serif,Georgia,serif);font-size:1.7rem;margin:1.4em 0 .4em}.ssr-fallback a{color:#9fd6de;text-decoration:underline;text-underline-offset:3px}.ssr-fallback .ssr-gallery{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:14px 0}.ssr-fallback .ssr-gallery li{list-style:none;width:180px}.ssr-fallback .ssr-gallery img{width:100%;height:auto;border-radius:4px;display:block}.ssr-fallback .ssr-gallery span{display:block;font-size:12px;opacity:.75;margin-top:4px}.ssr-fallback pre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.05);padding:14px;border-radius:6px;font-size:12.5px}.ssr-fallback .ssr-big{max-width:min(100%,760px);border-radius:6px}.ssr-fallback .ssr-note{opacity:.7;font-size:12.5px}.ssr-lead{max-width:46em;opacity:.92}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "content_en", "description": "Dew point in Nanjing: how well does the model perform? Introduction This report compares the daily observed (obs) and modelled (model) dew-point temperature for Nanjing in 2023 (DewPointTemperature.csv, 365 days). Dew po", "inLanguage": "zh-CN", "dateModified": "2026-12-22", "author": {"@id": "https://z1ro2.work/#person"}, "publisher": {"@id": "https://z1ro2.work/#website"}, "mainEntityOfPage": "https://z1ro2.work/read/d02bb535ebb99/", "isPartOf": "https://z1ro2.work/#website"}</script>
+</head>
+<body data-theme="deep">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" data-link aria-label="深蓝档案 · 回到首页">
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19c5 0 7-4 12-4 4 0 5 3 9 3 3 0 5-2 8-5"/>
+      <path d="M11 15c-1-5 2-9 6-10 1 4-1 8-4 10"/>
+      <path d="M24 22c2 3 6 5 11 4-2-2-3-4-3-6"/>
+      <path d="M8 25c6 2 13 1 19-2"/>
+    </svg>
+    <span class="brand-text">
+      <span class="brand-name">深蓝档案</span>
+      <span class="brand-sub">02 · ARCHIVE</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/" data-link data-nav="home">首页</a>
+    <a href="/works" data-link data-nav="gallery">画廊</a>
+    <a href="/reading" data-link data-nav="reading">学习区</a>
+    <a href="/studio" data-link data-nav="studio">工坊</a>
+    <a href="/about" data-link data-nav="about">关于</a>
+  </nav>
+  <div class="header-tools">
+    <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="搜索档案" title="搜索档案（/）">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <span class="search-btn-label">搜索</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="ssr-fallback"><p><a href="/reading/">← 返回</a> · 课业 / 期中与作业</p><h1>content_en</h1><p class="ssr-note">课业 / 期中与作业 · 更新 2026.12.22 · 原文 20601 字符 · MD</p><p class="ssr-lead">Dew point in Nanjing: how well does the model perform? Introduction This report compares the daily observed (obs) and modelled (model) dew-point temperature for Nanjing in 2023 (DewPointTemperature.csv, 365 days). Dew po</p><div class="ssr-doc-body"><h2 id="introduction">Introduction</h2>
+<p>This report compares the daily observed (obs) and modelled (model) dew-point temperature for Nanjing in 2023 (DewPointTemperature.csv, 365 days). Dew point measures the moisture content of the air directly, so the comparison asks how well the model captures the seasonal cycle, the day-to-day changes, and the very moist days that matter to an event planner. Seasons follow the task definitions: DJF (December, January, February), MAM (March-May), JJA (June-August) and SON (September-November). All dew points are in °C.</p>
+<p>Two data issues are noted at the start. The model value on 21 April is missing, so every result that uses the model is based on the 364 days with both values present (JJA is complete, n = 92). The observed value on 4 December is 26.17 °C, while the model gives 2.74 °C and the adjacent days are 3.39 °C (3 Dec) and −0.94 °C (5 Dec). This is most likely a recording error. It is kept in the main results so that the analysis follows the data file, and its effect is noted where it matters. Intermediate calculations use unrounded values; displayed numbers are rounded.</p>
+<h2 id="1-seasonal-moisture-and-model-bias">1. Seasonal moisture and model bias</h2>
+<p>Table 1 gives the mean, standard deviation, median and quartiles of both series for the full year, DJF and JJA. Eq. (1) and Eq. (2) are the sample mean and standard deviation used. All values are in °C.</p>
+<p>@EQB 1<br />
+@EQB 2</p>
+<p><strong>Table 1</strong> Summary statistics of observed and modelled dew point (°C).</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Series</th>
+<th>Mean</th>
+<th>SD</th>
+<th>Median</th>
+<th>Q1</th>
+<th>Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full year (n = 364)</td>
+<td>Observed</td>
+<td>11.28</td>
+<td>9.79</td>
+<td>11.67</td>
+<td>3.57</td>
+<td>20.35</td>
+</tr>
+<tr>
+<td>Full year (n = 364)</td>
+<td>Model</td>
+<td>11.86</td>
+<td>9.87</td>
+<td>12.28</td>
+<td>4.02</td>
+<td>20.75</td>
+</tr>
+<tr>
+<td>DJF (n = 90)</td>
+<td>Observed</td>
+<td>−0.98</td>
+<td>5.45</td>
+<td>−0.67</td>
+<td>−3.64</td>
+<td>1.85</td>
+</tr>
+<tr>
+<td>DJF (n = 90)</td>
+<td>Model</td>
+<td>−0.91</td>
+<td>4.42</td>
+<td>−0.24</td>
+<td>−3.25</td>
+<td>2.09</td>
+</tr>
+<tr>
+<td>JJA (n = 92)</td>
+<td>Observed</td>
+<td>23.00</td>
+<td>2.51</td>
+<td>23.56</td>
+<td>21.99</td>
+<td>24.78</td>
+</tr>
+<tr>
+<td>JJA (n = 92)</td>
+<td>Model</td>
+<td>23.87</td>
+<td>2.25</td>
+<td>24.62</td>
+<td>22.80</td>
+<td>25.41</td>
+</tr>
+</tbody>
+</table>
+<p>The model is slightly too moist (model minus observed mean) in all three periods: +0.58 °C for the year, +0.08 °C in DJF and +0.87 °C in JJA. The summer bias is the largest. It is visible in two features of the summer distribution: the median is 24.62 °C in the model against 23.56 °C observed, and the lower quartile is higher as well (22.80 °C against 21.99 °C). In DJF the means are almost equal, but the model is less spread out (SD 4.42 °C against 5.45 °C); this difference comes mainly from the suspected 4 December value. Without that day the observed DJF mean is −1.29 °C and the SD 4.64 °C, giving a bias of +0.34 °C, so the winter conclusion does not change but the apparent agreement in Table 1 is slightly flattering.</p>
+<p><img alt="figures/fig_q1_series.png|11.5" src="figures/fig_q1_series.png" /><br />
+Figure 1. Daily dew point in DJF (a, ordered Dec-Jan-Feb) and JJA (b). Blue: observed; red: model.</p>
+<p><img alt="figures/fig_q1_box.png|12.0" src="figures/fig_q1_box.png" /><br />
+Figure 2. Box plots of observed and modelled dew point in DJF and JJA. The dotted line is the 22 °C muggy-day threshold.</p>
+<p><img alt="figures/fig_q1_hist.png|13.0" src="figures/fig_q1_hist.png" /><br />
+Figure 3. Histograms (density) of observed and modelled dew point in DJF and JJA.</p>
+<p>Figures 1-3 compare the two series in the two seasons. In the JJA time series (Fig. 1b) the model curve lies above the observed curve on most days, which matches the positive bias in Table 1; the two curves move together, which already suggests a high correlation. In the DJF panel the curves almost coincide, apart from the spike on 4 December. The box plots (Fig. 2) show the same contrast through the median and the box height: the JJA model box sits higher and is slightly narrower, matching the larger median and smaller interquartile range in Table 1, while the DJF boxes overlap strongly. The histograms (Fig. 3) show the rightward shift of the JJA distribution and the isolated bin near 26 °C in the DJF observations, which is the 4 December value.</p>
+<p>A possible meteorological reason for the seasonal difference is the summer monsoon. In JJA, Nanjing is supplied with moist air from the warm seas to the south and east; small errors in the low-level moisture transport, surface evaporation or boundary-layer mixing in the model can make the summer air too moist. In winter the air is dry and controlled by cold continental air, the absolute moisture is small, and the bias is smaller.</p>
+<h2 id="2-tracking-changes-in-dew-point">2. Tracking changes in dew point</h2>
+<p>Eq. (3) defines the covariance, Eq. (4) the Pearson correlation coefficient, and Eq. (5) the root-mean-square error (RMSE). Here x is the model dew point (written ŷ in Eq. (5)) and y is the observed dew point, n is the number of paired days, and s is the sample standard deviation. The results are listed in Table 2.</p>
+<p>@EQB 3<br />
+@EQB 4<br />
+@EQB 5</p>
+<p><strong>Table 2</strong> Correlation and error statistics for the full year and JJA (°C and °C²).</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>n</th>
+<th>Covariance (°C²)</th>
+<th>s_obs (°C)</th>
+<th>s_model (°C)</th>
+<th>r</th>
+<th>RMSE (°C)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full year</td>
+<td>364</td>
+<td>95.54</td>
+<td>9.79</td>
+<td>9.87</td>
+<td>0.989</td>
+<td>1.57</td>
+</tr>
+<tr>
+<td>JJA</td>
+<td>92</td>
+<td>5.43</td>
+<td>2.51</td>
+<td>2.25</td>
+<td>0.962</td>
+<td>1.12</td>
+</tr>
+</tbody>
+</table>
+<p>Worked values: for the full year the cross-product sum is 34681.8 °C², so the covariance is 34681.8/363 = 95.54 °C². The sums of squares about the mean are 34795.8 °C² for observed and 35337.3 °C² for model, giving s_obs = √(34795.8/363) = 9.79 °C and s_model = √(35337.3/363) = 9.87 °C. Then r = 95.54/(9.79 × 9.87) = 0.989 and RMSE = √(892.2/364) = 1.57 °C. For JJA, r = 5.43/(2.51 × 2.25) = 0.962 and RMSE = 1.12 °C. Removing the suspect 4 December observation lowers the annual RMSE to 0.97 °C and raises r to 0.997.</p>
+<p>The annual cycle affects the correlation strongly. Over the year both series follow the same large seasonal swing, from about −1 °C in DJF to 23 °C in JJA, so the total variance is dominated by the seasonal cycle and r is inflated. Within JJA the seasonal cycle is largely removed and only day-to-day variability remains, so r falls to 0.962. The full-year value therefore mainly says that the model gets the seasons right; the summer value is a fairer measure of how well it tracks moisture changes from day to day.</p>
+<p>Using both summer scores: r = 0.962, so r² = 0.926, which means about 93% of the day-to-day variance in summer dew point is accounted for; the model follows the pattern of moist and dry spells closely. The RMSE of 1.12 °C is the typical error magnitude, about 45% of the observed summer standard deviation (2.51 °C). The model tracks changes well but still makes errors of roughly one degree on a typical summer day.</p>
+<h2 id="3-estimating-observed-dew-point-from-the-model">3. Estimating observed dew point from the model</h2>
+<p>The ordinary least-squares line has the model dew point x on the horizontal axis and the observed dew point y on the vertical axis. Eq. (6) and Eq. (7) are the slope and intercept, and Eq. (8) is the coefficient of determination R². S_xy is the sum of cross-products and S_xx the sum of squares of x; the sums and fitted values are given in Table 3.</p>
+<p>@EQB 6<br />
+@EQB 7<br />
+@EQB 8</p>
+<p><strong>Table 3</strong> OLS regression of observed on modelled dew point.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>n</th>
+<th>x̄</th>
+<th>ȳ</th>
+<th>S_xx</th>
+<th>S_xy</th>
+<th>Slope b</th>
+<th>Intercept a</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full year</td>
+<td>364</td>
+<td>11.86</td>
+<td>11.28</td>
+<td>35337.3</td>
+<td>34681.8</td>
+<td>0.981</td>
+<td>−0.361</td>
+<td>0.978</td>
+</tr>
+<tr>
+<td>JJA</td>
+<td>92</td>
+<td>23.87</td>
+<td>23.00</td>
+<td>461.02</td>
+<td>494.35</td>
+<td>1.072</td>
+<td>−2.599</td>
+<td>0.926</td>
+</tr>
+</tbody>
+</table>
+<p>The fitted lines are: full year obs = −0.361 + 0.981 model; JJA obs = −2.599 + 1.072 model. For the full year b = 34681.8/35337.3 = 0.9814 and a = 11.2789 − 0.98145 × 11.8596 = −0.3608; for JJA b = 494.35/461.02 = 1.0723 and a = 22.9988 − 1.07231 × 23.8712 = −2.5986. Both lines are drawn on the scatter plots in Fig. 4.</p>
+<p>For the full year the slope is very close to 1 and R² = 0.978, so the fit is close to the 1:1 line and the scatter is small. This does not mean the model is unbiased: its mean is still 0.58 °C too high (Q1). In summer the slope rises to 1.072, the intercept becomes −2.60 and R² falls to 0.926. The slope equals r × s_obs/s_model = 0.962 × 2.51/2.25 = 1.072: because the model varies less than the observations in summer (SD 2.25 against 2.51 °C), the line has to be steeper than 1 to map model values onto observed values. For a forecaster this means that raw summer model dew points are compressed: the model is too moist on average but understates the contrast between dry and moist days. The lower R² also means more of the observed variance is unexplained (7.4% against 2.2% for the year). The residual standard error of the JJA regression is 0.68 °C (the raw model values have RMSE 1.12 °C), so the model value on its own should not be read as an exact observation at the site.</p>
+<p><img alt="figures/fig_q3_pair.png|14.5" src="figures/fig_q3_pair.png" /><br />
+Figure 4. Observed vs modelled dew point with the OLS line: (a) full year; (b) JJA. The dashed line is 1:1.</p>
+<h2 id="4-identifying-muggy-days">4. Identifying muggy days</h2>
+<p>A muggy day is defined as a daily dew point of at least 22 °C, and the same threshold is applied to observations and model. Table 4 gives the 2 × 2 contingency tables for JJA and the full year. H = hits, M = misses, F = false alarms, CN = correct negatives. Eq. (9)-(12) define accuracy, the critical success index (CSI), the hit rate and the false alarm ratio (FAR).</p>
+<p>@EQB 9<br />
+@EQB 10<br />
+@EQB 11<br />
+@EQB 12</p>
+<p><strong>Table 4</strong> Contingency tables for dew point ≥ 22 °C.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th></th>
+<th>Model ≥ 22 °C</th>
+<th>Model &lt; 22 °C</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JJA</td>
+<td>Observed ≥ 22 °C</td>
+<td>H = 68</td>
+<td>M = 1</td>
+<td>69</td>
+</tr>
+<tr>
+<td>JJA</td>
+<td>Observed &lt; 22 °C</td>
+<td>F = 4</td>
+<td>CN = 19</td>
+<td>23</td>
+</tr>
+<tr>
+<td>JJA</td>
+<td>Total</td>
+<td>72</td>
+<td>20</td>
+<td>92</td>
+</tr>
+<tr>
+<td>Full year</td>
+<td>Observed ≥ 22 °C</td>
+<td>H = 69</td>
+<td>M = 2</td>
+<td>71</td>
+</tr>
+<tr>
+<td>Full year</td>
+<td>Observed &lt; 22 °C</td>
+<td>F = 5</td>
+<td>CN = 288</td>
+<td>293</td>
+</tr>
+<tr>
+<td>Full year</td>
+<td>Total</td>
+<td>74</td>
+<td>290</td>
+<td>364</td>
+</tr>
+</tbody>
+</table>
+<p>JJA (n = 92): accuracy = (68 + 19)/92 = 0.946; CSI = 68/(68 + 1 + 4) = 0.932; hit rate = 68/69 = 0.986; FAR = 4/72 = 0.056. Of the 92 summer days, 69 were observed muggy and the model warned on 72.</p>
+<p>Full year (n = 364): accuracy = (69 + 288)/364 = 0.981; CSI = 69/(69 + 2 + 5) = 0.908; hit rate = 69/71 = 0.972; FAR = 5/74 = 0.068. The 4 December observation is one of the two annual misses.</p>
+<p>Accuracy is dominated by the most common category. In the full year only 71 of 364 days (19.5%) were muggy, so a forecast that never warns would already be right on 80.5% of days; the model's 98% accuracy mostly reflects the many correct negatives. In JJA 75% of days were muggy, so the same accuracy is built mostly from hits. CSI ignores correct negatives and is therefore not inflated by the many non-muggy days; it is the score to emphasise for this decision. It stays high in both periods (0.932 in summer, 0.908 for the year), showing that the model identifies muggy days well in both. CSI is still affected by how common muggy days are (see Q5), but the model performs strongly either way. Accuracy alone would overstate skill on the many non-muggy days.</p>
+<p>For the planner, the JJA hit rate of 98.6% means that 68 of the 69 observed muggy days were detected; the FAR of 5.6% means that 4 of the 72 warnings were false alarms, about one in eighteen. Over the full year the hit rate is 97.2% and the FAR 6.8%. These figures apply to dew point only; dew point by itself does not establish heat stress.</p>
+<h2 id="5-does-the-model-improve-on-a-simple-forecast">5. Does the model improve on a simple forecast?</h2>
+<p>The reference forecast assumes that forecasts and observations are independent but keeps their marginal frequencies from Table 4. With p_o = P(observed ≥ 22 °C), p_m = P(model ≥ 22 °C) and total n, the expected count in cell (i, j) is Eq. (13), where p_i and q_j are the marginal probabilities of the row and column. The generic skill score is Eq. (14), with S_model and S_ref the score of the model and of the reference forecast: 0 means no improvement over the reference and 1 is a perfect forecast. The reference tables and skill scores are given in Table 5.</p>
+<p>@EQB 13<br />
+@EQB 14</p>
+<p><strong>Table 5</strong> Reference contingency tables and skill scores.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>n</th>
+<th>p_o</th>
+<th>p_m</th>
+<th>H_ref</th>
+<th>M_ref</th>
+<th>F_ref</th>
+<th>CN_ref</th>
+<th>Acc_ref</th>
+<th>CSI_ref</th>
+<th>SS_acc</th>
+<th>SS_CSI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JJA</td>
+<td>92</td>
+<td>0.7500</td>
+<td>0.7826</td>
+<td>54.0</td>
+<td>15.0</td>
+<td>18.0</td>
+<td>5.0</td>
+<td>0.641</td>
+<td>0.621</td>
+<td>0.848</td>
+<td>0.819</td>
+</tr>
+<tr>
+<td>Full year</td>
+<td>364</td>
+<td>0.1951</td>
+<td>0.2033</td>
+<td>14.43</td>
+<td>56.57</td>
+<td>59.57</td>
+<td>233.43</td>
+<td>0.681</td>
+<td>0.111</td>
+<td>0.940</td>
+<td>0.896</td>
+</tr>
+</tbody>
+</table>
+<p>Derivation for JJA: p_o = 69/92 = 0.7500 and p_m = 72/92 = 0.7826. Then H_ref = 92 × 0.7500 × 0.7826 = 54.0, M_ref = 92 × 0.7500 × 0.2174 = 15.0, F_ref = 92 × 0.2500 × 0.7826 = 18.0 and CN_ref = 92 × 0.2500 × 0.2174 = 5.0. They give Acc_ref = (54.0 + 5.0)/92 = 0.6413 and CSI_ref = 54.0/(54.0 + 15.0 + 18.0) = 0.6207. Hence SS(accuracy) = (0.9457 − 0.6413)/(1 − 0.6413) = 0.848 and SS(CSI) = (0.9315 − 0.6207)/(1 − 0.6207) = 0.819.</p>
+<p>Derivation for the full year: p_o = 71/364 = 0.1951 and p_m = 74/364 = 0.2033. Then H_ref = 14.43, M_ref = 56.57, F_ref = 59.57 and CN_ref = 233.43. This gives Acc_ref = (14.43 + 233.43)/364 = 0.6810 and CSI_ref = 14.43/(14.43 + 56.57 + 59.57) = 0.1106. Hence SS(accuracy) = (0.9808 − 0.6810)/(1 − 0.6810) = 0.940 and SS(CSI) = (0.9079 − 0.1106)/(1 − 0.1106) = 0.896.</p>
+<p>All four skill scores are well above zero (0.82 to 0.94), so the model performs much better than an independent forecast that only keeps the marginal frequencies; it is not merely reproducing the frequency of muggy days. The two scores behave differently between the seasons. For CSI the skill is lower in JJA because muggy days are common (75%) and the independent reference already reaches CSI_ref = 0.62 (against 0.11 over the year), leaving less room for improvement. For accuracy the JJA reference is actually slightly lower (0.64 against 0.68 for the year), so the lower skill comes from the larger denominator 1 − Acc_ref and from the slightly lower accuracy of the model itself (0.946 against 0.981); the absolute accuracy gain is about the same in both cases (0.30). Part of the full-year skill also comes from the seasonal cycle, which tells the model that summer is far more likely to be muggy than winter; that is a real advantage at the annual scale but it is not the same as skill on individual summer days.</p>
+<h2 id="6-how-common-are-very-moist-or-dry-days">6. How common are very moist or dry days?</h2>
+<p>Separate normal distributions are fitted to the observed JJA and DJF dew points using each season's own sample mean μ and standard deviation σ. The standardised variable is Eq. (15); the two required probabilities are Eq. (16) for JJA and Eq. (17) for DJF, where Φ is the standard normal cumulative distribution function. The fitted parameters and probabilities are given in Table 6.</p>
+<p>@EQB 15<br />
+@EQB 16<br />
+@EQB 17</p>
+<p><strong>Table 6</strong> Normal fits and threshold probabilities.</p>
+<table>
+<thead>
+<tr>
+<th>Season</th>
+<th>n</th>
+<th>Mean (°C)</th>
+<th>SD (°C)</th>
+<th>Threshold</th>
+<th>z</th>
+<th>Probability</th>
+<th>Expected days</th>
+<th>Observed days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JJA</td>
+<td>92</td>
+<td>23.00</td>
+<td>2.51</td>
+<td>&gt; 25 °C</td>
+<td>0.798</td>
+<td>0.212</td>
+<td>19.5</td>
+<td>15</td>
+</tr>
+<tr>
+<td>DJF</td>
+<td>90</td>
+<td>−0.98</td>
+<td>5.45</td>
+<td>&lt; 0 °C</td>
+<td>0.181</td>
+<td>0.572</td>
+<td>51.5</td>
+<td>48</td>
+</tr>
+</tbody>
+</table>
+<p>For JJA, z = (25 − 23.00)/2.51 = 0.798 and P(X &gt; 25) = 1 − Φ(0.798) = 0.212, or 21.2%; this is about 19.5 days out of 92, while 15 days (16.3%) were actually observed above 25 °C. Three further days have an observed dew point of exactly 25.0 °C and are not counted here; with a threshold of ≥ 25 °C the count would be 18 days (19.6%). For DJF, z = (0 − (−0.98))/5.45 = 0.181 and P(X &lt; 0) = Φ(0.181) = 0.572, or 57.2%; that is about 51.5 days out of 90, and 48 days (53.3%) were observed below 0 °C.</p>
+<p><img alt="figures/fig_q6_qq_pair.png|14.5" src="figures/fig_q6_qq_pair.png" /><br />
+Figure 5. Normal Q–Q plots of observed JJA (a) and DJF (b) dew point. Dashed line: the fitted normal distribution.</p>
+<p>The Q–Q plots (Fig. 5) show where the normal model fits. In JJA the middle of the distribution follows the line well, but the upper tail falls below it: the highest observed values (25.8 to 26.8 °C) are below the theoretical quantiles (27.2 to 29.4 °C) and the sample has skewness −1.28. The lower tail also drops below the line (minimum 14.7 °C against 16.6 °C). The summer normal fit therefore has too long an upper tail and overstates the chance of dew point above 25 °C: the 21% figure is probably a slight overestimate, and confidence in it is only moderate. In DJF the lower tail stays close to the line (−13.6 °C observed against −14.8 °C theoretical for the lowest point), so the normal model is reasonable for the cold dry days and the estimate P(&lt; 0) = 57% is more credible. The upper DJF tail is dominated by the 4 December value of 26.17 °C, far above its theoretical quantile (about 12.8 °C) and above the next highest observation (8.6 °C). That point should be checked before it is read as a real weather event; it also inflates the DJF mean and SD. If it is removed, the mean becomes −1.29 °C and the SD 4.64 °C, giving P(&lt; 0) = 61%, so the conclusion is essentially unchanged.</p>
+<p>A weather process that helps explain the departure from normality is the limited moisture supply in summer. Dew point cannot rise much above the temperature of the upwind sea surface, and rainfall removes moisture, so the upper tail is cut off; dry subsiding air between moist spells produces the longer lower tail, hence the negative skew. The isolated very high DJF value would require an unusual warm moist intrusion in December at wind speeds high enough to prevent condensation; the neighbouring values make this physically implausible.</p>
+<h2 id="7-was-spring-air-moister-than-autumn-air-in-nanjing">7. Was spring air moister than autumn air in Nanjing?</h2>
+<p>The question is whether the observed daily dew point in spring (MAM) has a higher mean than in autumn (SON). The hypotheses are H0: μ_MAM = μ_SON against H1: μ_MAM &gt; μ_SON, tested at the 95% confidence level with a one-sided test (α = 0.05).</p>
+<p>The two seasons are independent samples of daily values, with no pairing. Their standard deviations may differ, so a two-sample Welch t-test is the appropriate choice: it does not assume equal variances, and with n of about 90 the sampling distribution of the mean is close to normal by the central limit theorem. A pooled-variance t-test and a Mann-Whitney test are added as checks. Eq. (18) and Eq. (19) give the Welch statistic and its degrees of freedom ν. The sample means and standard deviations are listed in Table 7.</p>
+<p>@EQB 18<br />
+@EQB 19</p>
+<p><strong>Table 7</strong> Observed dew point in spring and autumn (°C).</p>
+<table>
+<thead>
+<tr>
+<th>Season</th>
+<th>n</th>
+<th>Mean</th>
+<th>SD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spring (MAM)</td>
+<td>92</td>
+<td>10.05</td>
+<td>4.97</td>
+</tr>
+<tr>
+<td>Autumn (SON)</td>
+<td>91</td>
+<td>12.82</td>
+<td>5.59</td>
+</tr>
+</tbody>
+</table>
+<p>Worked calculation: the difference is 10.05 − 12.82 = −2.77 °C. The standard error is √(4.9667²/92 + 5.5942²/91) = √(0.2681 + 0.3439) = 0.782 °C. Then t = −2.7729/0.7823 = −3.544 with ν = 178.0. The one-sided p-value is P(T &gt; −3.544) = 0.9998, which is far above 0.05, so H0 is not rejected: there is no statistical evidence that spring air was moister than autumn air. The 95% confidence interval for the difference (MAM − SON) is −4.32 to −1.23 °C, entirely below zero.</p>
+<p>In fact the data show the opposite: autumn was significantly moister than spring. A two-sided test of equality gives p = 0.0005, rejecting equal means; the pooled-variance t is −3.547 with 181 degrees of freedom, and the one-sided Mann-Whitney test for spring &gt; autumn gives p = 0.9999, the same conclusion.</p>
+<p>Meteorologically this is plausible for Nanjing. September is still influenced by the western North Pacific subtropical high and by easterly flow around typhoons, which bring moisture from the warm ocean. Spring warms quickly, but the prevailing northerly air is dry and the seas are still cool, so the dew point stays lower. The difference of 2.77 °C in mean dew point is about half of the seasonal standard deviation of about 5 °C, a difference that matters for moisture-sensitive applications.</p>
+<p>One limitation is that daily dew points are serially correlated (lag-1 correlations of about 0.8 in both seasons), so the nominal p-values are optimistic; the direction and size of the difference (2.77 °C), supported by the Mann-Whitney check, are unaffected.</p>
+<h2 id="summary">Summary</h2>
+<p>The model does a good job on the main features. It reproduces the seasonal cycle and the day-to-day moisture changes (r = 0.989 for the year and 0.962 in JJA), its mean bias is small (+0.58 °C for the year), and its warnings for muggy days are reliable: in JJA the hit rate is 98.6% with a false alarm ratio of 5.6%, and the skill scores against an independent forecast are 0.82 to 0.94.</p>
+<p>The limitation that matters most to a forecast user is the systematic summer wet bias of +0.87 °C, combined with a summer RMSE of about 1.1 °C and a slightly compressed summer range (slope 1.072). Raw model dew points are therefore too high on average and somewhat too similar from day to day, which matters when a planner has to decide whether a day crosses the 22 °C muggy threshold. The annual RMSE of 1.57 °C is dominated by the suspect 4 December value; without it the annual RMSE is 0.97 °C.</p></div><p><a href="/files/d02bb535ebb99.md">下载 MD</a></p></div></main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button class="lb-close icon-btn" type="button" data-lb-close aria-label="关闭 (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="上一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="下一张">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+    <aside class="lb-info" id="lbInfo"></aside>
+  </div>
+</div>
+
+<!-- 搜索浮层 -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="搜索档案">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="搜索档案">
+      <button class="kbd-btn" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词开始搜：比如「辐射传输」「表情差分」「loRA」「傅里叶」。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -2582,6 +2582,38 @@ function bindRollSpotlight(page) {
   }, { passive: true });
 }
 
+/* 片头战术 HUD：准星跟随指针、坐标读数、几何平面微视差；触屏与减少动态偏好直接不启用 */
+function initTacticalHero(hero) {
+  if (!hero || REDUCED) return;
+  let raf = 0, evt = null;
+  const ret = hero.querySelector(".tac-reticle");
+  const coords = hero.querySelector("#tacCoords");
+  const apply = () => {
+    raf = 0; if (!evt) return;
+    const r = hero.getBoundingClientRect();
+    const x = Math.max(0, Math.min(r.width, evt.clientX - r.left));
+    const y = Math.max(0, Math.min(r.height, evt.clientY - r.top));
+    const px = x / Math.max(1, r.width), py = y / Math.max(1, r.height);
+    hero.style.setProperty("--shiftx", ((px - .5) * -24).toFixed(1) + "px");
+    hero.style.setProperty("--shifty", ((py - .5) * -16).toFixed(1) + "px");
+    if (ret) {
+      const pr = (ret.offsetParent || hero).getBoundingClientRect();
+      ret.style.transform = `translate3d(${(evt.clientX - pr.left).toFixed(1)}px, ${(evt.clientY - pr.top).toFixed(1)}px, 0)`;
+    }
+    if (coords) coords.textContent = `X ${String(Math.round(px * 999)).padStart(3, "0")} · Y ${String(Math.round(py * 999)).padStart(3, "0")}`;
+  };
+  hero.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    evt = e; if (!raf) raf = requestAnimationFrame(apply);
+  }, { passive: true });
+  hero.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") hero.classList.add("is-tracking"); });
+  hero.addEventListener("pointerleave", () => {
+    hero.classList.remove("is-tracking");
+    hero.style.setProperty("--shiftx", "0px"); hero.style.setProperty("--shifty", "0px");
+    if (ret) ret.style.removeProperty("transform");
+  });
+}
+
 async function renderHomeV2(token) {
   main.dataset.view = "home";
   document.title = "深蓝档案 · 02";
@@ -2651,23 +2683,64 @@ async function renderHomeV2(token) {
       </header>
       <div class="roll-hero-main">
         <div class="roll-hero-copy">
-          <p class="roll-hero-caption"><i></i>02 的私人档案室 · 一卷还在显影的深海胶片</p>
+          <p class="roll-hero-caption"><i></i><span class="tac-caption-code">ARCHIVE 02 / PERSONAL FILE</span><span>夜海观测日志 · 私人档案室</span></p>
           <h1 class="roll-title" id="rollTitle"><span>深蓝</span><span>档案</span></h1>
-          <p class="roll-lede">02 学大气科学，也画 AI 画稿；住在 DSH 里的大肥鱼是 AI 搭档，也是这卷胶片的整理者。方程、笔记、画稿与配置，都从各自的目录直接挂到这一卷里。</p>
+          <p class="roll-lede">02 学大气科学，也画 AI 画稿。把工作流、模型、画稿和笔记都摊开在这一卷里；住在 DSH 里的大肥鱼是 AI 搭档，也是这卷胶片的整理者与搭站的人。</p>
+          <div class="tac-hero-actions">
+            <button class="tac-btn tac-btn--paper" type="button" data-roll-scroll="ownerBand"><span>档案主人 02</span><b>WHO IS 02</b><i aria-hidden="true">→</i></button>
+            <button class="tac-btn tac-btn--ghost" type="button" data-roll-scroll="modules"><span>五格简介</span><b>ENTER THE ARCHIVE</b><i aria-hidden="true">→</i></button>
+          </div>
           <dl class="roll-ledger"><div><dd>${fmtNum(st.works)}</dd><dt>幅图像</dt></div><div><dd>${fmtNum(st.docs)}</dd><dt>篇资料</dt></div><div><dd>${st.workflows}</dd><dt>套工作流</dt></div></dl>
         </div>
         <div class="roll-hero-stage" aria-label="片头胶片：成品区精选画格">
+          <div class="tac-stage-planes" aria-hidden="true">
+            <span class="tsp tsp--slab"></span>
+            <span class="tsp tsp--frame"></span>
+            <span class="tsp tsp--slash"></span>
+            <span class="tsp tsp--hazard"></span>
+            <span class="tsp tsp--num">02</span>
+            <span class="tsp tsp--vertical">DEEP BLUE ARCHIVE // FILE 02 // OBSERVATION LOG</span>
+          </div>
           <div class="hero-reel" aria-hidden="true">${reelSvg}<span class="hero-reel-txt">DEEP BLUE<br>5063 · 02</span></div>
           <div class="hero-ribbon" id="heroRibbon"><div class="hero-ribbon-track">${heroes.map(rollHeroFrame).join("")}</div></div>
           <span class="hero-ribbon-note" aria-hidden="true">成品区精选画格 · 点一格抽出来看</span>
+          <div class="tac-reticle" aria-hidden="true"><i></i><i></i><b id="tacCoords">X 000 · Y 000</b></div>
         </div>
       </div>
-      <div class="roll-hero-foot"><button class="roll-cue" type="button" data-roll-scroll="modules"><span>向下展卷</span><b>五格简介 · 点开哪一格，哪一格就展成下一卷</b><i aria-hidden="true">${ICONS.arrow}</i></button></div>
+      <div class="roll-hero-foot"><button class="roll-cue" type="button" data-roll-scroll="ownerBand"><span>向下展卷</span><b>档案主人 02 · 五格简介 · 点开哪一格就展成下一卷</b><i aria-hidden="true">${ICONS.arrow}</i></button></div>
+    </section>
+
+    <section class="owner-band" id="ownerBand" aria-labelledby="ownerTitle">
+      <div class="ob-grid">
+        <div class="ob-figure" aria-hidden="true"><b>02</b><span>OWNER<br>档案主人</span><i>+</i></div>
+        <div class="ob-main">
+          <p class="ob-kicker"><i></i>PROFILE / 档案主人 <span>FILE 02 · PERSONAL DOSSIER</span></p>
+          <h2 id="ownerTitle">学大气科学，<br>也把审美写成<em>画稿。</em></h2>
+          <p class="ob-bio">这里是 02 的私人档案室。02 学大气科学，也画 AI 画稿；用 ComfyUI 跑工作流、训练 LoRA、画四格漫画，也把学过的内容整理成能直接读的教程。大肥鱼是住在 DSH 里的 AI 搭档，负责整理与搭建。</p>
+          <div class="ob-tags"><span>大气科学</span><span>AI 画稿</span><span>四格漫画</span><span>LoRA 训练</span><span>ComfyUI</span><span>学习笔记</span></div>
+        </div>
+        <aside class="ob-side" aria-label="02 的档案速览">
+          <dl class="ob-facts">
+            <div><dt>FIELD / 学科</dt><dd>大气科学</dd></div>
+            <div><dt>CRAFT / 在做</dt><dd>AI 画稿 · 四格漫画 · LoRA</dd></div>
+            <div><dt>TOOLS / 工具</dt><dd>ComfyUI · DSH</dd></div>
+            <div><dt>PARTNER / 搭档</dt><dd>大肥鱼（DeepSeek）</dd></div>
+          </dl>
+          <a class="ob-link" href="/about" data-link data-film data-film-label="翻人物档案 · 02"><span>翻人物档案</span><b>OPEN THE FILE</b><i aria-hidden="true">→</i></a>
+        </aside>
+      </div>
+      <div class="ob-now" aria-label="最近在做什么">
+        <div class="ob-now-head"><b>NOW</b><span>最近在做什么</span><i aria-hidden="true"></i></div>
+        <div class="ob-now-cell"><span>在学 / STUDY</span><b>${esc(paperCourses.map((c) => c.name).join(" · "))}</b></div>
+        <div class="ob-now-cell"><span>在画 / MAKE</span><b>${fz ? fmtNum(fz.count) + " 张成品区成片" : fmtNum(st.works) + " 幅图像"}</b></div>
+        <div class="ob-now-cell"><span>在折腾 / BUILD</span><b>${st.workflows} 套工作流 · ${fmtNum(st.docs)} 篇资料</b></div>
+      </div>
     </section>
 
     <section class="reel-frame module-frame" id="modules" data-roll-section data-atmo="warm" aria-labelledby="modulesTitle">
       <div class="frame-edge"><b>INDEX</b><span>NEXT FRAMES · 五格简介</span><span>主页面只到这里 · 里面在下一层</span></div>
       <header class="module-head">
+        <span class="tac-hazard" aria-hidden="true"></span>
         <h2 class="roll-display" id="modulesTitle"><span>五格简介，</span><span class="roll-indent">点开就展成<em>下一卷</em>。</span></h2>
         <p class="roll-lede">主页面只留每一格的梗概。点哪一格，哪一格就像抽出一条胶片那样展开，进入它自己的界面。</p>
       </header>
@@ -2688,6 +2761,7 @@ async function renderHomeV2(token) {
   </div>`;
   const page = $("#rollPage");
   if (page) page.addEventListener("click", onRollPageClick);
+  initTacticalHero($("#rollHero"));
   requestAnimationFrame(() => { const h = $("#rollHero"); if (h) h.classList.add("is-live"); });
   requestFX();
 }
