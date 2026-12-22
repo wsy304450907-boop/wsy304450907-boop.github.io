@@ -1390,6 +1390,7 @@ let searchTimer = null;
 let searchSeq = 0;
 
 function openSearch() {
+  if (typeof openDockSearch === "function") { openDockSearch(); return; }
   searchPanel.hidden = false;
   searchInput.value = "";
   searchResults.innerHTML = `<p class="search-hint">输入关键词开始搜：画稿名字、集合、笔记标题或正文都能搜。</p>`;
@@ -1448,6 +1449,7 @@ searchInput.addEventListener("input", () => {
 
 /* ---------------- 全局事件 ---------------- */
 function bindGlobal() {
+  initTacticalDock();
   // 链接点击 → SPA 路由
   document.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -1495,6 +1497,9 @@ function bindGlobal() {
       if (e.key === "ArrowLeft") { e.preventDefault(); stepLb(-1); return; }
       if (e.key === "ArrowRight") { e.preventDefault(); stepLb(1); return; }
       return;
+    }
+    if (DOCK.open) {
+      if (e.key === "Escape") { e.preventDefault(); closeTacticalDock(); return; }
     }
     if (!searchPanel.hidden) {
       if (e.key === "Escape") { e.preventDefault(); closeSearch(); }
@@ -2660,7 +2665,6 @@ async function renderHomeV2(token) {
   const peekStudy = paperCourses.slice(0, 3).map((c) => `<span class="ms-paper">${esc(c.name)}</span>`).join("");
   const peekStudio = `<span class="ms-token"><i>01</i>${st.workflows} 套工作流</span><span class="ms-token"><i>02</i>${trainCfg} 份训练 TOML</span><span class="ms-token"><i>03</i>${promptCount} 篇提示词库</span>`;
   const peekAbout = `${aboutArt ? `<span class="ms-photo"><img src="${thumbUrl(aboutArt.id, "520")}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="ms-names">02 <i>×</i> 大肥鱼</span>`;
-  const peekSearch = `<span class="ms-term">辐射传输</span><span class="ms-term">四格漫画</span><span class="ms-term">Krea 2</span>`;
   const gTags = mods.slice(0, 3).map((m) => `${m.name} ${fmtNum(m.count)}`);
   if (fz) gTags.unshift(`成品区 ${fmtNum(fz.count)}`);
   if (mods.length > 3) gTags.push(`等 ${mods.length} 族`);
@@ -2670,8 +2674,7 @@ async function renderHomeV2(token) {
     makeSlip({ kind: "gallery", href: "/works", no: "01", name: "画廊", en: "THE GALLERY", accent: "#f0b46a", meta: gMeta, desc: gDesc, tags: gTags, peek: peekGallery }),
     makeSlip({ kind: "study", href: "/reading", no: "02", name: "学习区", en: "STUDY", accent: "#8fd7d9", meta: `${fmtNum(studyDocs)} 篇笔记与资料 · ${studyCourses.length} 个课程组`, desc: "辐射传输、计算方法、云物理、统计实践与期中作业——胶片之外，夹着日光纸面的课程笔记与复习资料。", tags: ["辐射传输", "计算方法", "云物理", "统计实践"], peek: peekStudy }),
     makeSlip({ kind: "studio", href: "/studio", no: "03", name: "工坊", en: "DARKROOM", accent: "#f0b46a", meta: `${st.workflows} 套工作流 · ${fmtNum(studioDocs)} 篇工坊档案`, desc: "暗房里的配方都在这里：ComfyUI 工作流、LoRA 训练 TOML、提示词库、工程与技法档案。", tags: ["工作流", "LoRA 训练", "提示词库", "工程档案"], peek: peekStudio }),
-    makeSlip({ kind: "about", href: "/about", no: "04", name: "关于", en: "TWO RESIDENTS", accent: "#efb07e", meta: `两位住户 · ${profileCount} 份人物档案`, desc: "档案主人 02 与大肥鱼：画稿与设定属于 02，页面的整理与搭建由大肥鱼动手。", tags: ["02", "大肥鱼", "形象设定", "挂载边界"], peek: peekAbout }),
-    makeSlip({ kind: "search", no: "05", name: "检索", en: "SEARCH", accent: "#74d4e0", meta: "全馆检索 · 跨画稿与资料", desc: "按画名、底模型号、提示词、笔记标题或正文，在整座档案室里找一格画面或一段公式。", tags: ["画稿", "资料", "型号", "正文"], peek: peekSearch, action: "打开检片台" })
+    makeSlip({ kind: "about", href: "/about", no: "04", name: "关于 02", en: "ABOUT THE OWNER", accent: "#efb07e", meta: `站主 02 · ${profileCount} 份人物档案`, desc: "先认识 02：学大气科学，也把脑子里的画面画出来。这里放 02 的来路、审美与创作；大肥鱼是搭档与搭站的人。", tags: ["02", "审美", "创作", "人物档案"], peek: peekAbout })
   ];
 
   main.innerHTML = `<div class="roll-page roll-home" id="rollPage">
@@ -2685,10 +2688,10 @@ async function renderHomeV2(token) {
         <div class="roll-hero-copy">
           <p class="roll-hero-caption"><i></i><span class="tac-caption-code">ARCHIVE 02 / PERSONAL FILE</span><span>夜海观测日志 · 私人档案室</span></p>
           <h1 class="roll-title" id="rollTitle"><span>深蓝</span><span>档案</span></h1>
-          <p class="roll-lede">02 学大气科学，也画 AI 画稿。把工作流、模型、画稿和笔记都摊开在这一卷里；住在 DSH 里的大肥鱼是 AI 搭档，也是这卷胶片的整理者与搭站的人。</p>
+          <p class="roll-lede">02 学大气科学，也把脑子里的画面画出来。这里收着 02 的画稿、学习笔记与创作配方；大肥鱼是住在 DSH 里的 AI 搭档，负责整理与搭站。</p>
           <div class="tac-hero-actions">
-            <button class="tac-btn tac-btn--paper" type="button" data-roll-scroll="ownerBand"><span>档案主人 02</span><b>WHO IS 02</b><i aria-hidden="true">→</i></button>
-            <button class="tac-btn tac-btn--ghost" type="button" data-roll-scroll="modules"><span>五格简介</span><b>ENTER THE ARCHIVE</b><i aria-hidden="true">→</i></button>
+            <button class="tac-btn tac-btn--paper" type="button" data-roll-scroll="ownerBand"><span>认识 02</span><b>MEET THE OWNER</b><i aria-hidden="true">→</i></button>
+            <button class="tac-btn tac-btn--ghost" type="button" data-roll-scroll="modules"><span>四卷简介</span><b>ENTER THE ARCHIVE</b><i aria-hidden="true">→</i></button>
           </div>
           <dl class="roll-ledger"><div><dd>${fmtNum(st.works)}</dd><dt>幅图像</dt></div><div><dd>${fmtNum(st.docs)}</dd><dt>篇资料</dt></div><div><dd>${st.workflows}</dd><dt>套工作流</dt></div></dl>
         </div>
@@ -2707,42 +2710,37 @@ async function renderHomeV2(token) {
           <div class="tac-reticle" aria-hidden="true"><i></i><i></i><b id="tacCoords">X 000 · Y 000</b></div>
         </div>
       </div>
-      <div class="roll-hero-foot"><button class="roll-cue" type="button" data-roll-scroll="ownerBand"><span>向下展卷</span><b>档案主人 02 · 五格简介 · 点开哪一格就展成下一卷</b><i aria-hidden="true">${ICONS.arrow}</i></button></div>
+      <div class="roll-hero-foot"><button class="roll-cue" type="button" data-roll-scroll="ownerBand"><span>向下展卷</span><b>认识 02 · 四卷简介 · 点开哪一卷就展成下一卷</b><i aria-hidden="true">${ICONS.arrow}</i></button></div>
     </section>
 
-    <section class="owner-band" id="ownerBand" aria-labelledby="ownerTitle">
+    <section class="owner-band owner-card" id="ownerBand" aria-labelledby="ownerTitle">
       <div class="ob-grid">
-        <div class="ob-figure" aria-hidden="true"><b>02</b><span>OWNER<br>档案主人</span><i>+</i></div>
+        <div class="ob-figure" aria-hidden="true"><b>02</b><span>OWNER<br>站主 · 画稿作者</span><i>+</i></div>
         <div class="ob-main">
-          <p class="ob-kicker"><i></i>PROFILE / 档案主人 <span>FILE 02 · PERSONAL DOSSIER</span></p>
-          <h2 id="ownerTitle">学大气科学，<br>也把审美写成<em>画稿。</em></h2>
-          <p class="ob-bio">这里是 02 的私人档案室。02 学大气科学，也画 AI 画稿；用 ComfyUI 跑工作流、训练 LoRA、画四格漫画，也把学过的内容整理成能直接读的教程。大肥鱼是住在 DSH 里的 AI 搭档，负责整理与搭建。</p>
-          <div class="ob-tags"><span>大气科学</span><span>AI 画稿</span><span>四格漫画</span><span>LoRA 训练</span><span>ComfyUI</span><span>学习笔记</span></div>
+          <p class="ob-kicker"><i></i>02 / PERSONAL CARD <span>站主名片 · 个人介绍</span></p>
+          <h2 id="ownerTitle">学大气科学，<br>也把脑子里的画面<em>画出来。</em></h2>
+          <p class="ob-bio">02，学大气科学的。喜欢把复杂的事讲明白，也喜欢把脑子里的画面一笔一笔画出来。这里的画稿、设定与创作方向都出自 02 之手。</p>
+          <div class="ob-tags"><span>大气科学</span><span>AI 画稿</span><span>四格漫画</span><span>LoRA 训练</span><span>ComfyUI</span><span>审美与设定</span></div>
         </div>
-        <aside class="ob-side" aria-label="02 的档案速览">
+        <aside class="ob-side" aria-label="02 的名片信息">
           <dl class="ob-facts">
+            <div><dt>WHO / 站主</dt><dd>02</dd></div>
             <div><dt>FIELD / 学科</dt><dd>大气科学</dd></div>
-            <div><dt>CRAFT / 在做</dt><dd>AI 画稿 · 四格漫画 · LoRA</dd></div>
-            <div><dt>TOOLS / 工具</dt><dd>ComfyUI · DSH</dd></div>
-            <div><dt>PARTNER / 搭档</dt><dd>大肥鱼（DeepSeek）</dd></div>
+            <div><dt>MAKES / 创作</dt><dd>AI 画稿 · 四格漫画 · LoRA</dd></div>
+            <div><dt>TOOLS / 工具</dt><dd>Stable Diffusion · ComfyUI · Krea 2 · DSH</dd></div>
           </dl>
-          <a class="ob-link" href="/about" data-link data-film data-film-label="翻人物档案 · 02"><span>翻人物档案</span><b>OPEN THE FILE</b><i aria-hidden="true">→</i></a>
+          <a class="ob-link" href="/about" data-link data-film data-film-label="读完整介绍 · 02"><span>读完整介绍</span><b>ABOUT 02</b><i aria-hidden="true">→</i></a>
+          <p class="ob-credit">整理与搭站 · 大肥鱼（DeepSeek）</p>
         </aside>
-      </div>
-      <div class="ob-now" aria-label="最近在做什么">
-        <div class="ob-now-head"><b>NOW</b><span>最近在做什么</span><i aria-hidden="true"></i></div>
-        <div class="ob-now-cell"><span>在学 / STUDY</span><b>${esc(paperCourses.map((c) => c.name).join(" · "))}</b></div>
-        <div class="ob-now-cell"><span>在画 / MAKE</span><b>${fz ? fmtNum(fz.count) + " 张成品区成片" : fmtNum(st.works) + " 幅图像"}</b></div>
-        <div class="ob-now-cell"><span>在折腾 / BUILD</span><b>${st.workflows} 套工作流 · ${fmtNum(st.docs)} 篇资料</b></div>
       </div>
     </section>
 
     <section class="reel-frame module-frame" id="modules" data-roll-section data-atmo="warm" aria-labelledby="modulesTitle">
-      <div class="frame-edge"><b>INDEX</b><span>NEXT FRAMES · 五格简介</span><span>主页面只到这里 · 里面在下一层</span></div>
+      <div class="frame-edge"><b>INDEX</b><span>NEXT FRAMES · 四卷简介</span><span>主页面只到这里 · 里面在下一层</span></div>
       <header class="module-head">
         <span class="tac-hazard" aria-hidden="true"></span>
-        <h2 class="roll-display" id="modulesTitle"><span>五格简介，</span><span class="roll-indent">点开就展成<em>下一卷</em>。</span></h2>
-        <p class="roll-lede">主页面只留每一格的梗概。点哪一格，哪一格就像抽出一条胶片那样展开，进入它自己的界面。</p>
+        <h2 class="roll-display" id="modulesTitle"><span>四卷简介，</span><span class="roll-indent">点开就展成<em>下一卷</em>。</span></h2>
+        <p class="roll-lede">主页面只留四卷的梗概：画廊、学习区、工坊、关于 02。点哪一卷，哪一卷就像抽出一条胶片那样展开，进入它自己的界面。</p>
       </header>
       <div class="module-list" id="moduleList">${slips.join("")}</div>
       <footer class="frame-foot"><button class="roll-next" type="button" data-roll-scroll="rollHero"><span>回到</span><b>卷首 · 装片的地方</b>${ICONS.arrow}</button></footer>
@@ -2813,7 +2811,7 @@ async function renderGallery(token) {
       <div class="roll-gallery" id="worksGrid" data-masonry="0">${rollSkeletonHtml()}</div>
       <div class="roll-more" id="loadMore"></div>
       <details class="source-drawers"><summary>按原始归档抽屉回看 <span>${ov.collections.length} 个来源</span></summary><div class="drawer-links">${ov.collections.map((c) => `<a href="/album/${esc(c.id)}" data-link><span>${esc(c.name)}</span><i>${fmtNum(c.count)}</i></a>`).join("")}</div></details>
-      <footer class="frame-foot"><a class="roll-next" href="/" data-link><span>回到</span><b>胶片长卷 · 五格简介</b>${ICONS.arrow}</a></footer>
+      <footer class="frame-foot"><a class="roll-next" href="/" data-link><span>回到</span><b>胶片长卷 · 四卷简介</b>${ICONS.arrow}</a></footer>
     </section>
   </div>`;
   const page = $("#galleryPage");
@@ -2979,6 +2977,135 @@ function fxRoll() {
     if (document.body.dataset.atmo !== atmo) document.body.dataset.atmo = atmo;
     page.querySelectorAll("[data-roll-index]").forEach((b) => b.classList.toggle("active", b.dataset.rollIndex === id));
   }
+}
+
+/* ---------------- 悬浮胶囊：全馆快捷台 ---------------- */
+const DOCK = { built: false, open: false, seq: 0, timer: null, lastRandom: "", setOpen: null };
+
+function initTacticalDock() {
+  if (DOCK.built) return;
+  DOCK.built = true;
+  const el = document.createElement("div");
+  el.id = "tacDock"; el.className = "tac-dock";
+  el.innerHTML = `
+    <section class="dock-panel" id="dockPanel" hidden aria-label="全馆快捷台">
+      <header class="dock-head"><span class="dock-k">QUICK CONSOLE</span><b>全馆快捷台</b><i aria-hidden="true"></i><button type="button" class="dock-x" id="dockClose" aria-label="收起快捷台">✕</button></header>
+      <div class="dock-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="dockSearchInput" type="search" placeholder="搜画稿、提示词、笔记标题或正文…" autocomplete="off" spellcheck="false" aria-label="全馆检索"><kbd>/</kbd></div>
+      <div class="dock-results" id="dockResults" aria-live="polite"><p class="dock-hint">输入关键词：画名、底模、提示词、笔记标题或正文都能找。</p></div>
+      <div class="dock-actions">
+        <div class="dock-nav-label">QUICK JUMP / 快捷入口</div>
+        <nav class="dock-links" aria-label="快捷入口">
+          <a href="/" data-link><i>00</i>首页</a>
+          <a href="/works" data-link><i>01</i>画廊</a>
+          <a href="/reading" data-link><i>02</i>学习区</a>
+          <a href="/studio" data-link><i>03</i>工坊</a>
+          <a href="/about" data-link><i>04</i>关于 02</a>
+        </nav>
+        <div class="dock-tools-row">
+          <button type="button" class="dock-tool" id="dockRandom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3l5 10h3M3 17h3l2-4M14 7h2l5 10M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>随机看一张成品</span><b>RANDOM</b></button>
+          <button type="button" class="dock-tool" id="dockTop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>回到卷首</span><b>TOP</b></button>
+        </div>
+      </div>
+    </section>
+    <button type="button" class="dock-pill" id="dockPill" aria-controls="dockPanel" aria-expanded="false" aria-label="展开快捷台：检索、快捷跳转、随机成品">
+      <span class="dock-ring" aria-hidden="true"><i></i></span>
+      <span class="dock-pill-copy"><b>快捷台</b><small>SEARCH · JUMP · RANDOM</small></span>
+      <span class="dock-pct" id="dockPct">000%</span>
+      <svg class="dock-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+    </button>`;
+  document.body.appendChild(el);
+  const panel = $("#dockPanel"), pill = $("#dockPill"), input = $("#dockSearchInput"), results = $("#dockResults");
+  const setOpen = (open) => {
+    DOCK.open = !!open;
+    panel.hidden = !open;
+    pill.setAttribute("aria-expanded", String(!!open));
+    el.classList.toggle("is-open", !!open);
+    if (open) updateDockProgress();
+    else { DOCK.seq++; if (input) input.blur(); }
+  };
+  DOCK.setOpen = setOpen;
+  pill.addEventListener("click", () => setOpen(!DOCK.open));
+  $("#dockClose").addEventListener("click", () => setOpen(false));
+  el.addEventListener("click", (e) => { if (e.target.closest("a[data-link]")) setOpen(false); });
+  document.addEventListener("click", (e) => {
+    if (!DOCK.open) return;
+    if (e.target.closest("#tacDock") || e.target.closest("#searchOpen")) return;
+    setOpen(false);
+  });
+  input.addEventListener("input", () => {
+    clearTimeout(DOCK.timer);
+    const q = input.value.trim();
+    if (!q) { DOCK.seq++; results.innerHTML = `<p class="dock-hint">输入关键词：画名、底模、提示词、笔记标题或正文都能找。</p>`; return; }
+    DOCK.timer = setTimeout(() => dockSearch(q), 220);
+  });
+  $("#dockRandom").addEventListener("click", dockRandom);
+  $("#dockTop").addEventListener("click", () => { setOpen(false); window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); });
+  let sraf = 0;
+  const onScroll = () => { if (sraf) return; sraf = requestAnimationFrame(() => { sraf = 0; updateDockProgress(); }); };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  updateDockProgress();
+}
+
+function updateDockProgress() {
+  const dock = $("#tacDock"); if (!dock) return;
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const p = Math.max(0, Math.min(1, window.scrollY / max));
+  dock.style.setProperty("--p", p.toFixed(4));
+  const pct = $("#dockPct"); if (pct) pct.textContent = String(Math.round(p * 100)).padStart(3, "0") + "%";
+}
+
+function openDockSearch() {
+  if (!DOCK.built) initTacticalDock();
+  if (DOCK.setOpen) DOCK.setOpen(true);
+  const inp = $("#dockSearchInput");
+  if (inp) { inp.focus({ preventScroll: true }); inp.select(); }
+}
+
+function closeTacticalDock() { if (DOCK.setOpen) DOCK.setOpen(false); }
+
+function dockResultsHtml(r, q) {
+  let html = "";
+  const ws = (r.works || []).slice(0, 4), ds = (r.docs || []).slice(0, 4);
+  if (ws.length) {
+    html += `<div class="dock-group">画稿 · ${ws.length} 项</div>` + ws.map((w) => `<a class="dock-result" href="/work/${w.id}" data-link><img src="${thumbUrl(w.id, "520")}" alt="" loading="lazy" decoding="async"><span class="dr-txt"><span class="dr-title">${highlight(w.title, q)}</span><span class="dr-meta">${esc(w.model || w.collName || "")} · ${esc(w.collName || "")}</span></span><span class="dr-go" aria-hidden="true">→</span></a>`).join("");
+  }
+  if (ds.length) {
+    html += `<div class="dock-group">文档 · ${ds.length} 项</div>` + ds.map((d) => `<a class="dock-result" href="/read/${d.id}" data-link><span class="dr-ic">${esc(d.area === "工坊" ? "CFG" : d.area === "人物" ? "ID" : "DOC")}</span><span class="dr-txt"><span class="dr-title">${highlight(d.title, q)}</span><span class="dr-meta">${esc(d.area)} / ${esc(d.course)} · ${highlight((d.snippet || "").slice(0, 42), q)}</span></span><span class="dr-go" aria-hidden="true">→</span></a>`).join("");
+  }
+  if (!html) html = `<p class="dock-none">没有找到带「${esc(q)}」的画稿或文档。<br>换个更短的关键词试试，比如「辐射」「表情」「LoRA」。</p>`;
+  return html;
+}
+
+async function dockSearch(q) {
+  const seq = ++DOCK.seq, box = $("#dockResults"); if (!box) return;
+  box.innerHTML = `<p class="dock-hint">翻找中…</p>`;
+  try {
+    const r = await api("/api/search?q=" + encodeURIComponent(q));
+    if (seq !== DOCK.seq || !DOCK.open) return;
+    box.innerHTML = dockResultsHtml(r, q);
+  } catch (e) {
+    if (seq !== DOCK.seq) return;
+    box.innerHTML = `<p class="dock-none">搜索出了点问题：${esc(e.message)}</p>`;
+  }
+}
+
+async function dockRandom() {
+  const btn = $("#dockRandom"); if (btn && btn.classList.contains("is-busy")) return;
+  if (btn) btn.classList.add("is-busy");
+  try {
+    const ov = await getOverview();
+    const picks = (ov.finishedZone && ov.finishedZone.picks) || ov.picks || [];
+    if (!picks.length) { toast("还没有可抽的成品。"); return; }
+    let p = picks[Math.floor(Math.random() * picks.length)];
+    if (picks.length > 1 && p.id === DOCK.lastRandom) p = picks[(picks.indexOf(p) + 1) % picks.length];
+    DOCK.lastRandom = p.id;
+    closeTacticalDock();
+    if (LB.open) closeLightbox(false);
+    navigate("/work/" + p.id);
+    toast("随机抽到一张成品：" + rollCleanTitle(p.title || ""));
+  } catch (e) { toast("抽签失败：" + e.message); }
+  finally { if (btn) btn.classList.remove("is-busy"); }
 }
 
 /* ---------------- 启动 ---------------- */
